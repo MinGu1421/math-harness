@@ -1,0 +1,220 @@
+/* 5-1 수학 하네스 학생 앱 (content.js, config.js 다음에 로드) */
+{
+const KEY='mh51-v2';
+const blank=()=>({cls:'',clsName:'',no:0,name:'',st:{},rv:{},wrong:[],tags:{},free:false,pin:'',q:[]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.st)S=blank();
+S.rv=S.rv||{};S.q=S.q||[];
+const ss=id=>S.st[id]||(S.st[id]={tries:0,ok:false,helped:false,text:'',best:null,rounds:0,passed:false,fails:0});
+const rs=id=>S.rv[id]||(S.rv[id]={passed:false,rounds:0,best:null});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'($1/$2)').replace(/<table[\s\S]*?<\/table>/g,'[표]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,160);
+
+/* ---------- 서버 ---------- */
+const api=async(fn,body)=>{const r=await fetch(`${MH_CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('HTTP '+r.status))}const t=await r.text();return t?JSON.parse(t):null};
+let flushing=false;
+async function flush(){if(flushing||!S.q.length||!S.cls)return;flushing=true;
+  try{while(S.q.length){const e=S.q[0];await api('mh_submit',{p_class:S.cls,p_no:S.no,p_name:S.name,p_kind:e.kind,p_stage:e.stage,p_score:e.score,p_total:e.total,p_passed:e.passed,p_detail:e.detail});S.q.shift();save()}}
+  catch(e){}finally{flushing=false;syncBadge()}}
+function send(kind,stage,score,total,passed,detail){S.q.push({kind,stage,score:score??null,total:total??null,passed:passed??null,detail:detail||{}});if(S.q.length>300)S.q=S.q.slice(-300);save();flush()}
+function syncBadge(){const el=document.getElementById('sync');if(!el)return;el.className='sync'+(S.q.length?' warn':'');el.textContent=S.q.length?`선생님께 보낼 기록 ${S.q.length}건 대기 중 (인터넷이 연결되면 자동 전송)`:'기록이 선생님께 저장됐어요'}
+setInterval(flush,30000);window.addEventListener('online',flush);
+
+/* ---------- 잠금 ---------- */
+const unitDone=u=>byUnit(u).every(s=>ss(s.id).passed);
+const unitOpen=u=>S.free||UID[u].need.every(unitDone);
+function stageOpen(sid){if(S.free)return true;const s=SID[sid];if(!unitOpen(s.u))return false;const list=byUnit(s.u),i=list.indexOf(s);return i===0||ss(list[i-1].id).passed}
+function lockReason(sid){const s=SID[sid];const miss=UID[s.u].need.filter(u=>!unitDone(u));if(miss.length)return `먼저 "${miss.map(u=>UID[u].t).join('", "')}" 단원을 끝내야 열려요.`;const list=byUnit(s.u),i=list.indexOf(s);return `먼저 "${list[i-1].t}" 단계를 통과해야 열려요.`}
+const needsReview=sid=>ss(sid).fails>=2;
+const nextStage=()=>ST.find(s=>stageOpen(s.id)&&!ss(s.id).passed);
+const LOCK='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+
+const app=document.getElementById('app');
+let V={view:S.cls?'home':'login'};
+const back=()=>`<button class="ghost" id="home">← 학습 지도로</button>`;
+const bindBack=()=>{const b=document.getElementById('home');if(b)b.onclick=()=>{V={view:'home'};render()}};
+const stepPills=cur=>`<div class="steps">${['개념','내 말로 설명','변형 문제','결과'].map((t,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${t}</span>`).join('')}</div>`;
+const crumb=sid=>{const s=SID[sid],u=UID[s.u];return `<p class="muted" style="margin:0">${u.no} ${u.t} · ${s.c}</p>`};
+const rvLabel=r=>`${r.gr} ${r.un} · ${r.t}`;
+
+function render(){({login,home,learn,explain,quiz,result,notes,teacher,rlearn})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
+
+function login(){
+  app.innerHTML=`<div class="login sheet"><h1 style="font-size:32px">5-1 수학 공부 하네스</h1><p class="muted">선생님이 알려 준 학급 코드와 내 번호를 넣어요.</p>
+  <form id="f"><label for="lc">학급 코드</label><input id="lc" autocomplete="off" placeholder="예: HONGSAN5" value="${esc(S.cls)}" style="text-transform:uppercase">
+  <label for="ln">번호</label><input id="ln" inputmode="numeric" placeholder="예: 7" value="${S.no||''}">
+  <label for="lm">이름 (또는 별명)</label><input id="lm" maxlength="12" placeholder="예: 김하늘" value="${esc(S.name)}">
+  <div class="err" id="er"></div><div class="row"><button id="go" type="submit">시작하기</button></div></form></div>`;
+  document.getElementById('f').onsubmit=async e=>{e.preventDefault();const $=id=>document.getElementById(id),er=$('er');
+    const cls=$('lc').value.trim().toUpperCase(),no=+$('ln').value,name=$('lm').value.trim();
+    if(!/^[A-Z0-9]{4,12}$/.test(cls)){er.textContent='학급 코드를 확인해 주세요.';return}
+    if(!(no>=1&&no<=60)){er.textContent='번호는 1~60 사이 숫자로 써 주세요.';return}
+    if(!name){er.textContent='이름(또는 별명)을 써 주세요.';return}
+    $('go').disabled=true;er.textContent='확인하는 중…';
+    try{const nm=await api('mh_check_class',{p_class:cls});if(!nm&&nm!==''){er.textContent='없는 학급 코드예요. 선생님께 다시 물어봐요.';$('go').disabled=false;return}
+      if(S.cls&&(S.cls!==cls||S.no!==no)){const q=S.q;S=blank();S.q=[]}
+      S.cls=cls;S.clsName=nm||'';S.no=no;S.name=name;save();
+      try{const done=await api('mh_my_progress',{p_class:cls,p_no:no});(done||[]).forEach(id=>{if(SID[id])ss(id).passed=true,ss(id).ok=true;if(RID[id])rs(id).passed=true});save()}catch(e){}
+      V={view:'home'};render();flush();
+    }catch(err){er.textContent='서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.';$('go').disabled=false}};
+}
+function home(){
+  const total=ST.length,done=ST.filter(s=>ss(s.id).passed).length,nx=nextStage();
+  const stuck=nx&&needsReview(nx.id)?RID[RVMAP[nx.id]]:null;
+  app.innerHTML=`<div class="hero"><div><h1>5학년 1학기 수학 공부 하네스</h1><p style="margin:0;color:var(--soft)">개념 → 내 말로 설명 → 변형 문제. 앞 단계를 통과해야 다음 단계가 열려요. 두 번 연속 어려우면 예전에 배운 내용(전시학습)으로 다리를 놓아 줘요.</p></div>
+  <div class="sheet" style="margin:0"><div><b>${esc(S.name)}</b> <span class="muted">${esc(S.clsName||S.cls)} · ${S.no}번</span> <button class="ghost" id="out" style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px">바꾸기</button></div>
+  <div class="muted" style="margin-top:6px">${done} / ${total} 단계 통과${S.free?' · 선생님이 잠금을 풀었어요':''}</div><div class="meter"><i style="width:${done/total*100}%"></i></div>
+  <div id="sync" class="sync" style="margin-top:6px"></div>
+  ${nx?(stuck?`<div class="row"><button id="rvgo">전시학습: ${esc(stuck.gr+' '+stuck.t)}</button></div>`:`<div class="row"><button id="nx">이어서 공부하기: ${esc(nx.t)}</button></div>`):'<p><b>모든 단계를 통과했어요!</b></p>'}</div></div>
+  <div id="toast"></div>
+  ${TIERS.map(T=>`<section class="tier"><header><b>${T.t}</b><span>${T.s}</span></header><div class="units">${T.u.map(uid=>{const u=UID[uid],list=byUnit(uid),dn=list.filter(s=>ss(s.id).passed).length,open=unitOpen(uid),full=dn===list.length;
+    return `<div class="unit ${open?'':'lock'} ${full?'done':''}">${full?'<span class="stamp">완료</span>':''}<h3>${u.no} ${u.t}</h3>
+    ${u.need.length?`<div class="need ${u.need.every(unitDone)?'okk':''}">${u.need.every(unitDone)?'✓ ':''}먼저: ${u.need.map(n=>UID[n].t).join(', ')}</div>`:'<div class="need okk">바로 시작</div>'}
+    <div class="meter"><i style="width:${dn/list.length*100}%"></i></div><div class="chips">${list.map((s,i)=>{const st=ss(s.id),op=stageOpen(s.id),cls=st.passed?'pass':op?'open':'locked';return `<button class="chip ${cls} ${nx&&nx.id===s.id?'next':''}" data-s="${s.id}" aria-label="${esc(s.t)} ${st.passed?'통과':op?'열림':'잠김'}"><i>${st.passed?'✓':i+1}</i><span style="flex:1">${s.t}${!st.passed&&needsReview(s.id)?'<span class="rvtag">전시학습</span>':''}</span>${op?(st.best!==null?`<small class="muted">${st.best}/5</small>`:''):LOCK}</button>`}).join('')}</div></div>`}).join('')}</div></section>`).join('')}
+  <div class="row" style="margin-top:22px"><button class="ghost" id="notes">오답노트 (${S.wrong.length})</button><button class="ghost" id="tch">선생님 잠금 설정</button></div>
+  <p class="muted">단원·차시 구성은 아이스크림 1~5학년 수학 차시 목록을 따랐고, 개념 설명과 문제는 이 프로그램이 새로 만든 것이에요.</p>`;
+  syncBadge();
+  document.getElementById('out').onclick=()=>{V={view:'login'};render()};
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const sid=b.dataset.s;if(!stageOpen(sid)){document.getElementById('toast').innerHTML=`<div class="toast">${LOCK} ${esc(lockReason(sid))}</div>`;try{document.getElementById('toast').scrollIntoView({block:'center'})}catch(e){}return}
+    if(!ss(sid).passed&&needsReview(sid)){V={view:'rlearn',rid:RVMAP[sid],from:sid};render();return}V={view:'learn',sid};render()});
+  const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
+  on('nx',()=>{V={view:'learn',sid:nx.id};render()});
+  on('rvgo',()=>{V={view:'rlearn',rid:RVMAP[nx.id],from:nx.id};render()});
+  on('notes',()=>{V={view:'notes'};render()});
+  on('tch',()=>{V={view:'teacher'};render()});
+}
+function learn(){
+  const s=SID[V.sid];
+  app.innerHTML=`<div class="narrow">${back()}${stepPills(0)}<div class="sheet">${crumb(V.sid)}<h2>${s.t}</h2>${s.card}
+  <div class="star"><b>★ 선생님 강조</b><br>${s.star}</div>
+  <p class="muted">이제 이 내용을 보지 않고, 친구에게 가르쳐 주듯 내 말로 설명해 볼 거예요.</p>
+  <div class="row"><button id="go">내 말로 설명하러 가기</button></div></div></div>`;
+  bindBack();document.getElementById('go').onclick=()=>{V.view='explain';V.miss=null;render()};
+}
+function explain(){
+  const s=SID[V.sid],st=ss(V.sid);
+  const ask=V.back?`<div class="good"><b>전시학습 통과!</b> 이제 예전에 배운 내용을 떠올리며 설명을 다시 써 봐요.</div>`:V.retry?`<div class="redpen">틀린 문제를 떠올리며 설명을 고쳐 보세요.</div>`:'';
+  const q=V.miss&&V.miss.length?`<div class="redpen">선생님 질문: ${V.miss[0][1]}</div>`:'';
+  app.innerHTML=`<div class="narrow">${back()}${stepPills(1)}<div class="sheet">${crumb(V.sid)}<h2>내 말로 설명하기</h2>
+  <p>"${s.t}"을(를) 친구에게 알려 주듯 써 보세요. <span class="muted">숫자 예시도 하나 넣어요.</span></p>
+  <details><summary class="muted">개념 다시 보기</summary>${s.card}</details>
+  ${ask}${q}<textarea id="tx" placeholder="예) 이건 먼저 …">${esc(st.text)}</textarea><div class="err" id="er"></div>
+  <div class="row"><button id="chk">선생님께 확인받기</button>${st.tries>=3&&!st.ok?'<button class="ghost" id="peek">모범 설명 보고 넘어가기</button>':''}${st.ok&&!V.retry&&!V.back?'<button class="ghost" id="skip">바로 문제 풀기</button>':''}</div>
+  <p class="muted">시도 ${st.tries}번 · 3번 시도하면 모범 설명을 볼 수 있어요.</p><div id="after"></div></div></div>`;
+  bindBack();
+  const tx=document.getElementById('tx');tx.oninput=()=>{st.text=tx.value;save();document.getElementById('er').textContent=''};
+  const go=()=>{V={view:'quiz',sid:V.sid,set:makeRound(V.sid),i:0,score:0,wrongs:[]};render()};
+  document.getElementById('chk').onclick=()=>{
+    const r=checkExplain(V.sid,tx.value);
+    if(r.short){document.getElementById('er').textContent='조금 더 자세히 써 주세요. (띄어쓰기 빼고 20자 이상)';return}
+    st.tries++;save();
+    if(r.miss.length){send('explain',V.sid,null,null,false,{tries:st.tries,missing:r.miss[0][1],text:tx.value.slice(0,600)});V.miss=r.miss;render();return}
+    st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:false,text:tx.value.slice(0,600)});
+    document.getElementById('after').innerHTML=`<div class="good"><b>통과! 빠진 곳 없이 설명했어요.</b><br><span class="muted">선생님 설명과 비교해 보세요:</span><br>${esc(s.model)}</div><div class="row"><button id="qz">변형 문제 5개 풀기</button></div>`;
+    document.getElementById('chk').disabled=true;document.getElementById('qz').onclick=go;
+  };
+  const pk=document.getElementById('peek');if(pk)pk.onclick=()=>{st.helped=true;st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:true,text:tx.value.slice(0,600)});
+    document.getElementById('after').innerHTML=`<div class="good"><b>모범 설명</b><br>${esc(s.model)}<br><span class="muted">읽고 나서 내 설명을 고쳐 두면 다음에 더 좋아요.</span></div><div class="row"><button id="qz">변형 문제 5개 풀기</button></div>`;
+    pk.disabled=true;document.getElementById('qz').onclick=go};
+  const sk=document.getElementById('skip');if(sk)sk.onclick=go;
+}
+function rlearn(){
+  const r=RID[V.rid],from=SID[V.from];
+  app.innerHTML=`<div class="narrow">${back()}<div class="bridge"><b>전시학습 다리 놓기</b><br>"${esc(from.t)}"이(가) 두 번 연속 어려웠어요. 이 내용의 바탕이 되는 <b>${esc(r.gr)} ${esc(r.un)}</b>을(를) 먼저 다시 보고 올게요.</div>
+  <div class="sheet"><p class="muted" style="margin:0">${r.gr} ${r.un} · ${r.c}</p><h2>${r.t}</h2>${r.card}<div class="star"><b>★ 이게 왜 필요할까?</b><br>${r.star}</div>
+  <p class="muted">문제 4개 중 3개 이상 맞히면 "${esc(from.t)}"(으)로 돌아가요.</p><div class="row"><button id="go">문제 4개 풀기</button></div></div></div>`;
+  bindBack();
+  document.getElementById('go').onclick=()=>{V={view:'quiz',sid:V.from,rid:V.rid,set:makeReview(V.rid,V.from),i:0,score:0,wrongs:[]};render()};
+}
+function quiz(){
+  const p=V.set[V.i],n=V.set.length;
+  const input=p.k==='frac'?`<div class="ans"><input id="aw" inputmode="numeric" aria-label="자연수 부분" placeholder="자연수"><span class="frin"><input id="an" inputmode="numeric" aria-label="분자" placeholder="분자"><i></i><input id="ad" inputmode="numeric" aria-label="분모" placeholder="분모"></span></div><p class="muted">자연수만 답이면 왼쪽 칸만, 진분수면 오른쪽 두 칸, 대분수면 세 칸 모두 써요.</p>`
+   :p.k==='num'?`<div class="ans"><input class="num" id="av" inputmode="decimal" aria-label="답" placeholder="답"></div>`
+   :`<div class="opts">${p.opts.map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div>`;
+  const title=V.review?'오답 다시 도전':V.rid?`전시학습 · ${esc(RID[V.rid].t)}`:esc(SID[p.sid].t);
+  app.innerHTML=`<div class="narrow">${V.review||V.rid?back():stepPills(2)}<div class="sheet"><div class="row" style="margin:0;justify-content:space-between"><b>${title} · ${V.i+1}/${n}</b><span class="muted">맞힌 문제 ${V.score}</span></div><div class="bar" style="margin-top:8px"><i style="width:${V.i/n*100}%"></i></div>
+  <div class="q ${p.word?'word':''}">${p.q}</div>${input}<div class="err" id="er"></div><div id="fb"></div><div class="row"><button id="ok">확인</button></div></div></div>`;
+  bindBack();
+  const $=id=>document.getElementById(id);let choice=null,done=false;
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(done)return;choice=+b.dataset.o;app.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('pick',x===b));$('er').textContent=''});
+  app.querySelectorAll('.ans input').forEach(x=>x.oninput=()=>{x.value=x.id==='av'?x.value.replace(/[^\d.,]/g,'').slice(0,12):x.value.replace(/\D/g,'').slice(0,4);$('er').textContent=''});
+  app.querySelectorAll('.ans input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')$('ok').click()});
+  $('ok').onclick=()=>{
+    if(done){V.i++;if(V.i>=n)V.view='result';render();return}
+    let r,yours;
+    if(p.k==='frac'){const w=$('aw').value,nn=$('an').value,d=$('ad').value;
+      if(!w&&!nn&&!d){$('er').textContent='답을 먼저 써 주세요.';return}
+      if((nn&&!d)||(!nn&&d)){$('er').textContent='분자와 분모를 둘 다 써 주세요.';return}
+      r=grade(p,{w,n:nn,d});yours=(w||'')+(nn?` ${nn}/${d}`:'');
+    }else if(p.k==='num'){const v=$('av').value;if(!v){$('er').textContent='답을 먼저 써 주세요.';return}r=grade(p,{v});if(r.invalid){$('er').textContent=r.msg;return}yours=v}
+    else{if(choice===null){$('er').textContent='하나를 골라 주세요.';return}r=grade(p,{c:choice});yours=p.opts[choice]}
+    done=true;
+    if(r.ok){V.score++;$('fb').innerHTML=`<div class="good"><b>정답!</b> ${r.msg||''}<br>${p.why}</div>`}
+    else{const tag=p.rid?RID[p.rid].t:SID[p.sid].t;S.tags[tag]=(S.tags[tag]||0)+1;
+      const right=p.k==='frac'?F(...p.ans):p.k==='num'?cm(p.a):p.opts[p.ans];
+      const rec={sid:p.sid,rid:p.rid||null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};
+      V.wrongs.push(rec);S.wrong.unshift(rec);S.wrong=S.wrong.slice(0,80);save();
+      $('fb').innerHTML=`<div class="redpen">${r.msg||'아쉬워요.'}</div><div class="good">${p.why}</div>`}
+    $('ok').textContent=V.i+1>=n?'결과 보기':'다음 문제';
+    app.querySelectorAll('.ans input,[data-o]').forEach(x=>x.disabled=true);
+  };
+}
+function result(){
+  const n=V.set.length,sc=V.score;
+  if(V.rid)return rresult();
+  const pass=sc>=Math.ceil(n*.8);
+  let unlocked=[];const st=ss(V.sid);
+  if(!V.review&&!V.counted){const before=new Set(ST.filter(s=>stageOpen(s.id)).map(s=>s.id));st.rounds++;st.best=Math.max(st.best||0,sc);
+    if(pass){st.passed=true;st.fails=0}else st.fails=(st.fails||0)+1;save();V.counted=true;unlocked=ST.filter(s=>stageOpen(s.id)&&!before.has(s.id));
+    send('quiz',V.sid,sc,n,pass,{fails:st.fails,wrong:V.wrongs.map(w=>({q:plain(w.q),yours:plain(w.yours),right:plain(w.right)}))});
+    if(!pass&&st.fails===2)send('route',V.sid,null,null,null,{rv:RVMAP[V.sid]});}
+  const s=SID[V.sid],list=byUnit(s.u),nx=list[list.indexOf(s)+1],route=!pass&&!V.review&&st.fails>=2,rv=RID[RVMAP[V.sid]];
+  const newUnits=[...new Set(unlocked.filter(x=>x.u!==s.u).map(x=>x.u))];
+  app.innerHTML=`<div class="narrow">${back()}${V.review?'':stepPills(3)}<div class="sheet">${V.review?'':crumb(V.sid)}<div class="big">${sc}/${n}</div>
+  ${pass?`<h2 style="margin-top:12px">통과! ${V.review?'':esc(s.t)}</h2>${newUnits.length?`<div class="good"><b>새 단원이 열렸어요!</b> ${newUnits.map(u=>UID[u].t).join(', ')}</div>`:''}${!V.review&&unitDone(s.u)?`<div class="good"><b>${UID[s.u].t} 단원 완료!</b></div>`:''}`
+  :route?`<h2 style="margin-top:12px">두 번 연속 어려웠어요</h2><div class="bridge"><b>전시학습으로 다리를 놓아요</b><br>이 단계의 바탕인 <b>${esc(rv.gr)} ${esc(rv.un)} · ${esc(rv.t)}</b>을(를) 먼저 다시 보고 돌아와요.</div>`
+  :`<h2 style="margin-top:12px">아직 통과 기준(5문제 중 4문제)이 안 됐어요</h2><div class="redpen">설명 단계로 돌아가서, 틀린 문제를 떠올리며 설명을 고쳐 봐요. 한 번 더 어려우면 전시학습으로 연결돼요.</div>`}
+  ${V.wrongs.length?`<h3 style="margin-top:16px">틀린 문제</h3>${V.wrongs.map(w=>`<div class="note"><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div></div>`).join('')}`:''}
+  <div class="row">${V.review?'':pass?(nx?`<button id="nx">다음 단계: ${esc(nx.t)}</button>`:'<button id="map">학습 지도에서 다음 단원 고르기</button>'):route?'<button id="rv">전시학습 하러 가기</button>':'<button id="re">설명 고치러 가기</button>'}${V.review||route?'':`<button class="ghost" id="again">새 변형 문제 5개</button>`}</div></div></div>`;
+  bindBack();
+  const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
+  on('re',()=>{V={view:'explain',sid:V.sid,retry:true};render()});
+  on('again',()=>{V={view:'quiz',sid:V.sid,set:makeRound(V.sid),i:0,score:0,wrongs:[]};render()});
+  on('nx',()=>{V={view:'learn',sid:nx.id};render()});
+  on('map',()=>{V={view:'home'};render()});
+  on('rv',()=>{V={view:'rlearn',rid:RVMAP[V.sid],from:V.sid};render()});
+}
+function rresult(){
+  const n=V.set.length,sc=V.score,pass=sc>=3,r=RID[V.rid],from=SID[V.sid];
+  if(!V.counted){const x=rs(V.rid);x.rounds++;x.best=Math.max(x.best||0,sc);if(pass){x.passed=true;ss(V.sid).fails=0}save();V.counted=true;
+    send('review',V.rid,sc,n,pass,{from:V.sid,wrong:V.wrongs.map(w=>({q:plain(w.q),yours:plain(w.yours),right:plain(w.right)}))})}
+  app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><p class="muted" style="margin:0">전시학습 · ${r.gr} ${r.un}</p><div class="big">${sc}/${n}</div>
+  ${pass?`<h2 style="margin-top:12px">다리를 건넜어요!</h2><div class="good">이제 "${esc(from.t)}"(으)로 돌아가서 설명부터 다시 해 봐요.</div>`
+  :`<h2 style="margin-top:12px">조금만 더 연습해요</h2><div class="redpen">개념을 한 번 더 읽고 새 문제로 다시 도전해요. (4문제 중 3문제)</div>`}
+  ${V.wrongs.length?`<h3 style="margin-top:16px">틀린 문제</h3>${V.wrongs.map(w=>`<div class="note"><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div></div>`).join('')}`:''}
+  <div class="row">${pass?`<button id="ret">돌아가기: ${esc(from.t)}</button>`:'<button id="card">개념 다시 보기</button><button class="ghost" id="again">새 문제 4개</button>'}</div></div></div>`;
+  bindBack();
+  const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
+  on('ret',()=>{V={view:'explain',sid:V.sid,back:true};render()});
+  on('card',()=>{V={view:'rlearn',rid:V.rid,from:V.sid};render()});
+  on('again',()=>{V={view:'quiz',sid:V.sid,rid:V.rid,set:makeReview(V.rid,V.sid),i:0,score:0,wrongs:[]};render()});
+}
+function notes(){
+  const title=w=>w.rid?`전시학습 · ${RID[w.rid].t}`:SID[w.sid].t;
+  app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>오답노트</h2>${S.wrong.length?`<p class="muted">틀린 문제와 같은 유형으로 숫자만 바꾼 새 문제를 풀 수 있어요.</p><div class="row" style="margin-bottom:10px"><button id="redo">오답 유형 다시 도전 (최근 5개)</button></div>
+  ${S.wrong.slice(0,40).map(w=>`<div class="note"><b>${esc(title(w))}</b><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`).join('')}`:'<p>아직 틀린 문제가 없어요.</p>'}</div></div>`;
+  bindBack();
+  const rd=document.getElementById('redo');if(rd)rd.onclick=()=>{const set=S.wrong.slice(0,5).map(w=>Object.assign((w.rid?RID[w.rid].g[w.gi]:SID[w.sid].g[w.gi])(),{sid:w.sid,rid:null,gi:w.gi}));V={view:'quiz',sid:set[0].sid,set,i:0,score:0,wrongs:[],review:true};render()};
+}
+function teacher(){
+  app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>선생님 잠금 설정</h2><p>반 전체 결과는 <b>교사 대시보드</b>에서 봐요: <a href="dashboard.html">dashboard.html</a></p>
+  <h3 style="margin-top:18px">이 기기에서 모든 단계 열기</h3><p class="muted">전학생이나 복습용으로 이 기기의 잠금을 풀 수 있어요. ${S.pin?'비밀번호를 넣어 주세요.':'처음이면 4자리 비밀번호를 정해요.'}</p>
+  <div class="row"><input id="pin" inputmode="numeric" maxlength="4" placeholder="4자리" style="width:120px"><button class="ghost" id="fr">${S.free?'다시 잠그기':'모든 단계 열기'}</button><button class="ghost" id="rs">이 기기 기록 지우기</button></div><div class="err" id="pmsg"></div></div></div>`;
+  bindBack();const $=id=>document.getElementById(id);
+  const pinOk=()=>{const v=$('pin').value;if(!/^\d{4}$/.test(v)){$('pmsg').textContent='4자리 숫자를 넣어 주세요.';return false}if(!S.pin){S.pin=v;save();return true}if(v!==S.pin){$('pmsg').textContent='비밀번호가 달라요.';return false}return true};
+  $('fr').onclick=()=>{if(!pinOk())return;S.free=!S.free;save();teacher()};
+  let arm=false;$('rs').onclick=e=>{if(!pinOk())return;if(!arm){arm=true;e.target.textContent='한 번 더 누르면 지워져요';return}const keep={cls:S.cls,clsName:S.clsName,no:S.no,name:S.name,q:S.q};S=Object.assign(blank(),keep);save();V={view:'home'};render()};
+}
+render();flush();
+}

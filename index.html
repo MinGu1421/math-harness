@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-1 수학 공부 하네스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정한 담임 선생님, 짧고 분명한 말
+   IDEA: 모눈 공책 위의 학습 지도, 계단처럼 열리는 단계와 선생님 빨간 펜
+   PICTURE: 1·2·3단계 계단 위 단원 카드와 차시 칩(통과 도장, 자물쇠)
+   COLOUR and TYPE: 흰 모눈종이 + 먹색 + 빨간 펜 + 형광 노랑, Jua 제목 + Noto Sans KR
+   LAYOUT: 가운데 960px, 단계별 카드 격자, 휴대폰은 한 줄로 쌓임 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf7,#15171c);--grid:light-dark(#e2eaf2,#20252e);--paper:light-dark(#ffffff,#1d2027);
+--ink:light-dark(#1f2430,#e9ebf0);--soft:light-dark(#5d6474,#a4abb9);--line:light-dark(#d6dbe3,#343a46);
+--pen:light-dark(#d63b3b,#ff7a72);--penbg:light-dark(#fdecec,#3a2224);--hi:light-dark(#ffe45c,#7a6a12);
+--ok:light-dark(#1f7a4d,#6fd3a0);--okbg:light-dark(#e6f5ec,#183126);--blue:light-dark(#2457c5,#8fb0ff);--bluebg:light-dark(#e9effc,#1d2640)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);
+background-image:repeating-linear-gradient(0deg,transparent 0 27px,var(--grid) 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,var(--grid) 27px 28px)}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:28px}h3{font-size:21px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);margin:14px 0;box-shadow:0 2px 0 var(--line)}
+.narrow{max-width:760px;margin-inline:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:end}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.tier{margin-top:22px}
+.tier header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.tier header b{font-family:Jua;font-size:24px}
+.tier header span{color:var(--soft);font-size:15px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.unit{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.unit.lock{opacity:.78}
+.unit.done{border-color:var(--ok)}
+.unit h3{margin-right:60px}
+.need{font-size:13px;color:var(--pen);margin:2px 0 8px}
+.need.okk{color:var(--ok)}
+.stamp{position:absolute;top:10px;right:10px;font-family:Jua;color:var(--pen);border:2px solid var(--pen);border-radius:50%;width:52px;height:52px;display:grid;place-items:center;transform:rotate(-12deg);font-size:15px}
+.chips{display:grid;gap:6px;margin-top:8px}
+.chip{display:flex;gap:8px;align-items:center;width:100%;text-align:left;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:15px "Noto Sans KR",sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--blue)}
+.chip i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;border:1.5px solid var(--line);color:var(--soft)}
+.chip.pass i{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.chip.open i{border-color:var(--blue);color:var(--blue)}
+.chip.locked{color:var(--soft);cursor:not-allowed;background:transparent}
+.chip.next{border-color:var(--blue);background:var(--bluebg)}
+.chip svg{flex:none}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:var(--ok)}
+button,.btn{font:500 16px "Noto Sans KR",sans-serif;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+input,textarea{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{width:100%;min-height:150px;line-height:1.6;resize:vertical}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.steps span{font-size:14px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--soft);background:var(--paper)}
+.steps span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.hl{background:linear-gradient(transparent 55%,var(--hi) 55%);padding:0 2px}
+.star{border:2px dashed var(--pen);border-radius:12px;padding:12px 14px;margin:14px 0}
+.star b{color:var(--pen)}
+.redpen{background:var(--penbg);border-left:4px solid var(--pen);border-radius:0;padding:12px 14px;margin:12px 0;font-family:Jua,sans-serif;font-size:19px;color:var(--pen)}
+.good{background:var(--okbg);border-left:4px solid var(--ok);border-radius:0;padding:12px 14px;margin:12px 0}
+.toast{background:var(--penbg);color:var(--pen);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
+.err{color:var(--pen);font-size:14px;min-height:20px;margin-top:6px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 3px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.q{font-size:clamp(21px,4.6vw,28px);margin:16px 0;line-height:1.55}
+.q.word{font-size:19px}
+.tb{border-collapse:collapse;margin:10px 0;font-size:18px}.tb th,.tb td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+.ans{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ans .frin{display:inline-flex;flex-direction:column;gap:4px;align-items:center}
+.ans .frin i{display:block;width:64px;border-top:2.5px solid var(--ink)}
+.ans input{width:64px;height:48px;text-align:center;font-size:20px;padding:4px}
+.ans input.num{width:160px}
+.opts{display:grid;gap:8px}
+.opts button{background:var(--paper);color:var(--ink);border-color:var(--line);text-align:left;padding:10px 14px;height:auto;font-weight:400;font-size:18px}
+.opts button.pick{border-color:var(--blue);background:var(--bluebg)}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.big{font-family:Jua;font-size:64px;line-height:1}
+.note{border-top:1px solid var(--line);padding:12px 0}
+.muted{color:var(--soft);font-size:14px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;max-height:300px;overflow:auto}
+table.rep{border-collapse:collapse;width:100%;font-size:15px}.rep td,.rep th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}.rep td.n{text-align:right;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;min-height:32px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.rvtag{display:inline-block;font-size:12px;color:var(--pen);border:1px solid var(--pen);border-radius:99px;padding:0 8px;margin-left:4px}
+.bridge{background:var(--bluebg);border:1.5px solid var(--blue);border-radius:14px;padding:16px;margin:14px 0}
+.bridge b{color:var(--blue)}
+.sync{font-size:13px;color:var(--soft)}.sync.warn{color:var(--pen)}
+.login{max-width:440px;margin:40px auto}
+.login label{display:block;font-weight:500;margin-top:12px}
+.login input{width:100%}
+</style>
+</head>
+<body>
+<main id="app"><p>불러오는 중…</p></main>
+<script src="config.js"></script>
+<script src="c1.js"></script><script src="c2.js"></script><script src="c3.js"></script><script src="c4.js"></script><script src="c5.js"></script><script src="c6.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
