@@ -82,17 +82,40 @@ const stTitle=id=>SID[id]?SID[id].t:RID[id]?`전시 ${RID[id].gr} ${RID[id].t}`:
 function loginView(msg){
   app.innerHTML=`<div class="login card"><h1>교사 대시보드</h1><p class="muted">학급 코드와 교사 비밀번호로 들어가요. 처음 들어가는 학급이면 지금 넣는 비밀번호가 그 학급의 비밀번호로 정해져요(6자 이상).</p>
   <form id="f"><label for="c">학급 코드</label><input id="c" autocomplete="off" style="text-transform:uppercase" value="${h(A?.cls||'')}"><label for="p">교사 비밀번호</label><input id="p" type="password" autocomplete="current-password">
-  <div class="err" id="er">${h(msg||'')}</div><div style="margin-top:10px"><button id="go">들어가기</button></div></form><p class="muted"><a href="./">학생 화면으로</a></p></div>`;
+  <div class="err" id="er">${h(msg||'')}</div><div style="margin-top:10px"><button id="go">들어가기</button></div></form><p style="margin-top:14px"><button class="ghost" id="mk" type="button">새 학급 만들기</button> <a class="muted" href="./" style="margin-left:8px">학생 화면으로</a></p></div>`;
+  document.getElementById('mk').onclick=()=>createView();
   document.getElementById('f').onsubmit=async e=>{e.preventDefault();const c=document.getElementById('c').value.trim().toUpperCase(),p=document.getElementById('p').value,er=document.getElementById('er');
     if(!c||p.length<6){er.textContent='학급 코드와 6자 이상의 비밀번호를 넣어 주세요.';return}
     er.textContent='확인하는 중…';
     try{const r=await call('mh_teacher_login',{p_class:c,p_pw:p});A={cls:c,pw:p};CLSNAME=r.name||'';try{sessionStorage.setItem('mh-dash',JSON.stringify(A))}catch(e){}
       load(r.first)}catch(err){er.textContent=/wrong/.test(err.message)?'비밀번호가 맞지 않아요.':/unknown/.test(err.message)?'없는 학급 코드예요.':'서버에 연결할 수 없어요.'}};
 }
-async function load(first){
+function createView(){
+  app.innerHTML=`<div class="login card"><h1>새 학급 만들기</h1><p class="muted">초대 코드를 아는 선생님만 학급을 만들 수 있어요. 학급 코드는 학생들이 들어올 때 쓰는 코드예요.</p>
+  <form id="f"><label for="cc">학급 코드 (영어 대문자·숫자 4~12자)</label><input id="cc" autocomplete="off" placeholder="예: HONGSAN52" style="text-transform:uppercase">
+  <label for="cn">학급 이름</label><input id="cn" maxlength="30" placeholder="예: 홍산초 5학년 2반">
+  <label for="cp">교사 비밀번호 (6자 이상)</label><input id="cp" type="password" autocomplete="new-password">
+  <label for="cp2">교사 비밀번호 확인</label><input id="cp2" type="password" autocomplete="new-password">
+  <label for="ci">초대 코드</label><input id="ci" autocomplete="off" placeholder="관리자에게 받은 코드">
+  <div class="err" id="er"></div><div style="margin-top:10px"><button id="go">학급 만들기</button> <button class="ghost" type="button" id="bk">로그인으로</button></div></form></div>`;
+  const $=id=>document.getElementById(id);$('bk').onclick=()=>loginView();
+  $('f').onsubmit=async e=>{e.preventDefault();const c=$('cc').value.trim().toUpperCase(),n=$('cn').value.trim(),p=$('cp').value,p2=$('cp2').value,inv=$('ci').value.trim(),er=$('er');
+    if(!/^[A-Z0-9]{4,12}$/.test(c)){er.textContent='학급 코드는 영어 대문자와 숫자 4~12자로 써 주세요.';return}
+    if(!n){er.textContent='학급 이름을 써 주세요.';return}
+    if(p.length<6){er.textContent='비밀번호는 6자 이상이어야 해요.';return}
+    if(p!==p2){er.textContent='비밀번호 확인이 달라요.';return}
+    if(!inv){er.textContent='초대 코드를 넣어 주세요.';return}
+    $('go').disabled=true;er.textContent='만드는 중…';
+    try{const r=await call('mh_create_class',{p_code:c,p_name:n,p_pw:p,p_invite:inv});A={cls:r.code,pw:p};CLSNAME=r.name;try{sessionStorage.setItem('mh-dash',JSON.stringify(A))}catch(_){}NEWCLS=true;load()}
+    catch(err){$('go').disabled=false;const m=err.message;er.textContent=/invite/.test(m)?'초대 코드가 맞지 않아요.':/taken/.test(m)?'이미 있는 학급 코드예요. 다른 코드를 써 주세요.':/bad code/.test(m)?'학급 코드 형식을 확인해 주세요.':'서버에 연결할 수 없어요.'}};
+}
+let NEWCLS=false;
+const studentURL=()=>location.href.replace(/dashboard\.html.*$/,'');
+async function load(first,auto){
+  if(auto&&['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){clearTimeout(timer);timer=setTimeout(()=>A&&load(false,true),60000);return}
   try{DATA=await call('mh_dashboard',{p_class:A.cls,p_pw:A.pw});LAST=new Date();if(!CLSNAME){try{CLSNAME=await call('mh_check_class',{p_class:A.cls})||''}catch(e){}}view(first)}
   catch(e){A=null;try{sessionStorage.removeItem('mh-dash')}catch(_){}loginView('다시 로그인해 주세요.')}
-  clearTimeout(timer);timer=setTimeout(()=>A&&load(),60000);
+  clearTimeout(timer);timer=setTimeout(()=>A&&load(false,true),60000);
 }
 function analyze(){
   const S={};
@@ -121,7 +144,8 @@ function view(first){
   const title=!n?'아직 들어온 학생이 없어요':help.length?`지금 도움이 필요한 학생 ${help.length}명`:'막힌 학생 없이 순조로워요';
   app.innerHTML=`<div class="top"><div><p class="muted" style="margin:0">${h(A.cls)} · ${h(CLSNAME)} · 5학년 1학기 수학</p><h1>${title}</h1></div>
   <div><span class="muted">마지막 갱신 ${LAST?fmt(LAST):''} · 1분마다 자동</span> <button class="ghost" id="rf">새로고침</button> <button class="ghost" id="lo">로그아웃</button></div></div>
-  ${first?'<div class="card" style="border-color:var(--ok)"><b>이 학급의 교사 비밀번호가 정해졌어요.</b> 다음부터 같은 비밀번호로 들어와요.</div>':''}
+  ${first?'<div class="card" style="border-color:var(--ok)"><b>이 학급의 교사 비밀번호가 정해졌어요.</b> 다음부터 같은 비밀번호로 들어와요.</div>':''}${NEWCLS?'<div class="card" style="border-color:var(--ok)"><b>새 학급을 만들었어요.</b> 아래 주소와 학급 코드를 학생들에게 알려 주세요.</div>':''}
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center"><span><span class="muted">학생 주소</span> <b>${h(studentURL())}</b></span><span><span class="muted">학급 코드</span> <b style="font-size:20px;letter-spacing:.05em">${h(A.cls)}</b></span><button class="ghost" id="cpy">학생 안내 복사</button><span class="muted" id="cpm"></span></div>
   <div class="kpis"><div class="kpi"><b>${n}</b><span>참여 학생</span></div><div class="kpi"><b>${avg.toFixed(1)}<small style="font-size:18px">/${ST.length}</small></b><span>평균 통과 단계</span></div><div class="kpi ${help.length?'alert':''}"><b>${help.length}</b><span>도움 필요</span></div><div class="kpi"><b>${rvNow}</b><span>전시학습 중 · 다리 건넘 ${rvDone}회</span></div></div>
   <section class="card"><h2>도움이 필요한 학생</h2>${help.length?`<div class="help">${help.map(s=>s.help.map(x=>`<button class="hcard ${x.type==='rv'?'rv':''}" data-no="${s.no}"><div class="who">${s.no}번 ${h(s.name)}</div><div>${h(SID[x.sid].t)}</div>
     ${x.type==='rv'?`<span class="tag blue">전시학습 중: ${h(RID[x.rv]?.gr+' '+RID[x.rv]?.t)}</span>`:x.type==='fail'?`<span class="tag red">문제 ${x.fails}번 연속 미통과</span>`:`<span class="tag amber">설명 ${x.tries}번째 막힘</span>`}
@@ -131,7 +155,11 @@ function view(first){
   <tbody>${L.map(s=>`<tr><th class="nm" data-no="${s.no}">${s.no} ${h(s.name)} <span class="muted">${s.passed}</span></th>${ST.map(t=>{const x=s.st[t.id];if(!x)return `<td title="${h(t.t)}"></td>`;const c=x.passed?'c-p':s.rvOpen[t.id]?'c-r':x.fails>=2?'c-s':'c-t';return `<td class="${c}" title="${h(t.t)} · 최고 ${x.best}/5 · 시도 ${x.tries}">${x.passed?'':x.fails||''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">학생이 학급 코드로 들어오면 여기에 나타나요.</div>'}</section>
   <div class="two"><section class="card"><h2>가장 많이 막힌 단계</h2>${stuck.length?stuck.map(x=>`<div class="brow"><span title="${h(UID[x.t.u].t)}">${h(x.t.t)}</span><div class="bar"><i style="width:${x.fails/maxF*100}%"></i></div><span class="n">${x.fails}회 · ${x.who}명</span></div>`).join(''):'<div class="empty">아직 미통과 기록이 없어요.</div>'}<p class="muted">미통과 횟수 · 두 번 이상 시도한 학생 수</p></section>
   <section class="card"><h2>전시학습 연결 현황</h2>${rvStat.length?rvStat.map(x=>`<div class="brow"><span>${h(x.r.gr+' '+x.r.t)}</span><div class="bar b"><i style="width:${x.to/maxR*100}%"></i></div><span class="n">${x.to}회 · 통과 ${x.ok}</span></div>`).join(''):'<div class="empty">아직 전시학습으로 연결된 학생이 없어요.</div>'}<p class="muted">연결된 횟수 · 전시학습 통과 횟수</p></section></div>
+  <details class="card"><summary><b>관리자: 초대 코드 바꾸기</b> <span class="muted">새 학급을 만들 때 쓰는 코드</span></summary><form id="ivf" style="max-width:420px"><label for="io">지금 초대 코드</label><input id="io" autocomplete="off"><label for="in">새 초대 코드 (6자 이상)</label><input id="in" autocomplete="off"><div class="err" id="ive"></div><button>바꾸기</button></form></details>
   <section class="card" id="detail">${SEL?detail(L.find(s=>s.no===SEL)):'<p class="muted">학생 이름이나 도움 카드를 누르면 여기에 학습 기록이 보여요.</p>'}</section>`;
+  NEWCLS=false;
+  document.getElementById('cpy').onclick=async()=>{const t=`[5-1 수학 공부 하네스]\n주소: ${studentURL()}\n학급 코드: ${A.cls}\n번호와 이름(또는 별명)을 넣고 시작해요.`;try{await navigator.clipboard.writeText(t);document.getElementById('cpm').textContent='복사했어요.'}catch(e){document.getElementById('cpm').textContent='복사가 막혔어요. 주소와 코드를 직접 알려 주세요.'}};
+  document.getElementById('ivf').onsubmit=async e=>{e.preventDefault();const o=document.getElementById('io').value.trim(),nw=document.getElementById('in').value.trim(),m=document.getElementById('ive');if(nw.length<6){m.textContent='새 초대 코드는 6자 이상이어야 해요.';return}try{await call('mh_change_invite',{p_old:o,p_new:nw});m.style.color='var(--ok)';m.textContent='초대 코드를 바꿨어요.'}catch(err){m.style.color='';m.textContent=/invite/.test(err.message)?'지금 초대 코드가 맞지 않아요.':'서버에 연결할 수 없어요.'}};
   document.getElementById('rf').onclick=()=>load();
   document.getElementById('lo').onclick=()=>{A=null;try{sessionStorage.removeItem('mh-dash')}catch(e){}clearTimeout(timer);loginView()};
   app.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.no;document.getElementById('detail').innerHTML=detail(L.find(s=>s.no===SEL));try{document.getElementById('detail').scrollIntoView({behavior:'smooth'})}catch(e){}});
