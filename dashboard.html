@@ -67,8 +67,8 @@ table{border-collapse:collapse}
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="config.js?v=20261202d"></script>
-<script src="c1.js?v=20261202d"></script><script src="c2.js?v=20261202d"></script><script src="c3.js?v=20261202d"></script><script src="c4.js?v=20261202d"></script><script src="c5.js?v=20261202d"></script><script src="c6.js?v=20261202d"></script><script src="c7.js?v=20261202d"></script><script src="c8.js?v=20261202d"></script><script src="c9.js?v=20261202d"></script>
+<script src="config.js?v=20261202e"></script>
+<script src="c1.js?v=20261202e"></script><script src="c2.js?v=20261202e"></script><script src="c3.js?v=20261202e"></script><script src="c4.js?v=20261202e"></script><script src="c5.js?v=20261202e"></script><script src="c6.js?v=20261202e"></script><script src="c7.js?v=20261202e"></script><script src="c8.js?v=20261202e"></script><script src="c9.js?v=20261202e"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -142,9 +142,11 @@ function view(first){
   const maxF=Math.max(1,...stuck.map(x=>x.fails));
   const rvStat=RV.map(r=>({r,to:DATA.filter(e=>e.kind==='route'&&e.detail?.rv===r.id).length,ok:DATA.filter(e=>e.kind==='review'&&e.stage===r.id&&e.passed).length})).filter(x=>x.to>0).sort((a,b)=>b.to-a.to);
   const maxR=Math.max(1,...rvStat.map(x=>x.to));
+  const flagged=DATA.filter(e=>e.kind==='ask'&&e.detail?.flag&&Date.now()-new Date(e.created_at)<864e5).length;
   const title=!n?'아직 들어온 학생이 없어요':help.length?`지금 도움이 필요한 학생 ${help.length}명`:'막힌 학생 없이 순조로워요';
   app.innerHTML=`<div class="top"><div><p class="muted" style="margin:0">${h(A.cls)} · ${h(CLSNAME)} · 5학년 수학</p><h1>${title}</h1></div>
   <div><span class="muted">마지막 갱신 ${LAST?fmt(LAST):''} · 1분마다 자동</span> <button class="ghost" id="rf">새로고침</button> <button class="ghost" id="lo">로그아웃</button></div></div>
+  ${flagged?`<div class="card" style="border-color:var(--pen);border-width:2px"><b style="color:var(--pen)">오늘 마음을 살펴야 할 수 있는 질문이 ${flagged}건 있어요.</b> 아래 "학생 질문"에서 확인해 주세요.</div>`:''}
   ${first?'<div class="card" style="border-color:var(--ok)"><b>이 학급의 교사 비밀번호가 정해졌어요.</b> 다음부터 같은 비밀번호로 들어와요.</div>':''}${NEWCLS?'<div class="card" style="border-color:var(--ok)"><b>새 학급을 만들었어요.</b> 아래 주소와 학급 코드를 학생들에게 알려 주세요.</div>':''}
   <div class="card" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center"><span><span class="muted">학생 주소</span> <b>${h(studentURL())}</b></span><span><span class="muted">학급 코드</span> <b style="font-size:20px;letter-spacing:.05em">${h(A.cls)}</b></span><button class="ghost" id="cpy">학생 안내 복사</button><span class="muted" id="cpm"></span></div>
   <div class="kpis"><div class="kpi"><b>${n}</b><span>참여 학생</span></div><div class="kpi"><b>${avg.toFixed(1)}<small style="font-size:18px">/${SS.length}</small></b><span>평균 통과 단계 (${SEMV})</span></div><div class="kpi ${help.length?'alert':''}"><b>${help.length}</b><span>도움 필요</span></div><div class="kpi"><b>${rvNow}</b><span>전시학습 중 · 다리 건넘 ${rvDone}회</span></div></div>
@@ -157,6 +159,7 @@ function view(first){
   <div class="two"><section class="card"><h2>가장 많이 막힌 단계 <span class="muted">(${SEMV})</span></h2>${stuck.length?stuck.map(x=>`<div class="brow"><span title="${h(UID[x.t.u].t)}">${h(x.t.t)}</span><div class="bar"><i style="width:${x.fails/maxF*100}%"></i></div><span class="n">${x.fails}회 · ${x.who}명</span></div>`).join(''):'<div class="empty">아직 미통과 기록이 없어요.</div>'}<p class="muted">미통과 횟수 · 두 번 이상 시도한 학생 수</p></section>
   <section class="card"><h2>전시학습 연결 현황</h2>${rvStat.length?rvStat.map(x=>`<div class="brow"><span>${h(x.r.gr+' '+x.r.t)}</span><div class="bar b"><i style="width:${x.to/maxR*100}%"></i></div><span class="n">${x.to}회 · 통과 ${x.ok}</span></div>`).join(''):'<div class="empty">아직 전시학습으로 연결된 학생이 없어요.</div>'}<p class="muted">연결된 횟수 · 전시학습 통과 횟수</p></section></div>
   <details class="card"><summary><b>관리자: 초대 코드 바꾸기</b> <span class="muted">새 학급을 만들 때 쓰는 코드</span></summary><form id="ivf" style="max-width:420px"><label for="io">지금 초대 코드</label><input id="io" autocomplete="off"><label for="in">새 초대 코드 (6자 이상)</label><input id="in" autocomplete="off"><div class="err" id="ive"></div><button>바꾸기</button></form></details>
+  <section class="card"><h2>학생 질문 <span class="muted">(수학 도우미)</span></h2>${(()=>{const qs=DATA.filter(e=>e.kind==='ask').slice().reverse();const fl=qs.filter(e=>e.detail?.flag);const list=[...fl.slice(0,5),...qs.filter(e=>!e.detail?.flag).slice(0,10)];return list.length?list.map(e=>`<div class="ev" style="cursor:pointer" data-no="${e.student_no}"><time>${fmt(e.created_at)}</time><b>${e.student_no}번 ${h(e.student_name)}</b> <span class="muted">${h(e.stage==='home'?'학습 지도':stTitle(e.stage))}</span>${e.detail?.flag?' <span class="tag red">마음 살피기</span>':''}${e.detail?.off?' <span class="tag amber">수학 밖 질문</span>':''}<div class="quote">Q. ${h(e.detail?.q)}\nA. ${h(e.detail?.a)}</div></div>`).join(''):'<div class="empty">아직 질문이 없어요.</div>'})()}<p class="muted">"마음 살피기"는 학생이 힘들다는 이야기를 했을 수 있다는 표시예요. 꼭 직접 살펴봐 주세요.</p></section>
   <section class="card" id="detail">${SEL?detail(L.find(s=>s.no===SEL)):'<p class="muted">학생 이름이나 도움 카드를 누르면 여기에 학습 기록이 보여요.</p>'}</section>`;
   NEWCLS=false;
   app.querySelectorAll('[data-semv]').forEach(b=>b.onclick=()=>{SEMV=b.dataset.semv;view()});
@@ -177,6 +180,7 @@ function detail(s){
     if(e.kind==='quiz')return `<b>${h(t)}</b> 변형 문제 ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">통과</span>':'<span class="tag red">미통과</span>'}${(e.detail?.wrong||[]).map(w=>`<div class="muted">✗ ${h(w.q)} → 학생: ${h(w.yours)} / 정답: ${h(w.right)}</div>`).join('')}`;
     if(e.kind==='explain')return `<b>${h(t)}</b> 설명 ${e.passed?(e.detail?.helped?'<span class="tag amber">모범 설명 참고</span>':'<span class="tag" style="color:var(--ok)">통과</span>'):`<span class="tag amber">되묻기</span> <span class="muted">${h(e.detail?.missing||'')}</span>`}`;
     if(e.kind==='route')return `<b>${h(t)}</b> → <span class="tag blue">전시학습 연결: ${h(RID[e.detail?.rv]?.gr+' '+RID[e.detail?.rv]?.t)}</span>`;
+    if(e.kind==='ask')return `<b>질문</b> <span class="muted">${h(stTitle(e.stage==='home'?'':e.stage))}</span>${e.detail?.flag?' <span class="tag red">마음 살피기</span>':''}<div class="quote">Q. ${h(e.detail?.q)}\nA. ${h(e.detail?.a)}</div>`;
     if(e.kind==='review')return `<b>${h(t)}</b> ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">다리 건넘</span>':'<span class="tag red">다시 연습</span>'}`;return h(e.kind)};
   return `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><h2 style="margin:0">${s.no}번 ${h(s.name)} · ${s.passed}/${ST.length} 단계 통과</h2><span><button class="ghost" data-reset="${s.no}">학생 비밀번호 초기화</button> <span class="muted" id="rsm"></span></span></div>
   <div class="two"><div><h3>최근 활동</h3><div class="tl">${ev.map(e=>`<div class="ev"><time>${fmt(e.created_at)}</time>${line(e)}</div>`).join('')}</div></div>

@@ -45,7 +45,7 @@ function confirm(){
   document.getElementById('yes').onclick=()=>{try{sessionStorage.setItem('mh-me',S.cls+'/'+S.no)}catch(e){}V={view:'home'};render()};
   document.getElementById('no').onclick=()=>{V={view:'login',other:true};render()};
 }
-function render(){({confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
+function render(){updateAsk&&setTimeout(updateAsk,0);({confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
 
 function login(){
   const keep=!V.other;
@@ -264,5 +264,44 @@ function teacher(){
   $('fr').onclick=()=>{if(!pinOk())return;S.free=!S.free;save();teacher()};
   let arm=false;$('rs').onclick=e=>{if(!pinOk())return;if(!arm){arm=true;e.target.textContent='한 번 더 누르면 지워져요';return}const keep={cls:S.cls,clsName:S.clsName,no:S.no,name:S.name,pin:S.pin,q:S.q};S=Object.assign(blank(),keep);save();V={view:'home'};render()};
 }
+
+/* ---------- 수학 도우미 챗봇 ---------- */
+const plainL=(h,n)=>String(h||'').replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<table[\s\S]*?<\/table>/g,' [표] ').replace(/<svg[\s\S]*?<\/svg>/g,' [그림] ').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim().slice(0,n);
+const fracView=t=>esc(t).replace(/(\d+)(과|와) (\d+)\/(\d+)/g,(m,w,j,a,b)=>`${w}${fr(a,b)}`).replace(/(\d+)\/(\d+)/g,(m,a,b)=>fr(a,b)).replace(/\n/g,'<br>');
+let CH={key:'',msgs:[],busy:false,open:false};
+function askCtx(){const v=V.view;let sid=V.sid,rid=V.rid||(v==='rlearn'?V.rid:null),where='학습 지도',card='',problem='',mode='home',key='home';
+  if(rid&&RID[rid]){const r=RID[rid];where=`${r.gr} ${r.un} · ${r.t} (전시학습)`;card=plainL(r.card,500);key='r:'+rid;mode='review'}
+  else if(sid&&SID[sid]){const s=SID[sid],u=UID[s.u];where=`${u.sem} ${u.t} · ${s.t}`;card=plainL(s.card,500);key='s:'+sid;mode=v==='explain'?'explain':v==='quiz'?'quiz':'home'}
+  if(v==='quiz'&&V.set&&V.set[V.i]){const p=V.set[V.i];problem=plainL(p.q,240)+(p.opts?' 보기: '+p.opts.map(o=>plainL(o,40)).join(' / '):'');mode=V.rid?'review':'quiz'}
+  return{where,card,problem,mode,key,stage:rid||sid||'home'}}
+function updateAsk(){let b=document.getElementById('askbtn');const show=S.cls&&S.pin&&!['login','confirm'].includes(V.view);
+  if(!b){document.body.insertAdjacentHTML('beforeend',`<button id="askbtn" aria-expanded="false" aria-controls="askpan"><span aria-hidden="true">?</span> 질문하기</button>
+  <section id="askpan" role="dialog" aria-label="수학 도우미" hidden><header><b>수학 도우미</b><span class="muted" id="askwhere"></span><button id="askx" class="ghost" aria-label="닫기">✕</button></header>
+  <div id="asklog" aria-live="polite"></div><div id="asksug"></div><form id="askf"><textarea id="askq" rows="2" maxlength="300" placeholder="헷갈리는 것을 물어보세요"></textarea><button id="asksend">보내기</button></form><div class="muted" style="font-size:12px;padding:0 12px 10px">정답은 알려 주지 않아요. 대신 생각하는 길을 같이 찾아요. 질문은 선생님도 볼 수 있어요.</div></section>`);
+    b=document.getElementById('askbtn');b.onclick=()=>toggleAsk(!CH.open);document.getElementById('askx').onclick=()=>toggleAsk(false);
+    document.getElementById('askf').onsubmit=e=>{e.preventDefault();sendAsk(document.getElementById('askq').value)};
+    document.getElementById('askq').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAsk(e.target.value)}};}
+  b.hidden=!show;if(!show)toggleAsk(false);else if(CH.open)drawAsk()}
+function toggleAsk(o){CH.open=o;const p=document.getElementById('askpan'),b=document.getElementById('askbtn');if(!p)return;p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){drawAsk();setTimeout(()=>document.getElementById('askq').focus(),0)}}
+function drawAsk(){const c=askCtx();if(CH.key!==c.key){CH.key=c.key;CH.msgs=[]}
+  document.getElementById('askwhere').textContent=c.where;
+  const log=document.getElementById('asklog');
+  log.innerHTML=`<div class="bub ai">헷갈리는 걸 편하게 물어보세요! 정답 대신 힌트와 질문으로 같이 생각해 볼게요.</div>`+CH.msgs.map(m=>`<div class="bub ${m.role==='user'?'me':'ai'}${m.flag?' flag':''}">${m.role==='user'?esc(m.text):fracView(m.text)}</div>`).join('')+(CH.busy?'<div class="bub ai">생각하는 중…</div>':'');
+  log.scrollTop=log.scrollHeight;
+  const sug=c.mode==='quiz'||c.mode==='review'?['이 문제는 어디서부터 생각해요?','힌트 하나만 주세요','비슷한 쉬운 예를 보여 주세요']:c.mode==='explain'?['무엇을 꼭 써야 할까요?','이 개념이 왜 그렇게 돼요?']:['이 개념이 무슨 뜻이에요?','예를 하나 더 보여 주세요'];
+  document.getElementById('asksug').innerHTML=CH.msgs.length?'':sug.map(t=>`<button type="button" class="ghost">${esc(t)}</button>`).join('');
+  document.querySelectorAll('#asksug button').forEach(x=>x.onclick=()=>sendAsk(x.textContent));
+  document.getElementById('asksend').disabled=CH.busy}
+async function sendAsk(text){text=String(text||'').trim();if(!text||CH.busy)return;const c=askCtx();if(CH.key!==c.key){CH.key=c.key;CH.msgs=[]}
+  const hist=CH.msgs.slice(-6);CH.msgs.push({role:'user',text});CH.busy=true;document.getElementById('askq').value='';drawAsk();
+  let msg='';
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch(`${MH_CFG.url}/functions/v1/mh-ask`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify({cls:S.cls,no:S.no,pin:S.pin,name:S.name,stage:c.stage,q:text,ctx:{where:c.where,card:c.card,problem:c.problem,mode:c.mode},history:hist})});
+    clearTimeout(tm);const j=await r.json();
+    if(j.ok){CH.msgs.push({role:'assistant',text:j.answer,flag:j.flag})}
+    else msg=j.error==='too many'?'질문을 많이 했어요. 10분쯤 쉬었다가 다시 물어봐요. 급하면 선생님께 물어봐요!':j.error==='wrong pin'?'비밀번호가 바뀌었어요. 이름 옆 "바꾸기"를 눌러 다시 들어와 주세요.':'지금은 답하기 어려워요. 선생님께 물어봐요.'}
+  catch(e){msg='인터넷 연결을 확인해 주세요. 안 되면 선생님께 물어봐요.'}
+  if(msg)CH.msgs.push({role:'assistant',text:msg});
+  CH.busy=false;drawAsk()}
 render();flush();
 }
