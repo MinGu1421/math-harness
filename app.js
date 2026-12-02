@@ -105,14 +105,26 @@ function explain(){
   bindBack();
   const tx=document.getElementById('tx');tx.oninput=()=>{st.text=tx.value;save();document.getElementById('er').textContent=''};
   const go=()=>{V={view:'quiz',sid:V.sid,set:makeRound(V.sid),i:0,score:0,wrongs:[]};render()};
-  document.getElementById('chk').onclick=()=>{
-    const r=checkExplain(V.sid,tx.value);
-    if(r.short){document.getElementById('er').textContent='조금 더 자세히 써 주세요. (띄어쓰기 빼고 20자 이상)';return}
+  const pass=(ai)=>{st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:false,ai:!!ai,text:tx.value.slice(0,600)});
+    document.getElementById('after').innerHTML=`<div class="good"><b>통과! ${ai&&ai.praise?esc(ai.praise):'빠진 곳 없이 설명했어요.'}</b><br><span class="muted">선생님 설명과 비교해 보세요:</span><br>${esc(s.model)}</div><div class="row"><button id="qz">변형 문제 5개 풀기</button></div>`;
+    document.getElementById('chk').disabled=true;document.getElementById('qz').onclick=go};
+  document.getElementById('chk').onclick=async()=>{
+    const r=checkExplain(V.sid,tx.value),er=document.getElementById('er'),btn=document.getElementById('chk');
+    if(r.short){er.textContent='조금 더 자세히 써 주세요. (띄어쓰기 빼고 20자 이상)';return}
     st.tries++;save();
+    if(!/\d/.test(tx.value)){send('explain',V.sid,null,null,false,{tries:st.tries,missing:DIG[1],text:tx.value.slice(0,600)});V.miss=[DIG];render();return}
+    btn.disabled=true;er.textContent='선생님 AI가 설명을 읽고 있어요…';
+    let ai=null;
+    try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+      const res=await fetch(`${MH_CFG.url}/functions/v1/mh-evaluate`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify({cls:S.cls,title:s.t,star:s.star,model:s.model,ideas:s.rub.filter(x=>x!==DIG).map(x=>x[1]),text:tx.value})});
+      clearTimeout(tm);const j=await res.json();if(j&&j.ok)ai=j}catch(e){}
+    btn.disabled=false;er.textContent='';
+    if(ai){
+      if(ai.pass)return pass(ai);
+      const q=ai.question||'설명에서 빠진 생각이 있어요. 개념을 다시 떠올려 볼까요?';
+      send('explain',V.sid,null,null,false,{tries:st.tries,ai:true,issue:ai.issue,missing:q,text:tx.value.slice(0,600)});V.miss=[[null,q]];render();return}
     if(r.miss.length){send('explain',V.sid,null,null,false,{tries:st.tries,missing:r.miss[0][1],text:tx.value.slice(0,600)});V.miss=r.miss;render();return}
-    st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:false,text:tx.value.slice(0,600)});
-    document.getElementById('after').innerHTML=`<div class="good"><b>통과! 빠진 곳 없이 설명했어요.</b><br><span class="muted">선생님 설명과 비교해 보세요:</span><br>${esc(s.model)}</div><div class="row"><button id="qz">변형 문제 5개 풀기</button></div>`;
-    document.getElementById('chk').disabled=true;document.getElementById('qz').onclick=go;
+    pass(null);
   };
   const pk=document.getElementById('peek');if(pk)pk.onclick=()=>{st.helped=true;st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:true,text:tx.value.slice(0,600)});
     document.getElementById('after').innerHTML=`<div class="good"><b>모범 설명</b><br>${esc(s.model)}<br><span class="muted">읽고 나서 내 설명을 고쳐 두면 다음에 더 좋아요.</span></div><div class="row"><button id="qz">변형 문제 5개 풀기</button></div>`;
