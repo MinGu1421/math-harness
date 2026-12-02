@@ -113,12 +113,13 @@ function explain(){
   app.innerHTML=`<div class="narrow">${back()}${stepPills(1)}<div class="sheet">${crumb(V.sid)}<h2>내 말로 설명하기</h2>
   <p>"${s.t}"을(를) 친구에게 알려 주듯 써 보세요. <span class="muted">숫자 예시도 하나 넣어요.</span></p>
   <p class="muted">개념 카드는 보지 않고 내 기억으로 써요. 붙여넣기는 할 수 없어요.</p>
-  ${ask}${q}<textarea id="tx" placeholder="예) 이건 먼저 …">${esc(st.text)}</textarea><div class="err" id="er"></div>
+  ${ask}${q}<div class="syms" role="group" aria-label="수학 기호 넣기"><span class="muted">기호 넣기</span>${[["×","곱하기"],["÷","나누기"],["+","더하기"],["−","빼기"],["=","같다"],["(","여는 괄호"],[")","닫는 괄호"],["/","분수 막대 (2/3)"],["<","작다"],[">","크다"],["cm²","제곱센티미터"],["m²","제곱미터"]].map(([c,l])=>`<button type="button" data-sym="${c}" aria-label="${l}" title="${l}">${c}</button>`).join("")}</div><textarea id="tx" placeholder="예) 이건 먼저 …">${esc(st.text)}</textarea><div class="err" id="er"></div>
   <div class="row"><button id="chk">선생님께 확인받기</button>${st.tries>=3&&!st.ok?'<button class="ghost" id="peek">모범 설명 보고 넘어가기</button>':''}${st.ok&&!V.retry&&!V.back?'<button class="ghost" id="skip">바로 문제 풀기</button>':''}</div>
   <p class="muted">시도 ${st.tries}번 · 3번 시도하면 모범 설명을 볼 수 있어요.</p><div id="after"></div></div></div>`;
   bindBack();
   const tx=document.getElementById('tx');tx.oninput=()=>{st.text=tx.value;save();document.getElementById('er').textContent=''};
   const noPaste=e=>{e.preventDefault();document.getElementById('er').textContent='붙여넣기는 할 수 없어요. 내 말로 직접 써 봐요!'};tx.addEventListener('paste',noPaste);tx.addEventListener('drop',noPaste);
+  app.querySelectorAll('[data-sym]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const c=b.dataset.sym,a=tx.selectionStart??tx.value.length,z=tx.selectionEnd??a;const bf=tx.value.slice(0,a),af=tx.value.slice(z);let ins=c;if('×÷+−=<>'.includes(c)){if(bf&&!/\s$/.test(bf))ins=' '+ins;if(!/^\s/.test(af))ins+=' '}tx.value=bf+ins+af;const p=a+ins.length;tx.focus();try{tx.setSelectionRange(p,p)}catch(_){}tx.dispatchEvent(new Event('input'))}});
   const go=()=>{V={view:'quiz',sid:V.sid,set:makeRound(V.sid),i:0,score:0,wrongs:[]};render()};
   const pass=(ai)=>{st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:false,ai:!!ai,text:tx.value.slice(0,600)});
     document.getElementById('after').innerHTML=`<div class="good"><b>통과! ${ai&&ai.praise?esc(ai.praise):'빠진 곳 없이 설명했어요.'}</b><br><span class="muted">선생님 설명과 비교해 보세요:</span><br>${esc(s.model)}</div><div class="row"><button id="qz">변형 문제 5개 풀기</button></div>`;
