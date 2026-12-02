@@ -162,7 +162,10 @@ function view(first){
   document.getElementById('ivf').onsubmit=async e=>{e.preventDefault();const o=document.getElementById('io').value.trim(),nw=document.getElementById('in').value.trim(),m=document.getElementById('ive');if(nw.length<6){m.textContent='새 초대 코드는 6자 이상이어야 해요.';return}try{await call('mh_change_invite',{p_old:o,p_new:nw});m.style.color='var(--ok)';m.textContent='초대 코드를 바꿨어요.'}catch(err){m.style.color='';m.textContent=/invite/.test(err.message)?'지금 초대 코드가 맞지 않아요.':'서버에 연결할 수 없어요.'}};
   document.getElementById('rf').onclick=()=>load();
   document.getElementById('lo').onclick=()=>{A=null;try{sessionStorage.removeItem('mh-dash')}catch(e){}clearTimeout(timer);loginView()};
-  app.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.no;document.getElementById('detail').innerHTML=detail(L.find(s=>s.no===SEL));try{document.getElementById('detail').scrollIntoView({behavior:'smooth'})}catch(e){}});
+  const bindReset=()=>{const r=document.querySelector('[data-reset]');if(!r)return;let arm=false;r.onclick=async()=>{const no=+r.dataset.reset,m=document.getElementById('rsm');if(!arm){arm=true;r.textContent=`${no}번 비밀번호를 초기화할까요? 한 번 더 누르기`;return}
+    try{await call('mh_reset_student_pin',{p_class:A.cls,p_pw:A.pw,p_no:no});r.textContent='학생 비밀번호 초기화';arm=false;m.textContent='초기화했어요. 학생이 다음에 들어올 때 새 4자리를 정해요.'}catch(e){m.textContent='초기화하지 못했어요. 다시 로그인해 주세요.'}}};
+  bindReset();
+  app.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.no;document.getElementById('detail').innerHTML=detail(L.find(s=>s.no===SEL));bindReset();try{document.getElementById('detail').scrollIntoView({behavior:'smooth'})}catch(e){}});
 }
 function detail(s){
   if(!s)return '';
@@ -173,7 +176,7 @@ function detail(s){
     if(e.kind==='explain')return `<b>${h(t)}</b> 설명 ${e.passed?(e.detail?.helped?'<span class="tag amber">모범 설명 참고</span>':'<span class="tag" style="color:var(--ok)">통과</span>'):`<span class="tag amber">되묻기</span> <span class="muted">${h(e.detail?.missing||'')}</span>`}`;
     if(e.kind==='route')return `<b>${h(t)}</b> → <span class="tag blue">전시학습 연결: ${h(RID[e.detail?.rv]?.gr+' '+RID[e.detail?.rv]?.t)}</span>`;
     if(e.kind==='review')return `<b>${h(t)}</b> ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">다리 건넘</span>':'<span class="tag red">다시 연습</span>'}`;return h(e.kind)};
-  return `<h2>${s.no}번 ${h(s.name)} · ${s.passed}/${ST.length} 단계 통과</h2>
+  return `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><h2 style="margin:0">${s.no}번 ${h(s.name)} · ${s.passed}/${ST.length} 단계 통과</h2><span><button class="ghost" data-reset="${s.no}">학생 비밀번호 초기화</button> <span class="muted" id="rsm"></span></span></div>
   <div class="two"><div><h3>최근 활동</h3><div class="tl">${ev.map(e=>`<div class="ev"><time>${fmt(e.created_at)}</time>${line(e)}</div>`).join('')}</div></div>
   <div><h3>학생이 쓴 설명</h3>${texts.length?texts.map(t=>`<div class="ev"><b>${h(t.t)}</b>${s.st[t.id].helped?' <span class="tag amber">모범 설명 참고</span>':''}<div class="quote">${h(s.st[t.id].text)}</div></div>`).join(''):'<p class="muted">아직 통과한 설명이 없어요.</p>'}</div></div>`;
 }

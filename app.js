@@ -15,10 +15,10 @@ const plain=h=>String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?
 const api=async(fn,body)=>{const r=await fetch(`${MH_CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('HTTP '+r.status))}const t=await r.text();return t?JSON.parse(t):null};
 let flushing=false;
 async function flush(){if(flushing||!S.q.length||!S.cls)return;flushing=true;
-  try{while(S.q.length){const e=S.q[0];await api('mh_submit',{p_class:S.cls,p_no:S.no,p_name:S.name,p_kind:e.kind,p_stage:e.stage,p_score:e.score,p_total:e.total,p_passed:e.passed,p_detail:e.detail});S.q.shift();save()}}
-  catch(e){}finally{flushing=false;syncBadge()}}
-function send(kind,stage,score,total,passed,detail){S.q.push({kind,stage,score:score??null,total:total??null,passed:passed??null,detail:detail||{}});if(S.q.length>300)S.q=S.q.slice(-300);save();flush()}
-function syncBadge(){const el=document.getElementById('sync');if(!el)return;el.className='sync'+(S.q.length?' warn':'');el.textContent=S.q.length?`선생님께 보낼 기록 ${S.q.length}건 대기 중 (인터넷이 연결되면 자동 전송)`:'기록이 선생님께 저장됐어요'}
+  try{while(S.q.length){const e=S.q[0],w=e.who||{cls:S.cls,no:S.no,pin:S.pin,name:S.name};await api('mh_submit2',{p_class:w.cls,p_no:w.no,p_pin:w.pin,p_name:w.name,p_kind:e.kind,p_stage:e.stage,p_score:e.score,p_total:e.total,p_passed:e.passed,p_detail:e.detail});S.q.shift();S.pinBad=false;save()}}
+  catch(e){if(/wrong pin/.test(e.message)){S.pinBad=true;save()}}finally{flushing=false;syncBadge()}}
+function send(kind,stage,score,total,passed,detail){S.q.push({who:{cls:S.cls,no:S.no,pin:S.pin,name:S.name},kind,stage,score:score??null,total:total??null,passed:passed??null,detail:detail||{}});if(S.q.length>300)S.q=S.q.slice(-300);save();flush()}
+function syncBadge(){const el=document.getElementById('sync');if(!el)return;el.className='sync'+(S.q.length?' warn':'');el.textContent=S.pinBad&&S.q.length?'비밀번호가 바뀌었어요. 이름 옆 "바꾸기"를 눌러 다시 들어와 주세요.':S.q.length?`선생님께 보낼 기록 ${S.q.length}건 대기 중 (인터넷이 연결되면 자동 전송)`:'기록이 선생님께 저장됐어요'}
 setInterval(flush,30000);window.addEventListener('online',flush);
 
 /* ---------- 잠금 ---------- */
@@ -31,33 +31,47 @@ const nextStage=()=>ST.find(s=>stageOpen(s.id)&&!ss(s.id).passed);
 const LOCK='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 
 const app=document.getElementById('app');
-let V={view:S.cls?'home':'login'};
+let me=false;try{me=sessionStorage.getItem('mh-me')===S.cls+'/'+S.no}catch(e){}
+let V={view:!S.cls||!S.pin?'login':me?'home':'confirm'};
 const back=()=>`<button class="ghost" id="home">← 학습 지도로</button>`;
 const bindBack=()=>{const b=document.getElementById('home');if(b)b.onclick=()=>{V={view:'home'};render()}};
 const stepPills=cur=>`<div class="steps">${['개념','내 말로 설명','변형 문제','결과'].map((t,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${t}</span>`).join('')}</div>`;
 const crumb=sid=>{const s=SID[sid],u=UID[s.u];return `<p class="muted" style="margin:0">${u.no} ${u.t} · ${s.c}</p>`};
 const rvLabel=r=>`${r.gr} ${r.un} · ${r.t}`;
 
-function render(){({login,home,learn,explain,quiz,result,notes,teacher,rlearn})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
+function confirm(){
+  app.innerHTML=`<div class="login sheet"><h1 style="font-size:30px">${S.no}번 ${esc(S.name)} 맞나요?</h1><p class="muted">${esc(S.clsName||S.cls)}</p><div class="row"><button id="yes">네, 저예요</button><button class="ghost" id="no">아니에요</button></div></div>`;
+  document.getElementById('yes').onclick=()=>{try{sessionStorage.setItem('mh-me',S.cls+'/'+S.no)}catch(e){}V={view:'home'};render()};
+  document.getElementById('no').onclick=()=>{V={view:'login',other:true};render()};
+}
+function render(){({confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
 
 function login(){
+  const keep=!V.other;
   app.innerHTML=`<div class="login sheet"><h1 style="font-size:32px">5-1 수학 공부 하네스</h1><p class="muted">선생님이 알려 준 학급 코드와 내 번호를 넣어요.</p>
   <form id="f"><label for="lc">학급 코드</label><input id="lc" autocomplete="off" placeholder="예: HONGSAN5" value="${esc(S.cls)}" style="text-transform:uppercase">
-  <label for="ln">번호</label><input id="ln" inputmode="numeric" placeholder="예: 7" value="${S.no||''}">
-  <label for="lm">이름 (또는 별명)</label><input id="lm" maxlength="12" placeholder="예: 김하늘" value="${esc(S.name)}">
+  <label for="ln">번호</label><input id="ln" inputmode="numeric" placeholder="예: 7" value="${keep&&S.no?S.no:''}">
+  <label for="lm">이름 (또는 별명)</label><input id="lm" maxlength="12" placeholder="예: 김하늘" value="${keep?esc(S.name):''}">
+  <label for="lp">내 비밀번호 (숫자 4자리)</label><input id="lp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="처음이면 지금 정해요">
+  <p class="muted" style="margin:6px 0 0">처음 들어올 때 넣은 4자리가 내 비밀번호가 돼요. 잊어버리면 선생님께 말해요.</p>
   <div class="err" id="er"></div><div class="row"><button id="go" type="submit">시작하기</button></div></form></div>`;
+  document.getElementById('lp').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)};
   document.getElementById('f').onsubmit=async e=>{e.preventDefault();const $=id=>document.getElementById(id),er=$('er');
-    const cls=$('lc').value.trim().toUpperCase(),no=+$('ln').value,name=$('lm').value.trim();
+    const cls=$('lc').value.trim().toUpperCase(),no=+$('ln').value,name=$('lm').value.trim(),pin=$('lp').value;
     if(!/^[A-Z0-9]{4,12}$/.test(cls)){er.textContent='학급 코드를 확인해 주세요.';return}
     if(!(no>=1&&no<=60)){er.textContent='번호는 1~60 사이 숫자로 써 주세요.';return}
     if(!name){er.textContent='이름(또는 별명)을 써 주세요.';return}
+    if(!/^\d{4}$/.test(pin)){er.textContent='비밀번호는 숫자 4자리로 써 주세요.';return}
     $('go').disabled=true;er.textContent='확인하는 중…';
-    try{const nm=await api('mh_check_class',{p_class:cls});if(!nm&&nm!==''){er.textContent='없는 학급 코드예요. 선생님께 다시 물어봐요.';$('go').disabled=false;return}
-      if(S.cls&&(S.cls!==cls||S.no!==no)){const q=S.q;S=blank();S.q=[]}
-      S.cls=cls;S.clsName=nm||'';S.no=no;S.name=name;save();
-      try{const done=await api('mh_my_progress',{p_class:cls,p_no:no});(done||[]).forEach(id=>{if(SID[id])ss(id).passed=true,ss(id).ok=true;if(RID[id])rs(id).passed=true});save()}catch(e){}
-      V={view:'home'};render();flush();
-    }catch(err){er.textContent='서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.';$('go').disabled=false}};
+    try{const r=await api('mh_student_login',{p_class:cls,p_no:no,p_name:name,p_pin:pin});
+      if(S.cls&&(S.cls!==cls||S.no!==no)){const q=S.q;S=blank();S.q=q}
+      S.cls=cls;S.clsName=r.class_name||'';S.no=no;S.name=name;S.pin=pin;S.pinBad=false;
+      S.q.forEach(x=>{if(x.who&&x.who.cls===cls&&x.who.no===no)x.who.pin=pin});
+      (r.passed||[]).forEach(id=>{if(SID[id]){ss(id).passed=true;ss(id).ok=true}if(RID[id])rs(id).passed=true});save();
+      try{sessionStorage.setItem('mh-me',cls+'/'+no)}catch(_){}
+      V={view:'home',first:r.first};render();flush();
+    }catch(err){const m=err.message||'';$('go').disabled=false;
+      er.textContent=/wrong pin/.test(m)?'비밀번호가 달라요. 잊어버렸으면 선생님께 말해요.':/unknown class/.test(m)?'없는 학급 코드예요. 선생님께 다시 물어봐요.':'서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.'}};
 }
 function home(){
   const total=ST.length,done=ST.filter(s=>ss(s.id).passed).length,nx=nextStage();
@@ -98,12 +112,13 @@ function explain(){
   const q=V.miss&&V.miss.length?`<div class="redpen">선생님 질문: ${V.miss[0][1]}</div>`:'';
   app.innerHTML=`<div class="narrow">${back()}${stepPills(1)}<div class="sheet">${crumb(V.sid)}<h2>내 말로 설명하기</h2>
   <p>"${s.t}"을(를) 친구에게 알려 주듯 써 보세요. <span class="muted">숫자 예시도 하나 넣어요.</span></p>
-  <details><summary class="muted">개념 다시 보기</summary>${s.card}</details>
+  <p class="muted">개념 카드는 보지 않고 내 기억으로 써요. 붙여넣기는 할 수 없어요.</p>
   ${ask}${q}<textarea id="tx" placeholder="예) 이건 먼저 …">${esc(st.text)}</textarea><div class="err" id="er"></div>
   <div class="row"><button id="chk">선생님께 확인받기</button>${st.tries>=3&&!st.ok?'<button class="ghost" id="peek">모범 설명 보고 넘어가기</button>':''}${st.ok&&!V.retry&&!V.back?'<button class="ghost" id="skip">바로 문제 풀기</button>':''}</div>
   <p class="muted">시도 ${st.tries}번 · 3번 시도하면 모범 설명을 볼 수 있어요.</p><div id="after"></div></div></div>`;
   bindBack();
   const tx=document.getElementById('tx');tx.oninput=()=>{st.text=tx.value;save();document.getElementById('er').textContent=''};
+  const noPaste=e=>{e.preventDefault();document.getElementById('er').textContent='붙여넣기는 할 수 없어요. 내 말로 직접 써 봐요!'};tx.addEventListener('paste',noPaste);tx.addEventListener('drop',noPaste);
   const go=()=>{V={view:'quiz',sid:V.sid,set:makeRound(V.sid),i:0,score:0,wrongs:[]};render()};
   const pass=(ai)=>{st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:false,ai:!!ai,text:tx.value.slice(0,600)});
     document.getElementById('after').innerHTML=`<div class="good"><b>통과! ${ai&&ai.praise?esc(ai.praise):'빠진 곳 없이 설명했어요.'}</b><br><span class="muted">선생님 설명과 비교해 보세요:</span><br>${esc(s.model)}</div><div class="row"><button id="qz">변형 문제 5개 풀기</button></div>`;
@@ -226,7 +241,7 @@ function teacher(){
   bindBack();const $=id=>document.getElementById(id);
   const pinOk=()=>{const v=$('pin').value;if(!/^\d{4}$/.test(v)){$('pmsg').textContent='4자리 숫자를 넣어 주세요.';return false}if(!S.pin){S.pin=v;save();return true}if(v!==S.pin){$('pmsg').textContent='비밀번호가 달라요.';return false}return true};
   $('fr').onclick=()=>{if(!pinOk())return;S.free=!S.free;save();teacher()};
-  let arm=false;$('rs').onclick=e=>{if(!pinOk())return;if(!arm){arm=true;e.target.textContent='한 번 더 누르면 지워져요';return}const keep={cls:S.cls,clsName:S.clsName,no:S.no,name:S.name,q:S.q};S=Object.assign(blank(),keep);save();V={view:'home'};render()};
+  let arm=false;$('rs').onclick=e=>{if(!pinOk())return;if(!arm){arm=true;e.target.textContent='한 번 더 누르면 지워져요';return}const keep={cls:S.cls,clsName:S.clsName,no:S.no,name:S.name,pin:S.pin,q:S.q};S=Object.assign(blank(),keep);save();V={view:'home'};render()};
 }
 render();flush();
 }
