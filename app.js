@@ -113,12 +113,29 @@ function explain(){
   app.innerHTML=`<div class="narrow">${back()}${stepPills(1)}<div class="sheet">${crumb(V.sid)}<h2>내 말로 설명하기</h2>
   <p>"${s.t}"을(를) 친구에게 알려 주듯 써 보세요. <span class="muted">숫자 예시도 하나 넣어요.</span></p>
   <p class="muted">개념 카드는 보지 않고 내 기억으로 써요. 붙여넣기는 할 수 없어요.</p>
-  ${ask}${q}<div class="syms" role="group" aria-label="수학 기호 넣기"><span class="muted">기호 넣기</span>${[["×","곱하기"],["÷","나누기"],["+","더하기"],["−","빼기"],["=","같다"],["(","여는 괄호"],[")","닫는 괄호"],["/","분수 막대 (2/3)"],["<","작다"],[">","크다"],["cm²","제곱센티미터"],["m²","제곱미터"]].map(([c,l])=>`<button type="button" data-sym="${c}" aria-label="${l}" title="${l}">${c}</button>`).join("")}</div><textarea id="tx" placeholder="예) 이건 먼저 …">${esc(st.text)}</textarea><div class="err" id="er"></div>
+  ${ask}${q}<div class="syms" role="group" aria-label="수학 기호 넣기"><span class="muted">기호 넣기</span>${[["×","곱하기"],["÷","나누기"],["+","더하기"],["−","빼기"],["=","같다"],["(","여는 괄호"],[")","닫는 괄호"],["/","분수 막대 (2/3)"],["<","작다"],[">","크다"],["cm²","제곱센티미터"],["m²","제곱미터"]].map(([c,l])=>`<button type="button" data-sym="${c}" aria-label="${l}" title="${l}">${c}</button>`).join("")}<button type="button" id="frbtn" class="frbtn" aria-label="분수 넣기" aria-expanded="false"><span class="fr"><span>□</span><span>□</span></span> 분수</button></div><div id="frpan" class="frpan" hidden><div class="ans"><input id="fw" inputmode="numeric" aria-label="자연수 부분(없으면 비워 두기)" placeholder="자연수"><span class="frin"><input id="fn" inputmode="numeric" aria-label="분자" placeholder="분자"><i></i><input id="fd" inputmode="numeric" aria-label="분모" placeholder="분모"></span><button type="button" id="frok">넣기</button><button type="button" class="ghost" id="frx">닫기</button></div><div class="muted">대분수면 자연수 칸도 써요. 진분수·가분수면 자연수 칸은 비워 둬요.</div><div class="err" id="fre"></div></div><textarea id="tx" placeholder="예) 이건 먼저 …">${esc(st.text)}</textarea><div class="pv" id="pv" aria-live="polite"></div><div class="err" id="er"></div>
   <div class="row"><button id="chk">선생님께 확인받기</button>${st.tries>=3&&!st.ok?'<button class="ghost" id="peek">모범 설명 보고 넘어가기</button>':''}${st.ok&&!V.retry&&!V.back?'<button class="ghost" id="skip">바로 문제 풀기</button>':''}</div>
   <p class="muted">시도 ${st.tries}번 · 3번 시도하면 모범 설명을 볼 수 있어요.</p><div id="after"></div></div></div>`;
   bindBack();
   const tx=document.getElementById('tx');tx.oninput=()=>{st.text=tx.value;save();document.getElementById('er').textContent=''};
   const noPaste=e=>{e.preventDefault();document.getElementById('er').textContent='붙여넣기는 할 수 없어요. 내 말로 직접 써 봐요!'};tx.addEventListener('paste',noPaste);tx.addEventListener('drop',noPaste);
+  let sel=[tx.value.length,tx.value.length];const keepSel=()=>{sel=[tx.selectionStart??tx.value.length,tx.selectionEnd??tx.value.length]};['keyup','mouseup','select','blur','input'].forEach(ev=>tx.addEventListener(ev,keepSel));
+  const pv=document.getElementById('pv');
+  const showPv=()=>{const t=tx.value.trim();if(!/\d+\/\d+/.test(t)){pv.innerHTML='';return}
+    pv.innerHTML='<span class="muted">미리보기 </span>'+esc(t).replace(/(\d+)(과|와) (\d+)\/(\d+)/g,(m,w,j,n,d)=>`${w}${fr(n,d)}`).replace(/(\d+)\/(\d+)/g,(m,n,d)=>fr(n,d))};
+  tx.addEventListener('input',showPv);showPv();
+  const frbtn=document.getElementById('frbtn'),pan=document.getElementById('frpan'),$f=id=>document.getElementById(id);
+  const openPan=o=>{pan.hidden=!o;frbtn.setAttribute('aria-expanded',String(o));if(o){['fw','fn','fd'].forEach(i=>$f(i).value='');$f('fre').textContent='';$f('fn').focus()}else tx.focus()};
+  frbtn.onmousedown=e=>e.preventDefault();frbtn.onclick=()=>{keepSel();openPan(pan.hidden)};
+  ['fw','fn','fd'].forEach(i=>{const x=$f(i);x.oninput=()=>{x.value=x.value.replace(/\D/g,'').slice(0,3);$f('fre').textContent=''};x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$f('frok').click()}if(e.key==='Escape')openPan(false)}});
+  $f('frx').onclick=()=>openPan(false);
+  $f('frok').onclick=()=>{const w=$f('fw').value,n=$f('fn').value,d=$f('fd').value;
+    if(!n||!d){$f('fre').textContent='분자와 분모를 모두 써 주세요.';return}
+    if(+d===0){$f('fre').textContent='분모는 0이 될 수 없어요.';return}
+    const piece=(w&&+w>0?`${wa(+w)} `:'')+`${+n}/${+d}`;
+    const[a,z]=sel,bf=tx.value.slice(0,a),af=tx.value.slice(z);
+    const ins=(bf&&!/\s$/.test(bf)?' ':'')+piece+(af&&!/^\s/.test(af)?' ':'');
+    tx.value=bf+ins+af;const p=a+ins.length;openPan(false);try{tx.setSelectionRange(p,p)}catch(_){}sel=[p,p];tx.dispatchEvent(new Event('input'))};
   app.querySelectorAll('[data-sym]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const c=b.dataset.sym,a=tx.selectionStart??tx.value.length,z=tx.selectionEnd??a;const bf=tx.value.slice(0,a),af=tx.value.slice(z);let ins=c;if('×÷+−=<>'.includes(c)){if(bf&&!/\s$/.test(bf))ins=' '+ins;if(!/^\s/.test(af))ins+=' '}tx.value=bf+ins+af;const p=a+ins.length;tx.focus();try{tx.setSelectionRange(p,p)}catch(_){}tx.dispatchEvent(new Event('input'))}});
   const go=()=>{V={view:'quiz',sid:V.sid,set:makeRound(V.sid),i:0,score:0,wrongs:[]};render()};
   const pass=(ai)=>{st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:false,ai:!!ai,text:tx.value.slice(0,600)});
