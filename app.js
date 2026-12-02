@@ -286,9 +286,9 @@ function toggleAsk(o){CH.open=o;const p=document.getElementById('askpan'),b=docu
 function drawAsk(){const c=askCtx();if(CH.key!==c.key){CH.key=c.key;CH.msgs=[]}
   document.getElementById('askwhere').textContent=c.where;
   const log=document.getElementById('asklog');
-  log.innerHTML=`<div class="bub ai">헷갈리는 걸 편하게 물어보세요! 정답 대신 힌트와 질문으로 같이 생각해 볼게요.</div>`+CH.msgs.map(m=>`<div class="bub ${m.role==='user'?'me':'ai'}${m.flag?' flag':''}">${m.role==='user'?esc(m.text):fracView(m.text)}</div>`).join('')+(CH.busy?'<div class="bub ai">생각하는 중…</div>':'');
+  log.innerHTML=`<div class="bub ai">헷갈리는 걸 편하게 물어보세요! 정답 대신 힌트와 질문으로 같이 생각해 볼게요.</div>`+CH.msgs.map(m=>`<div class="bub ${m.role==='user'?'me':'ai'}${m.flag?' flag':''}">${m.role==='user'?esc(m.text):fracView(m.text)+(m.dg&&typeof DG!=='undefined'?DG.spec(m.dg):'')}</div>`).join('')+(CH.busy?'<div class="bub ai">생각하는 중…</div>':'');
   log.scrollTop=log.scrollHeight;
-  const sug=c.mode==='quiz'||c.mode==='review'?['이 문제는 어디서부터 생각해요?','힌트 하나만 주세요','비슷한 쉬운 예를 보여 주세요']:c.mode==='explain'?['무엇을 꼭 써야 할까요?','이 개념이 왜 그렇게 돼요?']:['이 개념이 무슨 뜻이에요?','예를 하나 더 보여 주세요'];
+  const sug=c.mode==='quiz'||c.mode==='review'?['이 문제는 어디서부터 생각해요?','힌트 하나만 주세요','그림으로 보여 주세요']:c.mode==='explain'?['무엇을 꼭 써야 할까요?','이 개념이 왜 그렇게 돼요?','그림으로 보여 주세요']:['이 개념이 무슨 뜻이에요?','예를 하나 더 보여 주세요','그림으로 보여 주세요'];
   document.getElementById('asksug').innerHTML=CH.msgs.length?'':sug.map(t=>`<button type="button" class="ghost">${esc(t)}</button>`).join('');
   document.querySelectorAll('#asksug button').forEach(x=>x.onclick=()=>sendAsk(x.textContent));
   document.getElementById('asksend').disabled=CH.busy}
@@ -298,7 +298,7 @@ async function sendAsk(text){text=String(text||'').trim();if(!text||CH.busy)retu
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
     const r=await fetch(`${MH_CFG.url}/functions/v1/mh-ask`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify({cls:S.cls,no:S.no,pin:S.pin,name:S.name,stage:c.stage,q:text,ctx:{where:c.where,card:c.card,problem:c.problem,mode:c.mode},history:hist})});
     clearTimeout(tm);const j=await r.json();
-    if(j.ok){CH.msgs.push({role:'assistant',text:j.answer,flag:j.flag})}
+    if(j.ok){CH.msgs.push({role:'assistant',text:j.answer,flag:j.flag,dg:j.diagram||null})}
     else msg=j.error==='too many'?'질문을 많이 했어요. 10분쯤 쉬었다가 다시 물어봐요. 급하면 선생님께 물어봐요!':j.error==='wrong pin'?'비밀번호가 바뀌었어요. 이름 옆 "바꾸기"를 눌러 다시 들어와 주세요.':'지금은 답하기 어려워요. 선생님께 물어봐요.'}
   catch(e){msg='인터넷 연결을 확인해 주세요. 안 되면 선생님께 물어봐요.'}
   if(msg)CH.msgs.push({role:'assistant',text:msg});

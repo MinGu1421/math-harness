@@ -1,0 +1,46 @@
+/* 개념 카드에 그림 붙이기 (dg.js 사용) */
+(()=>{const add=(id,...svgs)=>{if(SID[id])SID[id].card+=`<div class="figs">${svgs.join('')}</div>`};
+const L=(min,max,step,o)=>DG.line(min,max,step,o);
+/* 5-1 */
+add('d1',DG.dots(3,4,{cap:'3 × 4 = 12 → 3과 4는 12의 약수'}));
+add('d2',L(0,15,1,{jumps:{from:0,size:3,count:5},marks:[3,6,9,12,15].map(v=>({v})),cap:'3씩 뛰어 세면 3의 배수'}));
+add('d4',L(0,24,1,{labelEvery:4,marks:[4,8,16,20].map(v=>({v})).concat([6,18].map(v=>({v,c:'#e8833a'})),[12,24].map(v=>({v,c:'#d14',label:v}))),cap:'파랑 4의 배수 · 주황 6의 배수 · 빨강 공배수'}));
+add('f1',DG.cmp([[1,2],[2,4],[4,8]],{line:.5,cap:'1/2 = 2/4 = 4/8'}));
+add('f2',DG.cmp([[2,3],[4,6]],{cap:'2/3 = 4/6'}));
+add('f3',DG.cmp([[12,18],[2,3]],{cap:'12/18 = 2/3 (기약분수)'}));
+add('f4',DG.cmp([[3,4],[9,12],[5,6],[10,12]],{cap:'3/4 = 9/12, 5/6 = 10/12'}));
+add('f5',DG.cmp([[2,3],[3,5]],{cap:'2/3이 3/5보다 길어요'}));
+add('f6',L(0,1,0.1,{marks:[{v:0.6,label:'3/5'},{v:0.7,label:'0.7',c:'#e8833a'}],cap:'3/5 = 0.6 < 0.7'}));
+add('a1',DG.cmp([[4,12],[3,12],[7,12]],{cap:'4/12 + 3/12 = 7/12'}));
+add('a2',DG.bar(0,17,12,{cap:'17/12 = 1과 12분의 5'}));
+add('a4',DG.cmp([[9,12],[2,12],[7,12]],{cap:'9/12 − 2/12 = 7/12'}));
+add('a6',DG.bar(3,3,12,{cap:'3과 12분의 3: 1을 12/12로 받아내려요'}));
+add('p1',DG.shape('poly',6,5,null,{cap:'5 × 6 = 30 cm'}));
+add('p2',DG.shape('rect',6,4,null,{cap:'(6 + 4) × 2 = 20 cm'}));
+add('p3',DG.grid(4,3,4,3,{cap:'1 cm²가 12개 → 12 cm²'}));
+add('p4',DG.grid(5,3,5,3,{xl:'5 cm',yl:'3 cm',cap:'5개씩 3줄 → 15 cm²'}));
+add('p6',DG.shape('para',8,null,5,{cap:'8 × 5 = 40 cm²'}));
+add('p7',DG.shape('tri',6,null,4,{cap:'6 × 4 ÷ 2 = 12 cm²'}));
+add('p8',DG.shape('rhom',8,6,null,{cap:'8 × 6 ÷ 2 = 24 cm²'}));
+add('p9',DG.shape('trap',4,6,5,{cap:'(4 + 6) × 5 ÷ 2 = 25 cm²'}));
+/* 5-2 */
+add('s1',L(0,10,1,{range:{a:5,ia:true},cap:'5 이상: 5를 포함 (●)'}),L(0,10,1,{range:{b:5,ib:true},cap:'5 이하: 5를 포함 (●)'}));
+add('s2',L(0,10,1,{range:{a:5,ia:false},cap:'5 초과: 5는 빼요 (○)'}),L(0,10,1,{range:{b:5,ib:false},cap:'5 미만: 5는 빼요 (○)'}));
+add('s3',L(8,16,1,{range:{a:10,b:15,ia:true,ib:false},cap:'10 이상 15 미만'}));
+add('s4',L(1200,1300,10,{marks:[{v:1234,label:'1234'},{v:1300,label:'1300',c:'#e8833a'}],cap:'1234를 올림 → 1300'}));
+add('s5',L(1200,1300,10,{marks:[{v:1278,label:'1278'},{v:1200,label:'1200',c:'#e8833a'}],cap:'1278을 버림 → 1200'}));
+add('s6',L(3400,3500,10,{marks:[{v:3462,label:'3462'},{v:3450,c:'#6b7280'}],cap:'3462는 가운데(3450)보다 위 → 3500'}));
+add('m1',DG.cmp([[2,5],[2,5],[2,5]],{cap:'2/5를 3번'}),DG.bar(0,6,5,{cap:'= 6/5 = 1과 5분의 1'}));
+add('m3',DG.dots(1,6,{hl:4,cap:'6을 3묶음 중 2묶음 → 4'}));
+add('m5',DG.grid(4,3,3,2,{hc:3,cap:'3/4 중 2/3 → 12칸 중 6칸 = 1/2'}));
+add('x1',L(0,1.5,0.1,{labelEvery:3,jumps:{from:0,size:0.3,count:4},marks:[{v:1.2,label:'1.2',c:'#e8833a'}],cap:'0.3씩 4번 → 1.2'}));
+add('x5',DG.grid(10,10,3,7,{hc:3,hr:7,cap:'0.3 × 0.7 = 100칸 중 21칸 = 0.21'}));
+add('b1',DG.box(5,3,4,{cap:'면 6 · 모서리 12 · 꼭짓점 8'}));
+add('b2',DG.box(5,3,4,{cap:'보이지 않는 모서리는 점선'}));
+add('b3',DG.box(4,4,3,{lab:false,cap:'위아래, 앞뒤, 양옆 면이 평행 (3쌍)'}));
+add('v1',DG.avg([3,5,4],{labels:['가','나','다'],cap:'고르게 하면 모두 4'}));
+add('v2',DG.avg([42,38,45,35],{labels:['월','화','수','목'],cap:'평균 40번'}));
+add('v4',DG.chance(null,{cap:'가능성을 말로 나타내기'}));
+add('v5',DG.pie(0,3,4,{cap:'색칠한 부분이 넓을수록 가능성이 커요'}));
+add('v6',DG.chance(0.5,{label:'동전 그림 면',cap:'0 ~ 1 사이의 수로 나타내요'}));
+})();
