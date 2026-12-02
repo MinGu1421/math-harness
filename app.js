@@ -4,7 +4,7 @@ const KEY='mh51-v2';
 const blank=()=>({cls:'',clsName:'',no:0,name:'',st:{},rv:{},wrong:[],tags:{},free:false,pin:'',q:[],ex:{}});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.st)S=blank();
-S.rv=S.rv||{};S.q=S.q||[];S.ex=S.ex||{};
+S.rv=S.rv||{};S.q=S.q||[];S.ex=S.ex||{};S.asks=S.asks||[];
 const ss=id=>S.st[id]||(S.st[id]={tries:0,ok:false,helped:false,text:'',best:null,rounds:0,passed:false,fails:0});
 const xs=id=>S.ex[id]||(S.ex[id]={tries:0,best:null,first:null,passed:false,needPr:false,weak:[],wsids:[]});
 const rs=id=>S.rv[id]||(S.rv[id]={passed:false,rounds:0,best:null});
@@ -47,7 +47,7 @@ function confirm(){
   document.getElementById('yes').onclick=()=>{try{sessionStorage.setItem('mh-me',S.cls+'/'+S.no)}catch(e){}V={view:'home'};render()};
   document.getElementById('no').onclick=()=>{V={view:'login',other:true};render()};
 }
-function render(){updateAsk&&setTimeout(updateAsk,0);({confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn,xintro,xresult})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
+function render(){updateAsk&&setTimeout(updateAsk,0);({confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn,xintro,xresult,myasks})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
 
 function login(){
   const keep=!V.other;
@@ -92,7 +92,7 @@ function home(){
     ${u.need.length?`<div class="need ${u.need.every(unitDone)?'okk':''}">${u.need.every(unitDone)?'✓ ':''}먼저: ${u.need.map(n=>UID[n].t).join(', ')}</div>`:'<div class="need okk">바로 시작</div>'}
     <div class="meter"><i style="width:${dn/list.length*100}%"></i></div><div class="chips">${list.map((s,i)=>{const st=ss(s.id),op=stageOpen(s.id),cls=st.passed?'pass':op?'open':'locked';return `<button class="chip ${cls} ${nx&&nx.id===s.id?'next':''}" data-s="${s.id}" aria-label="${esc(s.t)} ${st.passed?'통과':op?'열림':'잠김'}"><i>${st.passed?'✓':i+1}</i><span style="flex:1">${s.t}${!st.passed&&needsReview(s.id)?'<span class="rvtag">전시학습</span>':''}</span>${op?(st.best!==null?`<small class="muted">${st.best}/5</small>`:''):LOCK}</button>`}).join('')}</div></div>`}).join('')}</div></section>`).join('')}
   ${examSec(sem)}
-  <div class="row" style="margin-top:22px"><button class="ghost" id="notes">오답노트 (${S.wrong.length})</button><button class="ghost" id="tch">선생님 잠금 설정</button></div>
+  <div class="row" style="margin-top:22px"><button class="ghost" id="notes">오답노트 (${S.wrong.length})</button><button class="ghost" id="myq">내 질문 기록</button><button class="ghost" id="tch">선생님 잠금 설정</button></div>
   <p class="muted">단원·차시 구성은 아이스크림 1~5학년 수학 차시 목록을 따랐고, 개념 설명과 문제는 이 프로그램이 새로 만든 것이에요.</p>`;
   syncBadge();
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=b.dataset.sem;save();render()});
@@ -103,6 +103,7 @@ function home(){
   on('nx',()=>{V={view:'learn',sid:nx.id};render()});
   on('rvgo',()=>{V={view:'rlearn',rid:RVMAP[nx.id],from:nx.id};render()});
   on('notes',()=>{V={view:'notes'};render()});
+  on('myq',()=>{V={view:'myasks'};render()});
   on('tch',()=>{V={view:'teacher'};render()});
   app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=XID[b.dataset.x];if(!examOpen(x)){document.getElementById('toast').innerHTML=`<div class="toast">${LOCK} 먼저 ${esc(x.units.filter(u=>!unitDone(u)).map(u=>UID[u].t).join(', '))} 단원을 끝내야 열려요.</div>`;return}V={view:'xintro',xid:x.id};render()});
 }
@@ -296,6 +297,21 @@ function xpresult(){const x=XID[V.xpr],st=xs(x.id),n=V.set.length,sc=V.score,pas
   on('go',()=>{V={view:'xintro',xid:x.id};render()});
   on('pr',()=>{const set=makeExPractice(st.wsids);V={view:'quiz',xpr:x.id,sid:set[0].sid,set,i:0,score:0,wrongs:[]};render()});
 }
+function myasks(){
+  const where=st=>st&&SID[st]?`${semOf(st)} · ${SID[st].t}`:st&&RID[st]?`전시학습 · ${RID[st].gr} ${RID[st].t}`:'학습 지도';
+  const draw=(list,note)=>{const q=(V.aq||'').trim();const L=q?list.filter(x=>(x.q||'').includes(q)||(x.a||'').includes(q)):list;let day='';
+    document.getElementById('aqlist').innerHTML=(note?`<p class="muted">${note}</p>`:'')+(L.length?L.map(x=>{const d=new Date(x.created_at),ds=`${d.getMonth()+1}월 ${d.getDate()}일`;const head=ds!==day?(day=ds,`<h3 style="margin:16px 0 6px">${ds}</h3>`):'';
+      return `${head}<div class="note qa"><div class="muted">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${esc(where(x.stage))}${SID[x.stage]&&stageOpen(x.stage)?` · <a href="#" data-go="${esc(x.stage)}">이 차시 다시 보기</a>`:''}</div>
+      <div class="bub me">${esc(x.q||'')}</div><div class="bub ai">${fracView(x.a||'')}${x.dg&&typeof DG!=='undefined'?DG.spec(x.dg):''}</div></div>`}).join(''):`<p>${q?'찾는 낱말이 들어간 질문이 없어요.':'아직 질문한 기록이 없어요. 공부하다 헷갈리면 오른쪽 아래 "질문하기"를 눌러 봐요.'}</p>`);
+    document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();V={view:'learn',sid:a.dataset.go};render()})};
+  app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>내 질문 기록</h2><p class="muted">수학 도우미에게 물어본 질문과 답을 모아 봤어요. 헷갈렸던 것을 다시 읽어 보면 복습이 돼요.</p>
+  <input id="aq" placeholder="낱말로 찾기 (예: 분수)" value="${esc(V.aq||'')}" style="max-width:260px"><div id="aqlist"><p class="muted">불러오는 중…</p></div></div></div>`;
+  bindBack();
+  let list=S.asks.slice();
+  document.getElementById('aq').oninput=e=>{V.aq=e.target.value;draw(list)};
+  if(!V.loaded){draw(list);api('mh_my_asks',{p_class:S.cls,p_no:S.no,p_pin:S.pin}).then(r=>{if(V.view!=='myasks')return;if(Array.isArray(r)){list=r;V.srv=r;V.loaded=true;S.asks=r.slice(0,100);save()}draw(list)}).catch(()=>{if(V.view==='myasks')draw(list,'인터넷에 연결되지 않아 이 기기에 저장된 질문만 보여요.')})}
+  else{list=V.srv||list;draw(list)}
+}
 function notes(){
   const title=w=>w.rid?`전시학습 · ${RID[w.rid].t}`:SID[w.sid].t;
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>오답노트</h2>${S.wrong.length?`<p class="muted">틀린 문제와 같은 유형으로 숫자만 바꾼 새 문제를 풀 수 있어요.</p><div class="row" style="margin-bottom:10px"><button id="redo">오답 유형 다시 도전 (최근 5개)</button></div>
@@ -325,8 +341,9 @@ function askCtx(){const v=V.view;let sid=V.sid,rid=V.rid||(v==='rlearn'?V.rid:nu
 function updateAsk(){let b=document.getElementById('askbtn');const show=S.cls&&S.pin&&!['login','confirm'].includes(V.view)&&!(V.view==='quiz'&&V.exam);
   if(!b){document.body.insertAdjacentHTML('beforeend',`<button id="askbtn" aria-expanded="false" aria-controls="askpan"><span aria-hidden="true">?</span> 질문하기</button>
   <section id="askpan" role="dialog" aria-label="수학 도우미" hidden><header><b>수학 도우미</b><span class="muted" id="askwhere"></span><button id="askx" class="ghost" aria-label="닫기">✕</button></header>
-  <div id="asklog" aria-live="polite"></div><div id="asksug"></div><form id="askf"><textarea id="askq" rows="2" maxlength="300" placeholder="헷갈리는 것을 물어보세요"></textarea><button id="asksend">보내기</button></form><div class="muted" style="font-size:12px;padding:0 12px 10px">정답은 알려 주지 않아요. 대신 생각하는 길을 같이 찾아요. 질문은 선생님도 볼 수 있어요.</div></section>`);
+  <div id="asklog" aria-live="polite"></div><div id="asksug"></div><form id="askf"><textarea id="askq" rows="2" maxlength="300" placeholder="헷갈리는 것을 물어보세요"></textarea><button id="asksend">보내기</button></form><div class="muted" style="font-size:12px;padding:0 12px 10px">정답은 알려 주지 않아요. 대신 생각하는 길을 같이 찾아요. 질문은 선생님도 볼 수 있어요. <a href="#" id="askhist">지난 질문 보기</a></div></section>`);
     b=document.getElementById('askbtn');b.onclick=()=>toggleAsk(!CH.open);document.getElementById('askx').onclick=()=>toggleAsk(false);
+    document.getElementById('askhist').onclick=e=>{e.preventDefault();toggleAsk(false);V={view:'myasks'};render();try{scrollTo(0,0)}catch(_){}};
     document.getElementById('askf').onsubmit=e=>{e.preventDefault();sendAsk(document.getElementById('askq').value)};
     document.getElementById('askq').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAsk(e.target.value)}};}
   b.hidden=!show;if(!show)toggleAsk(false);else if(CH.open)drawAsk()}
@@ -346,7 +363,7 @@ async function sendAsk(text){text=String(text||'').trim();if(!text||CH.busy)retu
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
     const r=await fetch(`${MH_CFG.url}/functions/v1/mh-ask`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify({cls:S.cls,no:S.no,pin:S.pin,name:S.name,stage:c.stage,q:text,ctx:{where:c.where,card:c.card,problem:c.problem,mode:c.mode},history:hist})});
     clearTimeout(tm);const j=await r.json();
-    if(j.ok){CH.msgs.push({role:'assistant',text:j.answer,flag:j.flag,dg:j.diagram||null})}
+    if(j.ok){CH.msgs.push({role:'assistant',text:j.answer,flag:j.flag,dg:j.diagram||null});S.asks.unshift({stage:c.stage,created_at:new Date().toISOString(),q:text,a:j.answer,dg:j.diagram||null});S.asks=S.asks.slice(0,100);save()}
     else msg=j.error==='too many'?'질문을 많이 했어요. 10분쯤 쉬었다가 다시 물어봐요. 급하면 선생님께 물어봐요!':j.error==='wrong pin'?'비밀번호가 바뀌었어요. 이름 옆 "바꾸기"를 눌러 다시 들어와 주세요.':'지금은 답하기 어려워요. 선생님께 물어봐요.'}
   catch(e){msg='인터넷 연결을 확인해 주세요. 안 되면 선생님께 물어봐요.'}
   if(msg)CH.msgs.push({role:'assistant',text:msg});
