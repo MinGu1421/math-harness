@@ -67,15 +67,15 @@ table{border-collapse:collapse}
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="config.js?v=20261202"></script>
-<script src="c1.js?v=20261202"></script><script src="c2.js?v=20261202"></script><script src="c3.js?v=20261202"></script><script src="c4.js?v=20261202"></script><script src="c5.js?v=20261202"></script><script src="c6.js?v=20261202"></script>
+<script src="config.js?v=20261202d"></script>
+<script src="c1.js?v=20261202d"></script><script src="c2.js?v=20261202d"></script><script src="c3.js?v=20261202d"></script><script src="c4.js?v=20261202d"></script><script src="c5.js?v=20261202d"></script><script src="c6.js?v=20261202d"></script><script src="c7.js?v=20261202d"></script><script src="c8.js?v=20261202d"></script><script src="c9.js?v=20261202d"></script>
 <script>
 {
 const app=document.getElementById('app');
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const call=async(fn,body)=>{const r=await fetch(`${MH_CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('HTTP '+r.status))}return r.json()};
 let A=null;try{A=JSON.parse(sessionStorage.getItem('mh-dash'))}catch(e){}
-let DATA=[],CLSNAME='',SEL=null,timer=null,LAST=null;
+let DATA=[],CLSNAME='',SEL=null,timer=null,LAST=null,SEMV='5-1';
 const fmt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const stTitle=id=>SID[id]?SID[id].t:RID[id]?`전시 ${RID[id].gr} ${RID[id].t}`:id;
 
@@ -133,31 +133,33 @@ function analyze(){
   return list;
 }
 function view(first){
+  const SS=stOfSem(SEMV),pin=s=>SS.filter(t=>s.st[t.id]?.passed).length;
   const L=analyze(),n=L.length,help=L.filter(s=>s.help.length),today=new Date().toDateString();
   const act=L.filter(s=>s.last&&new Date(s.last).toDateString()===today).length;
-  const avg=n?(L.reduce((a,s)=>a+s.passed,0)/n):0;
+  const avg=n?(L.reduce((a,s)=>a+pin(s),0)/n):0;
   const rvNow=L.reduce((a,s)=>a+Object.keys(s.rvOpen).length,0),rvDone=DATA.filter(e=>e.kind==='review'&&e.passed).length;
-  const stuck=ST.map(t=>({t,who:L.filter(s=>s.st[t.id]&&s.st[t.id].tries&&(s.st[t.id].fails>0||s.st[t.id].tries>1)).length,fails:DATA.filter(e=>e.kind==='quiz'&&e.stage===t.id&&!e.passed).length,first:L.filter(s=>s.st[t.id]?.tries).length})).filter(x=>x.fails>0).sort((a,b)=>b.fails-a.fails).slice(0,8);
+  const stuck=SS.map(t=>({t,who:L.filter(s=>s.st[t.id]&&s.st[t.id].tries&&(s.st[t.id].fails>0||s.st[t.id].tries>1)).length,fails:DATA.filter(e=>e.kind==='quiz'&&e.stage===t.id&&!e.passed).length,first:L.filter(s=>s.st[t.id]?.tries).length})).filter(x=>x.fails>0).sort((a,b)=>b.fails-a.fails).slice(0,8);
   const maxF=Math.max(1,...stuck.map(x=>x.fails));
   const rvStat=RV.map(r=>({r,to:DATA.filter(e=>e.kind==='route'&&e.detail?.rv===r.id).length,ok:DATA.filter(e=>e.kind==='review'&&e.stage===r.id&&e.passed).length})).filter(x=>x.to>0).sort((a,b)=>b.to-a.to);
   const maxR=Math.max(1,...rvStat.map(x=>x.to));
   const title=!n?'아직 들어온 학생이 없어요':help.length?`지금 도움이 필요한 학생 ${help.length}명`:'막힌 학생 없이 순조로워요';
-  app.innerHTML=`<div class="top"><div><p class="muted" style="margin:0">${h(A.cls)} · ${h(CLSNAME)} · 5학년 1학기 수학</p><h1>${title}</h1></div>
+  app.innerHTML=`<div class="top"><div><p class="muted" style="margin:0">${h(A.cls)} · ${h(CLSNAME)} · 5학년 수학</p><h1>${title}</h1></div>
   <div><span class="muted">마지막 갱신 ${LAST?fmt(LAST):''} · 1분마다 자동</span> <button class="ghost" id="rf">새로고침</button> <button class="ghost" id="lo">로그아웃</button></div></div>
   ${first?'<div class="card" style="border-color:var(--ok)"><b>이 학급의 교사 비밀번호가 정해졌어요.</b> 다음부터 같은 비밀번호로 들어와요.</div>':''}${NEWCLS?'<div class="card" style="border-color:var(--ok)"><b>새 학급을 만들었어요.</b> 아래 주소와 학급 코드를 학생들에게 알려 주세요.</div>':''}
   <div class="card" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center"><span><span class="muted">학생 주소</span> <b>${h(studentURL())}</b></span><span><span class="muted">학급 코드</span> <b style="font-size:20px;letter-spacing:.05em">${h(A.cls)}</b></span><button class="ghost" id="cpy">학생 안내 복사</button><span class="muted" id="cpm"></span></div>
-  <div class="kpis"><div class="kpi"><b>${n}</b><span>참여 학생</span></div><div class="kpi"><b>${avg.toFixed(1)}<small style="font-size:18px">/${ST.length}</small></b><span>평균 통과 단계</span></div><div class="kpi ${help.length?'alert':''}"><b>${help.length}</b><span>도움 필요</span></div><div class="kpi"><b>${rvNow}</b><span>전시학습 중 · 다리 건넘 ${rvDone}회</span></div></div>
-  <section class="card"><h2>도움이 필요한 학생</h2>${help.length?`<div class="help">${help.map(s=>s.help.map(x=>`<button class="hcard ${x.type==='rv'?'rv':''}" data-no="${s.no}"><div class="who">${s.no}번 ${h(s.name)}</div><div>${h(SID[x.sid].t)}</div>
+  <div class="kpis"><div class="kpi"><b>${n}</b><span>참여 학생</span></div><div class="kpi"><b>${avg.toFixed(1)}<small style="font-size:18px">/${SS.length}</small></b><span>평균 통과 단계 (${SEMV})</span></div><div class="kpi ${help.length?'alert':''}"><b>${help.length}</b><span>도움 필요</span></div><div class="kpi"><b>${rvNow}</b><span>전시학습 중 · 다리 건넘 ${rvDone}회</span></div></div>
+  <section class="card"><h2>도움이 필요한 학생</h2>${help.length?`<div class="help">${help.map(s=>s.help.map(x=>`<button class="hcard ${x.type==='rv'?'rv':''}" data-no="${s.no}"><div class="who">${s.no}번 ${h(s.name)}</div><div><span class="muted">${semOf(x.sid)}</span> ${h(SID[x.sid].t)}</div>
     ${x.type==='rv'?`<span class="tag blue">전시학습 중: ${h(RID[x.rv]?.gr+' '+RID[x.rv]?.t)}</span>`:x.type==='fail'?`<span class="tag red">문제 ${x.fails}번 연속 미통과</span>`:`<span class="tag amber">설명 ${x.tries}번째 막힘</span>`}
     ${x.type==='ex'&&x.miss?`<div class="muted" style="margin-top:4px">빠진 생각: ${h(x.miss)}</div>`:''}<div class="muted" style="margin-top:4px">마지막 활동 ${fmt(s.last)}</div></button>`).join('')).join('')}</div>`:'<div class="empty">지금은 막힌 학생이 없어요.</div>'}</section>
-  <section class="card"><h2>학급 진도 격자</h2><div class="legend"><span><i class="c-p"></i>통과</span><span><i class="c-t"></i>시도 중</span><span><i class="c-s"></i>2번 이상 연속 미통과</span><span><i class="c-r"></i>전시학습 중</span><span>숫자 = 미통과 횟수 · 이름을 누르면 상세</span></div>
-  ${n?`<div class="scroll"><table class="grid"><thead><tr><th class="nm">단원 →</th>${UNITS.map(u=>`<th colspan="${byUnit(u.id).length}" title="${h(u.t)}">${u.no}</th>`).join('')}</tr><tr><th class="nm">학생</th>${ST.map((t,i)=>`<th title="${h(UID[t.u].t+' · '+t.t)}">${byUnit(t.u).indexOf(t)+1}</th>`).join('')}</tr></thead>
-  <tbody>${L.map(s=>`<tr><th class="nm" data-no="${s.no}">${s.no} ${h(s.name)} <span class="muted">${s.passed}</span></th>${ST.map(t=>{const x=s.st[t.id];if(!x)return `<td title="${h(t.t)}"></td>`;const c=x.passed?'c-p':s.rvOpen[t.id]?'c-r':x.fails>=2?'c-s':'c-t';return `<td class="${c}" title="${h(t.t)} · 최고 ${x.best}/5 · 시도 ${x.tries}">${x.passed?'':x.fails||''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">학생이 학급 코드로 들어오면 여기에 나타나요.</div>'}</section>
-  <div class="two"><section class="card"><h2>가장 많이 막힌 단계</h2>${stuck.length?stuck.map(x=>`<div class="brow"><span title="${h(UID[x.t.u].t)}">${h(x.t.t)}</span><div class="bar"><i style="width:${x.fails/maxF*100}%"></i></div><span class="n">${x.fails}회 · ${x.who}명</span></div>`).join(''):'<div class="empty">아직 미통과 기록이 없어요.</div>'}<p class="muted">미통과 횟수 · 두 번 이상 시도한 학생 수</p></section>
+  <section class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="margin:0">학급 진도 격자</h2><span>${SEMS.map(x=>`<button class="${x.id===SEMV?'':'ghost'}" data-semv="${x.id}">${x.t}</button>`).join(' ')}</span></div><div class="legend"><span><i class="c-p"></i>통과</span><span><i class="c-t"></i>시도 중</span><span><i class="c-s"></i>2번 이상 연속 미통과</span><span><i class="c-r"></i>전시학습 중</span><span>숫자 = 미통과 횟수 · 이름을 누르면 상세</span></div>
+  ${n?`<div class="scroll"><table class="grid"><thead><tr><th class="nm">단원 →</th>${UNITS.filter(u=>u.sem===SEMV).map(u=>`<th colspan="${byUnit(u.id).length}" title="${h(u.t)}">${u.no}</th>`).join('')}</tr><tr><th class="nm">학생</th>${SS.map((t,i)=>`<th title="${h(UID[t.u].t+' · '+t.t)}">${byUnit(t.u).indexOf(t)+1}</th>`).join('')}</tr></thead>
+  <tbody>${L.map(s=>`<tr><th class="nm" data-no="${s.no}">${s.no} ${h(s.name)} <span class="muted">${pin(s)}</span></th>${SS.map(t=>{const x=s.st[t.id];if(!x)return `<td title="${h(t.t)}"></td>`;const c=x.passed?'c-p':s.rvOpen[t.id]?'c-r':x.fails>=2?'c-s':'c-t';return `<td class="${c}" title="${h(t.t)} · 최고 ${x.best}/5 · 시도 ${x.tries}">${x.passed?'':x.fails||''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">학생이 학급 코드로 들어오면 여기에 나타나요.</div>'}</section>
+  <div class="two"><section class="card"><h2>가장 많이 막힌 단계 <span class="muted">(${SEMV})</span></h2>${stuck.length?stuck.map(x=>`<div class="brow"><span title="${h(UID[x.t.u].t)}">${h(x.t.t)}</span><div class="bar"><i style="width:${x.fails/maxF*100}%"></i></div><span class="n">${x.fails}회 · ${x.who}명</span></div>`).join(''):'<div class="empty">아직 미통과 기록이 없어요.</div>'}<p class="muted">미통과 횟수 · 두 번 이상 시도한 학생 수</p></section>
   <section class="card"><h2>전시학습 연결 현황</h2>${rvStat.length?rvStat.map(x=>`<div class="brow"><span>${h(x.r.gr+' '+x.r.t)}</span><div class="bar b"><i style="width:${x.to/maxR*100}%"></i></div><span class="n">${x.to}회 · 통과 ${x.ok}</span></div>`).join(''):'<div class="empty">아직 전시학습으로 연결된 학생이 없어요.</div>'}<p class="muted">연결된 횟수 · 전시학습 통과 횟수</p></section></div>
   <details class="card"><summary><b>관리자: 초대 코드 바꾸기</b> <span class="muted">새 학급을 만들 때 쓰는 코드</span></summary><form id="ivf" style="max-width:420px"><label for="io">지금 초대 코드</label><input id="io" autocomplete="off"><label for="in">새 초대 코드 (6자 이상)</label><input id="in" autocomplete="off"><div class="err" id="ive"></div><button>바꾸기</button></form></details>
   <section class="card" id="detail">${SEL?detail(L.find(s=>s.no===SEL)):'<p class="muted">학생 이름이나 도움 카드를 누르면 여기에 학습 기록이 보여요.</p>'}</section>`;
   NEWCLS=false;
+  app.querySelectorAll('[data-semv]').forEach(b=>b.onclick=()=>{SEMV=b.dataset.semv;view()});
   document.getElementById('cpy').onclick=async()=>{const t=`[5-1 수학 공부 하네스]\n주소: ${studentURL()}\n학급 코드: ${A.cls}\n번호와 이름(또는 별명)을 넣고 시작해요.`;try{await navigator.clipboard.writeText(t);document.getElementById('cpm').textContent='복사했어요.'}catch(e){document.getElementById('cpm').textContent='복사가 막혔어요. 주소와 코드를 직접 알려 주세요.'}};
   document.getElementById('ivf').onsubmit=async e=>{e.preventDefault();const o=document.getElementById('io').value.trim(),nw=document.getElementById('in').value.trim(),m=document.getElementById('ive');if(nw.length<6){m.textContent='새 초대 코드는 6자 이상이어야 해요.';return}try{await call('mh_change_invite',{p_old:o,p_new:nw});m.style.color='var(--ok)';m.textContent='초대 코드를 바꿨어요.'}catch(err){m.style.color='';m.textContent=/invite/.test(err.message)?'지금 초대 코드가 맞지 않아요.':'서버에 연결할 수 없어요.'}};
   document.getElementById('rf').onclick=()=>load();
