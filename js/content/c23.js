@@ -65,6 +65,8 @@ function circles(n,o={}){const r=22,W=n*2*r+40,H=2*r+30+(o.cap?18:0);let g='';fo
 return{seg,clock,ruler,cup,scale,picG,pie,split,groups,circ,circles}})();
 /* 3학년 분수: 약분을 배우기 전이라 나눈 그대로의 분수를 정답으로 (기약분수 요구 안 함) */
 const F3=(q,n,d,why,word,mixed=false)=>Object.assign(Fq(q,n,d,why,word,mixed),{ans:[n,d],ex:1});
+/* 정답 표시: 3학년(F3)은 나눈 그대로, 그 밖은 기약분수 */
+const fAns=p=>{const[n,d]=p.ans;if(!p.ex)return F(n,d);return p.mixed&&n>d&&n%d?mix(Math.floor(n/d),n%d,d):fr(n,d)};
 const two=n=>String(n).padStart(2,'0');
 const tm=(h,m,s)=>`${h}시 ${m}분`+(s!==undefined?` ${s}초`:'');
 
