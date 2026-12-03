@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5학년 수학 공부 하네스</title>
+<title>수학 공부 하네스</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -98,6 +98,25 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;mi
 .login input{width:100%}
 .syms{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 6px}.syms .muted{margin-right:4px}.syms button{min-width:44px;min-height:44px;padding:0 10px;font:500 20px "Noto Sans KR",sans-serif;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:10px}.syms button:hover{border-color:var(--blue)}
 .frbtn{font-size:16px!important;display:inline-flex;align-items:center;gap:6px}.frbtn .fr{font-size:11px;line-height:1}.frpan{border:1.5px solid var(--blue);background:var(--bluebg);border-radius:12px;padding:12px;margin:0 0 8px}.frpan .ans button{min-height:44px}.pv{margin-top:8px;font-size:19px;line-height:1.9;min-height:0}.pv:empty{display:none}
+.semtabs .gchg{margin-left:auto;font-size:15px;border-style:dashed}
+.pick{display:flex;flex-direction:column;gap:26px;padding:20px 0}
+.pick-h{display:flex;flex-direction:column;gap:10px}.center{text-align:center;align-items:center}
+.pick-t{font-size:clamp(32px,6vw,52px);margin:0}.pick-t.sm{font-size:clamp(30px,5vw,44px)}
+.pbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+button.pill{border-radius:999px;min-height:42px;background:var(--paper)}
+.pgrid{display:grid;gap:22px}.pgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.pgrid.two{grid-template-columns:1fr}.pgrid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:left;height:auto;padding:26px;border-radius:20px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:400 17px/1.55 "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,border-color .15s}
+.pcard:hover{border-color:var(--ink);transform:translateY(-2px)}.pcard:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pcard.role{min-height:290px;padding:34px;gap:16px}
+.ico{width:76px;height:76px;border-radius:20px;display:grid;place-items:center}.ico.red{background:var(--penbg);color:var(--pen)}.ico.blue{background:var(--bluebg);color:var(--blue)}
+.pname{font-family:Jua,sans-serif;font-size:40px;line-height:1.1}.pdesc{color:var(--soft);font-size:18px}
+.pgo{margin-top:auto;align-self:flex-start;padding:11px 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700}.pgo.bluego{background:var(--blue)}
+.gcard{min-height:170px}.gname{font-family:Jua,sans-serif;font-size:38px;line-height:1}
+.gcard.off{background:transparent;border-style:dashed;color:var(--soft);cursor:default}.gcard.off:hover{transform:none;border-color:var(--line)}
+.gcard.on{border-color:var(--ok)}.gcard.part{border-color:#b07d00}
+.tag{margin-top:auto;align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--line);font-size:14px}.tag.ok{background:var(--okbg);color:var(--ok);font-weight:700}.tag.warn{background:light-dark(#fff4d1,#3a3010);color:light-dark(#7a5600,#f2c94c);font-weight:700}
+.scard ol{margin:0;padding-left:22px;display:grid;gap:4px}.srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .semtabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}.semtabs button{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);font-size:17px}.semtabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.semtabs small{opacity:.75;margin-left:4px}
 #askbtn{position:fixed;right:18px;bottom:18px;z-index:50;border-radius:99px;min-height:52px;padding:0 20px;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px}#askbtn span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--paper);color:var(--ink);font-weight:700}#askbtn[hidden]{display:none}
 #askpan{position:fixed;right:18px;bottom:82px;z-index:50;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2)}#askpan[hidden]{display:none}
@@ -110,8 +129,8 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;mi
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="config.js?v=20261203b"></script>
-<script src="dg.js?v=20261203b"></script><script src="dg2.js?v=20261203b"></script><script src="c1.js?v=20261203b"></script><script src="c2.js?v=20261203b"></script><script src="c3.js?v=20261203b"></script><script src="c4.js?v=20261203b"></script><script src="c5.js?v=20261203b"></script><script src="c6.js?v=20261203b"></script><script src="c7.js?v=20261203b"></script><script src="c8.js?v=20261203b"></script><script src="c9.js?v=20261203b"></script><script src="c10.js?v=20261203b"></script><script src="c11.js?v=20261203b"></script><script src="c12.js?v=20261203b"></script>
-<script src="app.js?v=20261203b"></script>
+<script src="config.js?v=20261203c"></script>
+<script src="dg.js?v=20261203c"></script><script src="dg2.js?v=20261203c"></script><script src="c1.js?v=20261203c"></script><script src="c2.js?v=20261203c"></script><script src="c3.js?v=20261203c"></script><script src="c4.js?v=20261203c"></script><script src="c5.js?v=20261203c"></script><script src="c6.js?v=20261203c"></script><script src="c7.js?v=20261203c"></script><script src="c8.js?v=20261203c"></script><script src="c9.js?v=20261203c"></script><script src="c10.js?v=20261203c"></script><script src="c11.js?v=20261203c"></script><script src="c12.js?v=20261203c"></script>
+<script src="app.js?v=20261203c"></script>
 </body>
 </html>
