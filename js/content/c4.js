@@ -94,8 +94,8 @@ function grade(p,inp){
     if(d===''||d===undefined){return w*ad===an?{ok:true}:{ok:false}}
     n=+n;d=+d;if(!d)return{ok:false,msg:'분모는 0이 될 수 없어요.'};
     if((w*d+n)*ad!==an*d)return{ok:false};
-    if(n>0&&g(n,d)>1)return{ok:false,msg:'값은 같지만 약분이 덜 됐어요. 기약분수로 나타내야 해요.'};
-    if(n>=d&&n>0){if(p.mixed)return{ok:false,msg:'값은 맞지만, 가분수는 대분수로 바꿔 써야 해요.'};return{ok:true,msg:'가분수는 대분수로 바꾸면 더 좋아요.'}}
+    if(!p.ex&&n>0&&g(n,d)>1)return{ok:false,msg:'값은 같지만 약분이 덜 됐어요. 기약분수로 나타내야 해요.'};
+    if(n>=d&&n>0&&!(p.ex&&!p.mixed)){if(p.mixed)return{ok:false,msg:'값은 맞지만, 가분수는 대분수로 바꿔 써야 해요.'};return{ok:true,msg:'가분수는 대분수로 바꾸면 더 좋아요.'}}
     return{ok:true}}
   return{ok:inp.c===p.ans};
 }

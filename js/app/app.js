@@ -135,7 +135,7 @@ function login(){
 function home(){
   const sem=curSem(),SS=stOfSem(sem),total=SS.length,done=SS.filter(s=>ss(s.id).passed).length,nx=nextStage(),SEM=SEMS.find(x=>x.id===sem);
   const stuck=nx&&needsReview(nx.id)?RID[RVMAP[nx.id]]:null,stuck6=nx&&!(S.back&&S.back.from===nx.id)&&wantBack(nx.id);
-  app.innerHTML=`<div class="hero"><div><h1>${grOf(sem)}학년 수학 공부 하네스</h1><p style="margin:0;color:var(--soft)">개념 → 내 말로 설명 → 변형 문제. 앞 단계를 통과해야 다음 단계가 열려요. 두 번 연속 어려우면 예전에 배운 내용(전시학습)으로 다리를 놓아 줘요.</p></div>
+  app.innerHTML=`<div class="hero"><div><h1>${grOf(sem)}학년 수학 공부 하네스</h1><p style="margin:0;color:var(--soft)">개념 → 내 말로 설명 → 변형 문제. 앞 단계를 통과해야 다음 단계가 열려요. 계속 어려우면 예전에 배운 내용(전시학습이나 앞 학년 차시)으로 돌아가 다리를 놓아 줘요.</p></div>
   <div class="sheet" style="margin:0"><div><b>${esc(S.name)}</b> <span class="muted">${esc(S.clsName||S.cls)} · ${S.no}번</span> <button class="ghost" id="out" style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px">${PREVIEW?'대시보드로':'바꾸기'}</button></div>
   <div class="muted" style="margin-top:6px">${done} / ${total} 단계 통과${S.free?' · 선생님이 잠금을 풀었어요':''}</div><div class="meter"><i style="width:${done/total*100}%"></i></div>
   <div id="sync" class="sync" style="margin-top:6px"></div>
@@ -276,12 +276,12 @@ function quiz(){
       r=grade(p,{w,n:nn,d});yours=(w||'')+(nn?` ${nn}/${d}`:'');
     }else if(p.k==='num'){const v=$('av').value;if(!v){$('er').textContent='답을 먼저 써 주세요.';return}r=grade(p,{v});if(r.invalid){$('er').textContent=r.msg;return}yours=v}
     else{if(choice===null){$('er').textContent='하나를 골라 주세요.';return}r=grade(p,{c:choice});yours=p.opts[choice]}
-    if(V.exam){if(r.ok)V.score++;else{const right=p.k==='frac'?F(...p.ans):p.k==='num'?cm(p.a):p.opts[p.ans];const rec={sid:p.sid,rid:null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};V.wrongs.push(rec);S.wrong.unshift(rec);S.wrong=S.wrong.slice(0,80);save()}
+    if(V.exam){if(r.ok)V.score++;else{const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];const rec={sid:p.sid,rid:null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};V.wrongs.push(rec);S.wrong.unshift(rec);S.wrong=S.wrong.slice(0,80);save()}
       V.res.push({u:p.u,sid:p.sid,ok:!!r.ok});V.i++;if(V.i>=n)V.view='xresult';render();return}
     done=true;
     if(r.ok){V.score++;$('fb').innerHTML=`<div class="good"><b>정답!</b> ${r.msg||''}<br>${p.why}</div>`}
     else{const tag=p.rid?RID[p.rid].t:SID[p.sid].t;S.tags[tag]=(S.tags[tag]||0)+1;
-      const right=p.k==='frac'?F(...p.ans):p.k==='num'?cm(p.a):p.opts[p.ans];
+      const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];
       const rec={sid:p.sid,rid:p.rid||null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};
       V.wrongs.push(rec);S.wrong.unshift(rec);S.wrong=S.wrong.slice(0,80);save();
       $('fb').innerHTML=`<div class="redpen">${r.msg||'아쉬워요.'}</div><div class="good">${p.why}</div>`}

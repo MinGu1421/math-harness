@@ -3,7 +3,7 @@
 const qKey=p=>p.q+'|'+(p.k==='mc'?p.opts[p.ans]:p.k==='frac'?(p.ans||[]).join('/'):p.a);
 const LASTSET={};
 /* 분수로 답하는 문제에는 기약분수로 쓰라는 안내를 꼭 붙인다 (채점은 c4 grade: 약분이 덜 되면 오답) */
-const fracNote=p=>{if(p.k==='frac'&&!/기약분수로/.test(p.q))p.q+=`<p class="muted" style="margin:6px 0 0">답이 분수이면 꼭 <b>기약분수</b>로 쓰세요${p.mixed?'. 1보다 크면 <b>대분수</b>로 써요':''}.</p>`;return p};               /* 묶음 이름 → 바로 앞 묶음의 문제 열쇠들 (이 기기, 이번 접속 동안) */
+const fracNote=p=>{if(p.k==='frac'&&!p.ex&&!/기약분수로/.test(p.q))p.q+=`<p class="muted" style="margin:6px 0 0">답이 분수이면 꼭 <b>기약분수</b>로 쓰세요${p.mixed?'. 1보다 크면 <b>대분수</b>로 써요':''}.</p>`;return p};               /* 묶음 이름 → 바로 앞 묶음의 문제 열쇠들 (이 기기, 이번 접속 동안) */
 /* gens: [{f, gi}] 후보 생성기, n: 문제 수, slots: 자리마다 먼저 쓸 생성기 순서, extra: 문제에 붙일 값 */
 function uniqueSet(name,gens,n,slots,extra){
   const prev=LASTSET[name]||new Set(),seen=new Set(),out=[];
