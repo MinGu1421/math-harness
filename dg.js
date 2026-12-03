@@ -36,8 +36,8 @@ function line(min,max,step,o={}){min=Number(min);max=Number(max);step=Number(ste
  if(o.cap)s+=T(170,Y+46,o.cap,{fs:14,b:1});return wrap(340,Y+(o.cap?56:34),s,o.cap||'수직선')}
 /* 모눈: cols×rows, 색칠 sc×sr(왼쪽 아래부터), unit 표시 */
 function grid(cols,rows,sc,sr,o={}){cols=n(cols,1,20,10);rows=n(rows,1,20,10);sc=n(sc,0,cols,0);sr=n(sr,0,rows,0);const cs=Math.min(22,190/Math.max(cols,rows)),W=cols*cs,H=rows*cs,X=30,Y=8;let s='';
- for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const on=c<sc&&r>=rows-sr,hs=o.hc!=null&&c<o.hc,vs=o.hr!=null&&r>=rows-o.hr;s+=`<rect x="${X+c*cs}" y="${Y+r*cs}" width="${cs}" height="${cs}" fill="${on?C.f:(hs||vs)?C.l:'#fff'}" stroke="#9fb4e3" stroke-width="0.8"/>`}
- s+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="none" stroke="${C.s}" stroke-width="1.6"/>`;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(o.hole&&o.hole[0]===c&&o.hole[1]===r)continue;const on=c<sc&&r>=rows-sr,hs=o.hc!=null&&c<o.hc,vs=o.hr!=null&&r>=rows-o.hr;s+=`<rect x="${X+c*cs}" y="${Y+r*cs}" width="${cs}" height="${cs}" fill="${on?C.f:(hs||vs)?C.l:'#fff'}" stroke="#9fb4e3" stroke-width="0.8"/>`}
+ if(!o.hole)s+=`<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="none" stroke="${C.s}" stroke-width="1.6"/>`;
  if(o.xl)s+=T(X+W/2,Y+H+18,o.xl,{fs:13});if(o.yl)s+=T(X-6,Y+H/2+5,o.yl,{fs:13,a:'end'});
  const WW=Math.max(X+W+20,200,cw(o.cap)),h=Y+H+(o.xl?24:8);if(o.cap)s+=T(WW/2,h+12,o.cap,{fs:14,b:1});return wrap(WW,h+(o.cap?20:0),s,o.cap||'모눈')}
 /* 점 배열 rows×cols */
@@ -49,7 +49,7 @@ function box(a,b,c,o={}){a=n(a,1,20,4);b=n(b,1,20,2);c=n(c,1,20,3);const m=Math.
  const L=(p,q,dash)=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${dash?C.m:C.s}" stroke-width="${dash?1.2:1.8}"${dash?' stroke-dasharray="5 4"':''}/>`;
  let s=`<polygon points="${P(...A)} ${P(...B)} ${P(...Cc)} ${P(...Dd)}" fill="${C.l}"/><polygon points="${P(...Dd)} ${P(...Cc)} ${P(...F)} ${P(...E)}" fill="#d6e2fa"/><polygon points="${P(...B)} ${P(...G)} ${P(...F)} ${P(...Cc)}" fill="#c3d4f6"/>`;
  s+=L(A,B)+L(B,Cc)+L(Cc,Dd)+L(Dd,A)+L(Dd,E)+L(E,F)+L(F,Cc)+L(F,G)+L(G,B)+L(A,Hh,1)+L(Hh,G,1)+L(Hh,E,1);
- if(o.lab!==false){const u=o.u||'cm';s+=T(X+W/2,Y+H+18,a+' '+u,{fs:13})+T(X+W+D/2+10,Y+H-D/2+14,b+' '+u,{fs:13,a:'start'})+T(X-6,Y+H/2+5,c+' '+u,{fs:13,a:'end'})}
+ if(o.lab!==false){const u=o.u||'cm';s+=T(X+W/2,Y+H+18,a+' '+u,{fs:13})+(o.only?'':T(X+W+D/2+10,Y+H-D/2+14,b+' '+u,{fs:13,a:'start'})+T(X-6,Y+H/2+5,c+' '+u,{fs:13,a:'end'}))}
  const h=Y+H+(o.lab!==false?26:8);if(o.cap)s+=T(X+W/2+D/2,h+12,o.cap,{fs:14,b:1});return wrap(Math.max(X+W+D+60,200),h+(o.cap?20:0),s,o.cap||'직육면체')}
 /* 평면도형: kind=rect|square|para|tri|rhom|trap|poly(nsides) */
 function shape(kind,a,b,h,o={}){const u=o.u||'cm';let s='',w=320,hh=170;const S=`fill="${C.l}" stroke="${C.s}" stroke-width="1.8"`,dash=`stroke="#d14" stroke-width="1.4" stroke-dasharray="5 4"`;
@@ -57,17 +57,18 @@ function shape(kind,a,b,h,o={}){const u=o.u||'cm';let s='',w=320,hh=170;const S=
  if(kind==='poly'){const k=n(a,3,10,6),R=60,cx=150,cy=80;const pts=[...Array(k)].map((_,i)=>{const t=-Math.PI/2+i*2*Math.PI/k+(k%2?0:Math.PI/k);return[cx+R*Math.cos(t),cy+R*Math.sin(t)]});s=`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" ${S}/>`;const p0=pts[Math.floor(k/2)],p1=pts[Math.floor(k/2)-1]||pts[k-1];if(b!=null)s+=T((p0[0]+p1[0])/2+(k%2?0:0),Math.max(p0[1],p1[1])+20,b+' '+u,{fs:13});hh=170}
  else{a=Math.max(1,Number(a)||6);b=b==null?null:Math.max(1,Number(b));h=h==null?null:Math.max(1,Number(h));
   const m=Math.max(a,(b||0),(h||0)),k=Math.min(26,190/m),X=90,B=Math.min(26,190/m)*m+30;
-  if(kind==='rect'||kind==='square'){const W=a*k,H=(kind==='square'?a:(b||a))*k;s=`<rect x="${X}" y="${B-H}" width="${W}" height="${H}" ${S}/>`+T(X+W/2,B+18,lab(a,o.n1),{fs:13})+T(X-6,B-H/2+5,lab(kind==='square'?a:b,o.n2),{fs:13,a:'end'})}
-  else if(kind==='para'){const W=a*k,H=h*k,sh=Math.min(50,H*.6);s=`<polygon points="${X},${B} ${X+W},${B} ${X+W+sh},${B-H} ${X+sh},${B-H}" ${S}/><line x1="${X+sh}" y1="${B-H}" x2="${X+sh}" y2="${B}" ${dash}/><rect x="${X+sh}" y="${B-9}" width="9" height="9" fill="none" stroke="#d14"/>`+T(X+W/2,B+18,lab(a,'밑변'),{fs:13})+T(X+sh+6,B-H/2+5,lab(h,'높이'),{fs:13,a:'start',c:'#d14'});if(b)s+=T(X+W+sh/2+10,B-H/2,lab(b),{fs:12,a:'start',c:C.m})}
-  else if(kind==='tri'){const W=a*k,H=h*k,ap=X+W*.35;s=`<polygon points="${X},${B} ${X+W},${B} ${ap},${B-H}" ${S}/><line x1="${ap}" y1="${B-H}" x2="${ap}" y2="${B}" ${dash}/><rect x="${ap}" y="${B-9}" width="9" height="9" fill="none" stroke="#d14"/>`+T(X+W/2,B+18,lab(a,'밑변'),{fs:13})+T(X-6,B-H/2+5,lab(h,'높이'),{fs:13,a:'end',c:'#d14'})}
-  else if(kind==='rhom'){const W=a*k,H=(b||a)*k,cx=X+W/2,cy=B-H/2;s=`<rect x="${X}" y="${B-H}" width="${W}" height="${H}" fill="none" stroke="${C.m}" stroke-dasharray="3 4"/><polygon points="${cx},${B-H} ${X+W},${cy} ${cx},${B} ${X},${cy}" ${S}/><line x1="${X}" y1="${cy}" x2="${X+W}" y2="${cy}" ${dash}/><line x1="${cx}" y1="${B-H}" x2="${cx}" y2="${B}" ${dash}/>`+T(X+W/2,B+18,lab(a,'대각선'),{fs:13})+T(X+W+6,cy+5,lab(b,'대각선'),{fs:13,a:'start'})}
-  else if(kind==='trap'){const Wb=Math.max(a,b||a)*k,Wt=Math.min(a,b||a)*k,H=h*k,off=(Wb-Wt)*.5;s=`<polygon points="${X},${B} ${X+Wb},${B} ${X+off+Wt},${B-H} ${X+off},${B-H}" ${S}/><line x1="${X+off}" y1="${B-H}" x2="${X+off}" y2="${B}" ${dash}/><rect x="${X+off}" y="${B-9}" width="9" height="9" fill="none" stroke="#d14"/>`+T(X+off+Wt/2,B-H-8,lab(Math.min(a,b||a),'윗변'),{fs:13})+T(X+Wb/2,B+18,lab(Math.max(a,b||a),'아랫변'),{fs:13})+T(X-4,B-H/2+5,lab(h,'높이'),{fs:13,a:'end',c:'#d14'})}
+  if(kind==='rect'||kind==='square'){const W=a*k,H=(kind==='square'?a:(b||a))*k;s=`<rect x="${X}" y="${B-H}" width="${W}" height="${H}" ${S}/>`+T(X+W/2,B+18,lab(o.la??a,o.n1),{fs:13})+(kind==='square'&&o.one?'':T(X-6,B-H/2+5,lab(o.lb??(kind==='square'?a:b),o.n2),{fs:13,a:'end'}))}
+  else if(kind==='para'){const W=a*k,H=h*k,sh=Math.min(50,H*.6);s=`<polygon points="${X},${B} ${X+W},${B} ${X+W+sh},${B-H} ${X+sh},${B-H}" ${S}/><line x1="${X+sh}" y1="${B-H}" x2="${X+sh}" y2="${B}" ${dash}/><rect x="${X+sh}" y="${B-9}" width="9" height="9" fill="none" stroke="#d14"/>`+T(X+W/2,B+18,lab(o.la??a,'밑변'),{fs:13})+T(X+sh+6,B-H/2+5,lab(o.lh??h,'높이'),{fs:13,a:'start',c:'#d14'});if(b)s+=T(X+W+sh/2+10,B-H/2,lab(o.lb??b),{fs:12,a:'start',c:C.m})}
+  else if(kind==='tri'){const W=a*k,H=h*k,ap=X+W*.35;s=`<polygon points="${X},${B} ${X+W},${B} ${ap},${B-H}" ${S}/><line x1="${ap}" y1="${B-H}" x2="${ap}" y2="${B}" ${dash}/><rect x="${ap}" y="${B-9}" width="9" height="9" fill="none" stroke="#d14"/>`+T(X+W/2,B+18,lab(o.la??a,'밑변'),{fs:13})+T(X-6,B-H/2+5,lab(o.lh??h,'높이'),{fs:13,a:'end',c:'#d14'})}
+  else if(kind==='rhom'){const W=a*k,H=(b||a)*k,cx=X+W/2,cy=B-H/2;s=`<rect x="${X}" y="${B-H}" width="${W}" height="${H}" fill="none" stroke="${C.m}" stroke-dasharray="3 4"/><polygon points="${cx},${B-H} ${X+W},${cy} ${cx},${B} ${X},${cy}" ${S}/><line x1="${X}" y1="${cy}" x2="${X+W}" y2="${cy}" ${dash}/><line x1="${cx}" y1="${B-H}" x2="${cx}" y2="${B}" ${dash}/>`+T(X+W/2,B+18,lab(o.la??a,'대각선'),{fs:13})+T(X+W+6,cy+5,lab(o.lb??b,'대각선'),{fs:13,a:'start'})}
+  else if(kind==='trap'){const Wb=Math.max(a,b||a)*k,Wt=Math.min(a,b||a)*k,H=h*k,off=(Wb-Wt)*.5;s=`<polygon points="${X},${B} ${X+Wb},${B} ${X+off+Wt},${B-H} ${X+off},${B-H}" ${S}/><line x1="${X+off}" y1="${B-H}" x2="${X+off}" y2="${B}" ${dash}/><rect x="${X+off}" y="${B-9}" width="9" height="9" fill="none" stroke="#d14"/>`+T(X+off+Wt/2,B-H-8,lab(o.la??Math.min(a,b||a),'윗변'),{fs:13})+T(X+Wb/2,B+18,lab(o.lb??Math.max(a,b||a),'아랫변'),{fs:13})+T(X-4,B-H/2+5,lab(o.lh??h,'높이'),{fs:13,a:'end',c:'#d14'})}
+  else if(kind==='paras'||kind==='rhoms'){const bb=kind==='rhoms'?a:(b||a),W=a*k,dx=bb*k*.5,H=bb*k*.866;s=`<polygon points="${X},${B} ${X+W},${B} ${X+W+dx},${B-H} ${X+dx},${B-H}" ${S}/>`+T(X+W/2,B+18,lab(o.la??a),{fs:13})+(kind==='rhoms'&&!o.all?'':T(X+W+dx/2+8,B-H/2+5,lab(o.lb??bb),{fs:13,a:'start'}))+(o.lt!=null?T(X+dx+W/2,B-H-8,lab(o.lt),{fs:13}):'')+(o.ll!=null?T(X+dx/2-8,B-H/2+5,lab(o.ll),{fs:13,a:'end'}):'')}
   hh=B+28;w=Math.max(320,X+m*k+90)}
  if(o.cap){s+=T(w/2,hh+6,o.cap,{fs:14,b:1});hh+=16}return wrap(w,hh,s,o.cap||'도형')}
 /* 평균 막대그래프 */
 function avg(vals,o={}){vals=(vals||[]).slice(0,8).map(v=>Math.max(0,Number(v)||0));if(!vals.length)vals=[3,5,4];const mx=Math.max(...vals,1),H=110,bw=28,g=14,X=30,B=H+14;let s=`<line x1="${X-6}" y1="${B}" x2="${X+vals.length*(bw+g)}" y2="${B}" stroke="${C.t}"/>`;
- vals.forEach((v,i)=>{const h=v/mx*H;s+=`<rect x="${X+i*(bw+g)}" y="${B-h}" width="${bw}" height="${h}" fill="${C.f}"/>`+T(X+i*(bw+g)+bw/2,B-h-4,v,{fs:12})+T(X+i*(bw+g)+bw/2,B+16,(o.labels||[])[i]||'',{fs:11,c:C.m})});
- const av=vals.reduce((a,b)=>a+b,0)/vals.length,ay=B-av/mx*H;s+=`<line x1="${X-6}" y1="${ay}" x2="${X+vals.length*(bw+g)}" y2="${ay}" stroke="${C.o}" stroke-width="2" stroke-dasharray="6 4"/>`+T(X+vals.length*(bw+g)+4,ay+4,'평균 '+(+av.toFixed(2)),{fs:12,a:'start',c:C.o,b:1});
+ vals.forEach((v,i)=>{const h=v/mx*H;s+=`<rect x="${X+i*(bw+g)}" y="${B-h}" width="${bw}" height="${h}" fill="${C.f}"/>`+(o.noVal?'':T(X+i*(bw+g)+bw/2,B-h-4,v,{fs:12}))+T(X+i*(bw+g)+bw/2,B+16,(o.labels||[])[i]||'',{fs:11,c:C.m})});
+ const av=vals.reduce((a,b)=>a+b,0)/vals.length,ay=B-av/mx*H;if(!o.noAvg)s+=`<line x1="${X-6}" y1="${ay}" x2="${X+vals.length*(bw+g)}" y2="${ay}" stroke="${C.o}" stroke-width="2" stroke-dasharray="6 4"/>`+T(X+vals.length*(bw+g)+4,ay+4,'평균 '+(+av.toFixed(2)),{fs:12,a:'start',c:C.o,b:1});
  const W=X+vals.length*(bw+g)+80;return wrap(Math.max(W,220),B+(o.cap?40:24),s+(o.cap?T(W/2,B+34,o.cap,{fs:14,b:1}):''),o.cap||'평균 그래프')}
 /* 가능성 수직선 0 ~ 1 */
 function chance(p,o={}){const X=44,W=262,Y=40;let s=`<line x1="${X}" y1="${Y}" x2="${X+W}" y2="${Y}" stroke="${C.t}" stroke-width="1.5"/>`;
@@ -88,4 +89,4 @@ function spec(d){if(!d||typeof d!=='object')return'';const cap=d.caption?String(
  case'average':return avg(d.values,{cap,labels:(d.labels||[]).map(l=>String(l).slice(0,6))});
  case'chance':return chance(d.p,{cap,label:d.label?String(d.label).slice(0,12):''});
  }}catch(e){}return''}
-return{bar,cmp,pie,line,grid,dots,box,shape,avg,chance,spec,fl}})();
+return{bar,cmp,pie,line,grid,dots,box,shape,avg,chance,spec,fl,_:{T,wrap,C,x,n,fl}}})();
