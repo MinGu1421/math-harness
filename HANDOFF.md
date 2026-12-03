@@ -16,10 +16,11 @@
 | 교사 가이드북 | 「수학하네스_교사가이드북_2판.pdf」 11쪽 (설명 모아보기, 내 질문 기록, 새 문제 그림은 아직 없음) |
 
 ## 3. 파일 구조 (모두 classic script, 최상위 const를 파일끼리 공유)
-불러오는 순서: `config.js → dg.js → dg2.js → c1 … c12 → app.js`. 바꾸면 `index.html`, `dashboard.html`의 `?v=` 값을 함께 올려요 (지금 `20261203b`).
+불러오는 순서: `config.js → dg.js → dg2.js → c1 … c12 → app.js`. 바꾸면 `index.html`, `dashboard.html`의 `?v=` 값을 함께 올려요 (지금 `20261203d`).
 
 | 파일 | 내용 |
 |---|---|
+| theme.css | 파스텔 디자인 테마(색 변수·카드·버튼 모양). 두 HTML이 인라인 스타일 뒤에 불러와 덮어씀. 디자인만 바꿀 땐 이 파일만 고침 |
 | config.js | `MH_CFG={url, key}` (Supabase 주소와 공개 anon 키) |
 | dg.js, dg2.js | 그림 라이브러리 `DG`. 숫자만 받아 SVG를 그림. 분수막대·원·수직선·모눈·점배열·직육면체·평면도형·평균·가능성 / 합동 삼각형·사각형, 선대칭·점대칭, 주머니, 회전판, 막대·꺾은선그래프, 원, 각, 이등변삼각형. `DG.spec(json)`은 챗봇이 고른 그림 틀을 안전하게 그림 |
 | c1~c6 | 5-1 단원·차시 `ST`, 도우미 함수(`R, pick, fr, F, N, M, grade, checkExplain, makeRound`), 1~4학년 전시학습 `RV` |

@@ -1,0 +1,124 @@
+/* 수학 하네스 파스텔 테마
+   디자인(색·모양)만 담당해요. 단원·문제 같은 내용은 건드리지 않아요.
+   index.html, dashboard.html 이 인라인 <style> 뒤에 불러와서 덮어써요. */
+
+/* 1. 색 (밝은 모드: 파스텔 / 어두운 모드: 차분한 파스텔) */
+:root{
+--bg:light-dark(#FFF8F0,#1b1a24);
+--paper:light-dark(#ffffff,#25232f);
+--ink:light-dark(#4A4063,#ece8f7);
+--soft:light-dark(#6B6285,#b6afcc);
+--line:light-dark(#E4DDF2,#3b3750);
+--grid:light-dark(#F3EBE0,#24222e);
+--pen:light-dark(#BE2F5E,#ff8fb0);--penbg:light-dark(#FFE3EA,#3c2430);
+--ok:light-dark(#237F5E,#7fdcb5);--okbg:light-dark(#DDF4EA,#1c3329);
+--blue:light-dark(#5B45CC,#b7a9ff);--bluebg:light-dark(#ECE7FF,#2b2845);
+--hi:light-dark(#FFF1B8,#6e5f1c);
+--try:light-dark(#9A6B00,#e6c25a);--trybg:light-dark(#FFF1B8,#3d3516);
+--btn:light-dark(#6A55D8,#8b78e6);--btnsh:light-dark(#4A38A8,#4a3d96);--btntx:#ffffff;
+--pk:light-dark(#FFD6E0,#4a2c3a);--pksh:light-dark(#F2A9BF,#2f1b25);
+--mt:light-dark(#CFF1E3,#1f3a30);--mtsh:light-dark(#9DD8C0,#122219);
+--lv:light-dark(#E0D8FF,#332f52);--lvsh:light-dark(#BDB0F2,#1e1b33);
+--bu:light-dark(#FFF1B8,#4a4018);--bush:light-dark(#EBD27A,#2c260c);
+--sk:light-dark(#CDE8FF,#223548);--sksh:light-dark(#9CCBF0,#142230);
+--lk:light-dark(#EFEAF5,#2c2a3a);--lkln:light-dark(#BDB5D1,#4c4863)}
+
+/* 2. 바탕: 모눈 대신 부드러운 동그라미 */
+body{background-color:var(--bg);
+background-image:radial-gradient(circle at 92% 4%,var(--pk) 0 90px,transparent 91px),radial-gradient(circle at 4% 96%,var(--mt) 0 110px,transparent 111px);
+background-attachment:fixed;background-repeat:no-repeat}
+h1,h2,h3{letter-spacing:-.01em}
+
+/* 3. 카드 */
+.sheet,.card{border:3px solid var(--line);border-radius:28px;box-shadow:0 6px 0 var(--line)}
+.unit{border:3px solid var(--line);border-radius:28px;box-shadow:0 6px 0 var(--line);padding:20px}
+.unit.done{background:var(--mt);border-color:var(--mt);box-shadow:0 6px 0 var(--mtsh)}
+.unit.lock{opacity:1;background:var(--lk);border:3px dashed var(--lkln);box-shadow:0 6px 0 var(--lk)}
+.stamp{border-radius:50%;background:var(--paper);box-shadow:0 3px 0 var(--pksh)}
+.tier header b{font-size:26px}
+.need{color:var(--soft)}.need.okk{color:var(--ok)}
+.chip{border-radius:18px;border:2px solid var(--line);min-height:48px}
+.chip.pass{background:var(--paper)}
+.chip.open i{border-color:var(--blue);color:var(--blue)}
+.chip.next{background:var(--pk);border-color:var(--pk);box-shadow:0 3px 0 var(--pksh)}
+.chip.locked{background:transparent;border-style:dashed;border-color:var(--lkln)}
+.meter,.bar{border-radius:999px;background:var(--paper)}.meter i,.bar i{border-radius:999px}
+.unit .meter{background:var(--paper)}
+
+/* 4. 버튼 */
+button,.btn{border-radius:999px;border:0;background:var(--btn);color:var(--btntx);box-shadow:0 4px 0 var(--btnsh);font-weight:700;padding:0 22px;transition:transform .12s,box-shadow .12s}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--btnsh)}
+button.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:500}
+button.pill{background:var(--paper)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input,textarea{border:2px solid var(--line);border-radius:18px}
+input:focus,textarea:focus{border-color:var(--blue)}
+.steps span{border-width:2px}.steps span.on{background:var(--btn);border-color:var(--btn);color:var(--btntx)}
+.semtabs button{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.semtabs button.on{background:var(--lv);color:var(--ink);border-color:var(--blue);box-shadow:0 3px 0 var(--lvsh);font-weight:700}
+.opts button{background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:20px;box-shadow:0 3px 0 var(--line);font-weight:400}
+.opts button.pick{background:var(--lv);border-color:var(--blue);box-shadow:0 3px 0 var(--lvsh)}
+.syms button{border-radius:16px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:500}
+.syms button:hover{border-color:var(--blue)}
+#askbtn{box-shadow:0 5px 0 var(--btnsh)}
+#askbtn span{background:var(--paper);color:var(--ink)}
+
+/* 5. 안내 상자 */
+.star{border:3px dashed var(--pksh);border-radius:24px;background:var(--pk)}
+.star b{color:var(--pen)}
+.redpen{background:var(--pk);border-left:0;border-radius:22px;color:var(--pen)}
+.good{background:var(--mt);border-left:0;border-radius:22px}
+.toast{background:var(--pk);border-radius:18px}
+.bridge{background:var(--sk);border:0;border-radius:24px;box-shadow:0 5px 0 var(--sksh)}.bridge b{color:var(--blue)}
+.frpan{border:2px solid var(--blue);background:var(--bluebg);border-radius:20px}
+.hl{background:linear-gradient(transparent 55%,var(--hi) 55%)}
+.rvtag{border-radius:99px}
+pre{border-radius:18px}
+
+/* 6. 처음 화면: 학생/선생님, 학년, 학기 카드 */
+.pcard{border:0;border-radius:36px;box-shadow:0 8px 0 var(--line);background:var(--paper)}
+.pcard:hover{border:0;transform:translateY(-3px)}
+.pcard.role{min-height:290px}
+.pcard.role:has(.ico.red){background:var(--pk);box-shadow:0 9px 0 var(--pksh)}
+.pcard.role:has(.ico.blue){background:var(--mt);box-shadow:0 9px 0 var(--mtsh)}
+.ico{width:88px;height:88px;border-radius:50%;background:var(--paper)}
+.ico.red{background:var(--paper);color:var(--pen)}.ico.blue{background:var(--paper);color:var(--ok)}
+.pdesc{color:var(--ink)}
+.pgo,.pgo.bluego{background:var(--paper);color:var(--ink);box-shadow:none}
+.gcard.on{background:var(--lv);box-shadow:0 8px 0 var(--lvsh)}
+.gcard.part{background:var(--bu);box-shadow:0 8px 0 var(--bush)}
+.gcard.off{background:transparent;border:3px dashed var(--lkln);box-shadow:none;color:var(--soft)}
+.gcard.off:hover{transform:none}
+.scard{background:var(--sk);box-shadow:0 8px 0 var(--sksh)}
+.tag{background:var(--paper);color:var(--ink)}
+.tag.ok{background:var(--paper);color:var(--ok)}
+.tag.warn{background:var(--paper);color:var(--try)}
+
+/* 7. 질문하기 팝업 */
+#askpan{border:3px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line),0 14px 30px rgba(74,64,99,.18)}
+.bub{border-radius:20px}.bub.ai{background:var(--bluebg)}.bub.me{background:var(--btn);color:var(--btntx)}
+
+/* 8. 교사 대시보드 */
+.kpis{border:0;gap:14px;margin:18px 0}
+.kpi{border:0;border-radius:28px;padding:16px 20px}
+.kpi:nth-child(1){background:var(--mt);box-shadow:0 6px 0 var(--mtsh)}
+.kpi:nth-child(2){background:var(--sk);box-shadow:0 6px 0 var(--sksh)}
+.kpi:nth-child(3){background:var(--lv);box-shadow:0 6px 0 var(--lvsh)}
+.kpi:nth-child(4){background:var(--bu);box-shadow:0 6px 0 var(--bush)}
+.kpi.alert{background:var(--pk);box-shadow:0 6px 0 var(--pksh)}
+.kpi span{color:var(--ink)}
+.hcard{border:3px solid var(--pksh);border-radius:24px;background:var(--pk)}
+.hcard.rv{border-color:var(--sksh);background:var(--sk)}
+.tag.red,.tag.blue,.tag.amber{background:var(--paper)}
+.grid th,.grid td{border-color:var(--line)}
+.c-p{background:light-dark(#9DD8C0,#2d6e55)}
+.c-s{background:light-dark(#F58AA8,#a8405f);color:light-dark(#4A4063,#fff)}
+.c-t{background:light-dark(#FFE8A3,#6e5f1c);color:var(--ink)}
+.c-r{background:light-dark(#B8A9F5,#5846b0);color:light-dark(#4A4063,#fff)}
+.xt td.c-p{color:var(--ink)}
+.legend i{border-radius:6px}
+.brow .bar,.brow .bar i{border-radius:999px}
+.xsum{border:2px solid var(--line);border-radius:20px}
+.quote{border-radius:16px}
+@media(prefers-reduced-motion:reduce){button,.pcard{transition:none}}
