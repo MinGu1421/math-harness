@@ -25,10 +25,19 @@ setInterval(flush,30000);window.addEventListener('online',flush);
 /* ---------- 잠금 ---------- */
 const unitDone=u=>byUnit(u).every(s=>ss(s.id).passed);
 const unitOpen=u=>S.free||UID[u].need.every(unitDone);
-function stageOpen(sid){if(S.free)return true;const s=SID[sid];if(!unitOpen(s.u))return false;const list=byUnit(s.u),i=list.indexOf(s);return i===0||ss(list[i-1].id).passed}
+function stageOpen(sid){if(S.free)return true;if(S.back&&S.back.list.includes(sid))return true;const s=SID[sid];if(!unitOpen(s.u))return false;const list=byUnit(s.u),i=list.indexOf(s);return i===0||ss(list[i-1].id).passed}
 function lockReason(sid){const s=SID[sid];const miss=UID[s.u].need.filter(u=>!unitDone(u));if(miss.length)return `먼저 "${miss.map(u=>UID[u].t).join('", "')}" 단원을 끝내야 열려요.`;const list=byUnit(s.u),i=list.indexOf(s);return `먼저 "${list[i-1].t}" 단계를 통과해야 열려요.`}
 const examOpen=x=>S.free||x.units.every(unitDone);
 const needsReview=sid=>ss(sid).fails>=2;
+/* 계열 되돌아가기 (6학년 → 5학년 등): BACK은 js/content/c17.js */
+const backOf=sid=>(typeof BACK!=='undefined'&&BACK[sid])||null;
+const backNext=()=>S.back&&S.back.list.find(id=>!S.back.done.includes(id));
+const backLbl=id=>{const s=SID[id],u=UID[s.u];return `${u.sem} ${u.t} · ${s.t}`};
+const wantBack=sid=>{const st=ss(sid);return !!backOf(sid)&&((st.bridged||0)>=1||(st.rvFail||0)>=2)};
+function startBack(from){const list=backOf(from);S.back={from,list:list.slice(),done:[]};const st=ss(from);st.fails=0;st.rvFail=0;save();
+  send('route',from,null,null,null,{rv:'s:'+list[0],back:list});V={view:'learn',sid:list[0]};render()}
+function backBanner(){if(!S.back||!SID[V.sid]||!S.back.list.includes(V.sid)||V.rid)return'';const i=S.back.list.indexOf(V.sid)+1,n=S.back.list.length;
+  return `<div class="bridge"><b>계열을 따라 돌아왔어요 (${i}/${n})</b><br>"${esc(SID[S.back.from].t)}"의 바탕인 <b>${esc(backLbl(V.sid))}</b>을(를) 다시 배우고 있어요. 통과하면 ${i<n?'다음 바탕 차시로':`<b>${esc(UID[SID[S.back.from].u].sem)} ${esc(SID[S.back.from].t)}</b>(으)로`} 돌아가요.</div>`}
 const curSem=()=>S.sem||'5-1';
 const nextStage=()=>stOfSem(curSem()).find(s=>stageOpen(s.id)&&!ss(s.id).passed);
 const LOCK='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
@@ -86,7 +95,8 @@ function semPick(){
   document.getElementById('bk').onclick=()=>{V={view:'gradePick'};render()};
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{const sem=b.dataset.sem;if(inn){S.sem=sem;save();V={view:'home'}}else V={view:'login',sem};render()});
 }
-function render(){updateAsk&&setTimeout(updateAsk,0);({start,gradePick,semPick,confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn,xintro,xresult,myasks})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
+function render(){updateAsk&&setTimeout(updateAsk,0);({start,gradePick,semPick,confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn,xintro,xresult,myasks,backi})[V.view]();
+  if(['learn','explain','quiz','result'].includes(V.view)&&!V.review){const bb=backBanner(),nw=app.querySelector('.narrow');if(bb&&nw)nw.insertAdjacentHTML('afterbegin',bb)}try{window.scrollTo(0,0)}catch(e){}}
 
 function login(){
   const keep=!V.other,want=V.sem,wl=want?`${grOf(want)}학년 ${want.split('-')[1]}학기`:'';
@@ -125,11 +135,13 @@ function home(){
   <div class="muted" style="margin-top:6px">${done} / ${total} 단계 통과${S.free?' · 선생님이 잠금을 풀었어요':''}</div><div class="meter"><i style="width:${done/total*100}%"></i></div>
   <div id="sync" class="sync" style="margin-top:6px"></div>
   ${nx?(stuck?`<div class="row"><button id="rvgo">전시학습: ${esc(stuck.gr+' '+stuck.t)}</button></div>`:`<div class="row"><button id="nx">이어서 공부하기: ${esc(nx.t)}</button></div>`):'<p><b>모든 단계를 통과했어요!</b></p>'}</div></div>
+  ${S.back&&backNext()?`<div class="bridge"><b>계열 되돌아가기 중</b> · "${esc(SID[S.back.from].t)}"을(를) 위해 <b>${esc(backLbl(backNext()))}</b>을(를) 다시 배우는 중이에요 (${S.back.done.length}/${S.back.list.length}). <button id="bkgo" style="margin-left:6px;min-height:36px">이어서 하기</button></div>`:''}
   <div id="toast"></div>
   <div class="semtabs" role="tablist">${semsOfGr(grOf(sem)).map(x=>`<button role="tab" aria-selected="${x.id===sem}" class="${x.id===sem?'on':''}" data-sem="${x.id}">${x.t} <small>${stOfSem(x.id).filter(t=>ss(t.id).passed).length}/${stOfSem(x.id).length}</small></button>`).join('')}<button class="ghost gchg" id="gchg">학년 바꾸기</button></div>
   ${SEM.tiers.map(T=>`<section class="tier"><header><b>${T.t}</b><span>${T.s}</span></header><div class="units">${T.u.map(uid=>{const u=UID[uid],list=byUnit(uid),dn=list.filter(s=>ss(s.id).passed).length,open=unitOpen(uid),full=dn===list.length;
     return `<div class="unit ${open?'':'lock'} ${full?'done':''}">${full?'<span class="stamp">완료</span>':''}<h3>${u.no} ${u.t}</h3>
     ${u.need.length?`<div class="need ${u.need.every(unitDone)?'okk':''}">${u.need.every(unitDone)?'✓ ':''}먼저: ${u.need.map(n=>UID[n].t).join(', ')}</div>`:'<div class="need okk">바로 시작</div>'}
+    ${u.base?`<div class="muted" style="font-size:13px;margin:-4px 0 6px">바탕: ${u.base.map(b=>esc(UID[b].sem+' '+UID[b].t)).join(', ')}</div>`:''}
     <div class="meter"><i style="width:${dn/list.length*100}%"></i></div><div class="chips">${list.map((s,i)=>{const st=ss(s.id),op=stageOpen(s.id),cls=st.passed?'pass':op?'open':'locked';return `<button class="chip ${cls} ${nx&&nx.id===s.id?'next':''}" data-s="${s.id}" aria-label="${esc(s.t)} ${st.passed?'통과':op?'열림':'잠김'}"><i>${st.passed?'✓':i+1}</i><span style="flex:1">${s.t}${!st.passed&&needsReview(s.id)?'<span class="rvtag">전시학습</span>':''}</span>${op?(st.best!==null?`<small class="muted">${st.best}/5</small>`:''):LOCK}</button>`}).join('')}</div></div>`}).join('')}</div></section>`).join('')}
   ${examSec(sem)}
   <div class="row" style="margin-top:22px"><button class="ghost" id="notes">오답노트 (${S.wrong.length})</button><button class="ghost" id="myq">내 질문 기록</button><button class="ghost" id="tch">선생님 잠금 설정</button></div>
@@ -138,6 +150,7 @@ function home(){
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=b.dataset.sem;save();render()});
   document.getElementById('out').onclick=()=>{V={view:'login',sem:S.sem};render()};
   document.getElementById('gchg').onclick=()=>{V={view:'gradePick'};render()};
+  {const bg=document.getElementById('bkgo');if(bg)bg.onclick=()=>{V={view:'learn',sid:backNext()};render()}}
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const sid=b.dataset.s;if(!stageOpen(sid)){document.getElementById('toast').innerHTML=`<div class="toast">${LOCK} ${esc(lockReason(sid))}</div>`;try{document.getElementById('toast').scrollIntoView({block:'center'})}catch(e){}return}
     if(!ss(sid).passed&&needsReview(sid)){V={view:'rlearn',rid:RVMAP[sid],from:sid};render();return}V={view:'learn',sid};render()});
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
@@ -214,6 +227,14 @@ function explain(){
     pk.disabled=true;document.getElementById('qz').onclick=go};
   const sk=document.getElementById('skip');if(sk)sk.onclick=go;
 }
+function backi(){
+  const from=SID[V.from],list=backOf(V.from)||[];
+  app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><p class="muted" style="margin:0">${esc(UID[from.u].sem)} ${esc(UID[from.u].t)} · ${esc(from.t)}</p>
+  <h2>계열을 따라 한 걸음 돌아가요</h2><div class="bridge">"${esc(from.t)}"이(가) 전시학습을 하고 나서도 어려웠어요. 이 내용은 아래 차시 위에 쌓여 있어요. 차례대로 다시 배우고 통과하면 "${esc(from.t)}"(으)로 돌아와요.</div>
+  <ol style="font-size:18px;line-height:1.8">${list.map(id=>`<li><b>${esc(backLbl(id))}</b>${ss(id).passed?' <span class="muted">(예전에 통과, 한 번 더 확인)</span>':''}</li>`).join('')}<li>${esc(UID[from.u].sem)} ${esc(from.t)} <span class="muted">(다시 도전)</span></li></ol>
+  <div class="row"><button id="bgo">시작: ${esc(backLbl(list[0]))}</button><button class="ghost" id="bno">다음에 할게요</button></div></div></div>`;
+  bindBack();document.getElementById('bgo').onclick=()=>startBack(V.from);document.getElementById('bno').onclick=()=>{V={view:'home'};render()};
+}
 function rlearn(){
   const r=RID[V.rid],from=SID[V.from];
   app.innerHTML=`<div class="narrow">${back()}<div class="bridge"><b>전시학습 다리 놓기</b><br>"${esc(from.t)}"이(가) 두 번 연속 어려웠어요. 이 내용의 바탕이 되는 <b>${esc(r.gr)} ${esc(r.un)}</b>을(를) 먼저 다시 보고 올게요.</div>
@@ -267,14 +288,17 @@ function result(){
     if(pass){st.passed=true;st.fails=0}else st.fails=(st.fails||0)+1;save();V.counted=true;unlocked=ST.filter(s=>stageOpen(s.id)&&!before.has(s.id));
     send('quiz',V.sid,sc,n,pass,{fails:st.fails,wrong:V.wrongs.map(w=>({q:plain(w.q),yours:plain(w.yours),right:plain(w.right)}))});
     if(!pass&&st.fails===2)send('route',V.sid,null,null,null,{rv:RVMAP[V.sid]});}
-  const s=SID[V.sid],list=byUnit(s.u),nx=list[list.indexOf(s)+1],route=!pass&&!V.review&&st.fails>=2,rv=RID[RVMAP[V.sid]];
+  const s=SID[V.sid],list=byUnit(s.u),nx=list[list.indexOf(s)+1],route=!pass&&!V.review&&st.fails>=2,rv=RID[RVMAP[V.sid]],goBack=route&&wantBack(V.sid);
+  let bkBtn='';if(pass&&!V.review&&S.back&&S.back.list.includes(V.sid)){if(!S.back.done.includes(V.sid)){S.back.done.push(V.sid);save()}
+    const bn=backNext();bkBtn=bn?`<button id="bkn">다음 바탕 차시: ${esc(backLbl(bn))}</button>`:`<button id="bkr">돌아가기: ${esc(UID[SID[S.back.from].u].sem)} ${esc(SID[S.back.from].t)}</button>`}
   const newUnits=[...new Set(unlocked.filter(x=>x.u!==s.u).map(x=>x.u))];
   app.innerHTML=`<div class="narrow">${back()}${V.review?'':stepPills(3)}<div class="sheet">${V.review?'':crumb(V.sid)}<div class="big">${sc}/${n}</div>
   ${pass?`<h2 style="margin-top:12px">통과! ${V.review?'':esc(s.t)}</h2>${newUnits.length?`<div class="good"><b>새 단원이 열렸어요!</b> ${newUnits.map(u=>UID[u].t).join(', ')}</div>`:''}${!V.review&&unitDone(s.u)?`<div class="good"><b>${UID[s.u].t} 단원 완료!</b></div>${EXAMS.filter(x=>x.units.includes(s.u)&&examOpen(x)&&!xs(x.id).passed).map(x=>`<div class="good"><b>${esc(x.t)}이 열렸어요!</b> 학습 지도 아래 "종합 시험"에서 볼 수 있어요.</div>`).join('')}`:''}`
+  :goBack?`<h2 style="margin-top:12px">또 어려웠어요</h2><div class="bridge"><b>계열을 따라 돌아가요</b><br>전시학습만으로는 부족했어요. 이 차시의 바탕인 <b>${esc((backOf(V.sid)||[]).map(backLbl).join(', '))}</b>을(를) 처음부터 다시 배우고 돌아와요.</div>`
   :route?`<h2 style="margin-top:12px">두 번 연속 어려웠어요</h2><div class="bridge"><b>전시학습으로 다리를 놓아요</b><br>이 단계의 바탕인 <b>${esc(rv.gr)} ${esc(rv.un)} · ${esc(rv.t)}</b>을(를) 먼저 다시 보고 돌아와요.</div>`
   :`<h2 style="margin-top:12px">아직 통과 기준(5문제 중 4문제)이 안 됐어요</h2><div class="redpen">설명 단계로 돌아가서, 틀린 문제를 떠올리며 설명을 고쳐 봐요. 한 번 더 어려우면 전시학습으로 연결돼요.</div>`}
   ${V.wrongs.length?`<h3 style="margin-top:16px">틀린 문제</h3>${V.wrongs.map(w=>`<div class="note"><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div></div>`).join('')}`:''}
-  <div class="row">${V.review?'':pass?(nx?`<button id="nx">다음 단계: ${esc(nx.t)}</button>`:'<button id="map">학습 지도에서 다음 단원 고르기</button>'):route?'<button id="rv">전시학습 하러 가기</button>':'<button id="re">설명 고치러 가기</button>'}${V.review||route?'':`<button class="ghost" id="again">새 변형 문제 5개</button>`}</div></div></div>`;
+  <div class="row">${V.review?'':bkBtn?bkBtn:pass?(nx?`<button id="nx">다음 단계: ${esc(nx.t)}</button>`:'<button id="map">학습 지도에서 다음 단원 고르기</button>'):goBack?'<button id="bk5">돌아가서 다시 배우기</button>':route?'<button id="rv">전시학습 하러 가기</button>':'<button id="re">설명 고치러 가기</button>'}${V.review||route?'':`<button class="ghost" id="again">새 변형 문제 5개</button>`}</div></div></div>`;
   bindBack();
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
   on('re',()=>{V={view:'explain',sid:V.sid,retry:true};render()});
@@ -282,19 +306,24 @@ function result(){
   on('nx',()=>{V={view:'learn',sid:nx.id};render()});
   on('map',()=>{V={view:'home'};render()});
   on('rv',()=>{V={view:'rlearn',rid:RVMAP[V.sid],from:V.sid};render()});
+  on('bk5',()=>{V={view:'backi',from:V.sid};render()});
+  on('bkn',()=>{V={view:'learn',sid:backNext()};render()});
+  on('bkr',()=>{const f=S.back.from;S.back=null;const t=ss(f);t.fails=0;t.bridged=0;t.rvFail=0;save();V={view:'explain',sid:f,back:true};render()});
 }
 function rresult(){
   const n=V.set.length,sc=V.score,pass=sc>=3,r=RID[V.rid],from=SID[V.sid];
-  if(!V.counted){const x=rs(V.rid);x.rounds++;x.best=Math.max(x.best||0,sc);if(pass){x.passed=true;ss(V.sid).fails=0}save();V.counted=true;
+  if(!V.counted){const x=rs(V.rid);x.rounds++;x.best=Math.max(x.best||0,sc);const fs6=ss(V.sid);if(pass){x.passed=true;fs6.fails=0;fs6.bridged=(fs6.bridged||0)+1;fs6.rvFail=0}else fs6.rvFail=(fs6.rvFail||0)+1;save();V.counted=true;
     send('review',V.rid,sc,n,pass,{from:V.sid,wrong:V.wrongs.map(w=>({q:plain(w.q),yours:plain(w.yours),right:plain(w.right)}))})}
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><p class="muted" style="margin:0">전시학습 · ${r.gr} ${r.un}</p><div class="big">${sc}/${n}</div>
   ${pass?`<h2 style="margin-top:12px">다리를 건넜어요!</h2><div class="good">이제 "${esc(from.t)}"(으)로 돌아가서 설명부터 다시 해 봐요.</div>`
   :`<h2 style="margin-top:12px">조금만 더 연습해요</h2><div class="redpen">개념을 한 번 더 읽고 새 문제로 다시 도전해요. (4문제 중 3문제)</div>`}
   ${V.wrongs.length?`<h3 style="margin-top:16px">틀린 문제</h3>${V.wrongs.map(w=>`<div class="note"><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div></div>`).join('')}`:''}
-  <div class="row">${pass?`<button id="ret">돌아가기: ${esc(from.t)}</button>`:'<button id="card">개념 다시 보기</button><button class="ghost" id="again">새 문제 4개</button>'}</div></div></div>`;
+  ${!pass&&wantBack(V.sid)?`<div class="bridge" style="margin-top:12px"><b>전시학습도 두 번 어려웠어요.</b> 계열을 따라 <b>${esc((backOf(V.sid)||[]).map(backLbl).join(', '))}</b>(으)로 돌아가 처음부터 다시 배울 수 있어요.</div>`:''}
+  <div class="row">${pass?`<button id="ret">돌아가기: ${esc(from.t)}</button>`:`${wantBack(V.sid)?'<button id="bk5">돌아가서 다시 배우기</button>':''}<button ${wantBack(V.sid)?'class="ghost" ':''}id="card">개념 다시 보기</button><button class="ghost" id="again">새 문제 4개</button>`}</div></div></div>`;
   bindBack();
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
   on('ret',()=>{V={view:'explain',sid:V.sid,back:true};render()});
+  on('bk5',()=>{V={view:'backi',from:V.sid};render()});
   on('card',()=>{V={view:'rlearn',rid:V.rid,from:V.sid};render()});
   on('again',()=>{V={view:'quiz',sid:V.sid,rid:V.rid,set:makeReview(V.rid,V.sid),i:0,score:0,wrongs:[]};render()});
 }
