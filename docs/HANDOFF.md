@@ -16,20 +16,22 @@
 | 교사 가이드북 | 「수학하네스_교사가이드북_2판.pdf」 11쪽 (설명 모아보기, 내 질문 기록, 새 문제 그림은 아직 없음) |
 
 ## 3. 파일 구조 (모두 classic script, 최상위 const를 파일끼리 공유)
-불러오는 순서: `config.js → dg.js → dg2.js → c1 … c12 → app.js`. 바꾸면 `index.html`, `dashboard.html`의 `?v=` 값을 함께 올려요 (지금 `20261203d`).
+폴더: `css/`(스타일, 디자인 담당) · `js/lib/`(config, dg, dg2) · `js/content/`(c1~c12, 내용 담당) · `js/app/`(app.js) · `docs/`. 규칙은 루트 `CLAUDE.md`.
+불러오는 순서: `config.js → dg.js → dg2.js → c1 … c12 → app.js`. 바꾸면 `index.html`, `dashboard.html`의 `?v=` 값을 함께 올려요 (지금 `20261203e`).
 
 | 파일 | 내용 |
 |---|---|
-| theme.css | 파스텔 디자인 테마(색 변수·카드·버튼 모양). 두 HTML이 인라인 스타일 뒤에 불러와 덮어씀. 디자인만 바꿀 땐 이 파일만 고침 |
-| config.js | `MH_CFG={url, key}` (Supabase 주소와 공개 anon 키) |
-| dg.js, dg2.js | 그림 라이브러리 `DG`. 숫자만 받아 SVG를 그림. 분수막대·원·수직선·모눈·점배열·직육면체·평면도형·평균·가능성 / 합동 삼각형·사각형, 선대칭·점대칭, 주머니, 회전판, 막대·꺾은선그래프, 원, 각, 이등변삼각형. `DG.spec(json)`은 챗봇이 고른 그림 틀을 안전하게 그림 |
-| c1~c6 | 5-1 단원·차시 `ST`, 도우미 함수(`R, pick, fr, F, N, M, grade, checkExplain, makeRound`), 1~4학년 전시학습 `RV` |
-| c7, c8 | 5-2 단원 U7~U12 |
-| c9 | 학기 `SEMS`, `semOf`, `stOfSem`, 추가 전시학습, 차시→전시학습 연결 `RVMAP` |
-| c10 | 개념 카드에 그림 붙이기 (`SID[id].card += …`) |
-| c11 | 종합 시험 `EXAMS`(계열 3개 + 학기 2개), `makeExam`, `makeExPractice` |
-| c12 | 문제에 그림 붙이기: 생성기를 감싸 문제 글에서 숫자를 읽어 그림 추가 (구하는 값은 `?`) |
-| app.js | 학생 앱 전체 (`{}` 블록 안). 화면: confirm, login, home, learn, explain, quiz, result, rlearn, rresult, notes, teacher, xintro, xresult, myasks + 질문하기 팝업 |
+| css/student.css, css/dashboard.css | 각 화면의 기본 스타일(예전엔 HTML 안에 있었음) |
+| css/theme.css | 파스텔 디자인 테마(색 변수·카드·버튼 모양). 기본 스타일 뒤에 불러와 덮어씀. 디자인만 바꿀 땐 이 파일만 고침 |
+| js/lib/config.js | `MH_CFG={url, key}` (Supabase 주소와 공개 anon 키) |
+| js/lib/dg.js, dg2.js | 그림 라이브러리 `DG`. 숫자만 받아 SVG를 그림. 분수막대·원·수직선·모눈·점배열·직육면체·평면도형·평균·가능성 / 합동 삼각형·사각형, 선대칭·점대칭, 주머니, 회전판, 막대·꺾은선그래프, 원, 각, 이등변삼각형. `DG.spec(json)`은 챗봇이 고른 그림 틀을 안전하게 그림 |
+| js/content/c1~c6 | 5-1 단원·차시 `ST`, 도우미 함수(`R, pick, fr, F, N, M, grade, checkExplain, makeRound`), 1~4학년 전시학습 `RV` |
+| js/content/c7, c8 | 5-2 단원 U7~U12 |
+| js/content/c9 | 학기 `SEMS`, `semOf`, `stOfSem`, 추가 전시학습, 차시→전시학습 연결 `RVMAP` |
+| js/content/c10 | 개념 카드에 그림 붙이기 (`SID[id].card += …`) |
+| js/content/c11 | 종합 시험 `EXAMS`(계열 3개 + 학기 2개), `makeExam`, `makeExPractice` |
+| js/content/c12 | 문제에 그림 붙이기: 생성기를 감싸 문제 글에서 숫자를 읽어 그림 추가 (구하는 값은 `?`) |
+| js/app/app.js | 학생 앱 전체 (`{}` 블록 안). 화면: confirm, login, home, learn, explain, quiz, result, rlearn, rresult, notes, teacher, xintro, xresult, myasks + 질문하기 팝업 |
 | dashboard.html | 교사 대시보드 (로그인, 학급 만들기, 도움 카드, 진도 격자, 막힌 차시, 전시학습 현황, 설명 모아보기, 종합 시험 결과, 학생 질문, 학생 상세, PIN 초기화) |
 
 ### 차시 데이터 모양
