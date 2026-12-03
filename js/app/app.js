@@ -99,7 +99,7 @@ function semPick(){
   document.getElementById('bk').onclick=()=>{V={view:'gradePick'};render()};
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{const sem=b.dataset.sem;if(inn){S.sem=sem;save();V={view:'home'}}else V={view:'login',sem};render()});
 }
-function render(){updateAsk&&setTimeout(updateAsk,0);({start,gradePick,semPick,confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn,xintro,xresult,myasks,backi})[V.view]();
+function render(){updateAsk&&setTimeout(updateAsk,0);({start,gradePick,semPick,confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn,xintro,xresult,myasks,backi,drawq})[V.view]();
   if(PREVIEW)app.insertAdjacentHTML('afterbegin',`<div class="bridge"><b>선생님 미리보기</b> · 모든 카드·시험·전시학습이 열려 있고, 푼 기록은 저장되지 않아요. <a href="dashboard.html">← 교사 대시보드로</a></div>`);
   if(['learn','explain','quiz','result'].includes(V.view)&&!V.review){const bb=backBanner(),nw=app.querySelector('.narrow');if(bb&&nw)nw.insertAdjacentHTML('afterbegin',bb)}try{window.scrollTo(0,0)}catch(e){}}
 
@@ -167,6 +167,8 @@ function home(){
   on('notes',()=>{V={view:'notes'};render()});
   on('myq',()=>{V={view:'myasks'};render()});
   on('tch',()=>{V={view:'teacher'};render()});
+  if(PREVIEW&&typeof DRAWQ!=='undefined'){app.insertAdjacentHTML('beforeend',`<section class="sheet"><h2>그림 그리기 문제 예시 <span class="muted">(미리보기)</span></h2><div class="chips">${DRAWQ.map((q,i)=>`<button class="chip open" data-dq="${i}"><i>${i+1}</i>${esc(q.title)} <span class="muted">· ${q.ai?'AI 채점':'코드 채점'}</span></button>`).join('')}</div></section>`);
+    app.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{V={view:'drawq',i:+b.dataset.dq};render()})}
   if(PREVIEW){const rvl=RV.map(r=>({r,from:Object.keys(RVMAP).find(k=>RVMAP[k]===r.id)})).filter(x=>x.from);
     app.insertAdjacentHTML('beforeend',`<section class="sheet"><h2>전시학습 카드 모아보기 <span class="muted">(미리보기)</span></h2><div class="chips">${rvl.map((x,i)=>`<button class="chip open" data-pv="${i}"><i>${i+1}</i>${esc(x.r.gr+' '+x.r.un+' · '+x.r.t)}</button>`).join('')}</div></section>`);
     app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const x=rvl[b.dataset.pv];V={view:'rlearn',rid:x.r.id,from:x.from};render()})}
@@ -397,6 +399,24 @@ function notes(){
   ${S.wrong.slice(0,40).map(w=>`<div class="note"><b>${esc(title(w))}</b><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`).join('')}`:'<p>아직 틀린 문제가 없어요.</p>'}</div></div>`;
   bindBack();
   const rd=document.getElementById('redo');if(rd)rd.onclick=()=>{const set=S.wrong.slice(0,5).map(w=>Object.assign((w.rid?RID[w.rid].g[w.gi]:SID[w.sid].g[w.gi])(),{sid:w.sid,rid:null,gi:w.gi}));V={view:'quiz',sid:set[0].sid,set,i:0,score:0,wrongs:[],review:true};render()};
+}
+function drawq(){
+  const q=DRAWQ[V.i];
+  app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><p class="muted" style="margin:0">그림 그리기 문제 · ${q.ai?'AI가 그림을 보고 채점해요':'칸을 세어 채점해요'}</p><h2>${esc(q.title)}</h2><p class="q word">${q.q}</p><div id="padbox"></div>
+  <div class="row"><button id="chk">채점하기</button><button class="ghost" id="clr">지우고 다시</button>${q.ai?'<button class="ghost" id="und">한 획 취소</button>':''}</div><div id="gres" aria-live="polite"></div></div></div>`;
+  bindBack();const $=id=>document.getElementById(id),pad=DRAWPAD.mount($('padbox'),q.pad),out=$('gres');
+  const show=(pass,lines,extra)=>{out.innerHTML=`<div class="${pass?'good':'redpen'}" style="margin-top:14px"><b>${pass?'잘했어요! 통과':'조금만 더 고쳐 볼까요?'}</b>${lines.map(l=>`<div style="font-family:'Noto Sans KR',sans-serif;font-size:16px;color:var(--ink)">${esc(l)}</div>`).join('')}${extra||''}</div>`};
+  $('clr').onclick=()=>{pad.clear();out.innerHTML=''};if(q.ai)$('und').onclick=()=>{pad.undo();out.innerHTML=''};
+  $('chk').onclick=async()=>{
+    if(pad.isEmpty()){show(false,['먼저 그림을 그려 주세요.']);return}
+    if(!q.ai){const r=q.check(pad.cells());show(r.pass,r.msg);return}
+    const btn=$('chk');btn.disabled=true;out.innerHTML='<p class="muted">선생님 AI가 그림을 보고 있어요…</p>';
+    try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+      const res=await fetch(`${MH_CFG.url}/functions/v1/mh-grade-drawing`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify({cls:S.cls,title:q.title,question:q.q.replace(/<[^>]+>/g,''),rubric:q.rubric,image:pad.image()})});
+      clearTimeout(tm);const j=await res.json();if(!j||!j.ok)throw 0;
+      show(j.pass,(j.items||[]).map((x,i)=>`${x.ok?'✓':'✗'} ${q.rubric[i]} — ${x.why||''}`).concat(j.feedback?[j.feedback]:[]));
+    }catch(e){out.innerHTML='<div class="bridge"><b>AI 채점 서버가 아직 연결되지 않았어요</b><br>미리보기에서는 그림 그리기 칸만 볼 수 있어요. 서버를 연결하면 이 버튼으로 채점돼요.</div>'}
+    btn.disabled=false};
 }
 function teacher(){
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>선생님 잠금 설정</h2><p>반 전체 결과는 <b>교사 대시보드</b>에서 봐요: <a href="dashboard.html">dashboard.html</a></p>
