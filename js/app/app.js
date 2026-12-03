@@ -149,7 +149,7 @@ function home(){
     ${u.base?`<div class="muted" style="font-size:13px;margin:-4px 0 6px">바탕: ${u.base.map(b=>esc(UID[b].sem+' '+UID[b].t)).join(', ')}</div>`:''}
     <div class="meter"><i style="width:${dn/list.length*100}%"></i></div><div class="chips">${list.map((s,i)=>{const st=ss(s.id),op=stageOpen(s.id),cls=st.passed?'pass':op?'open':'locked';return `<button class="chip ${cls} ${nx&&nx.id===s.id?'next':''}" data-s="${s.id}" aria-label="${esc(s.t)} ${st.passed?'통과':op?'열림':'잠김'}"><i>${st.passed?'✓':i+1}</i><span style="flex:1">${s.t}${!st.passed&&needsReview(s.id)?'<span class="rvtag">전시학습</span>':!st.passed&&wantBack(s.id)?'<span class="rvtag">앞 학년으로</span>':''}</span>${op?(st.best!==null?`<small class="muted">${st.best}/5</small>`:''):LOCK}</button>`}).join('')}</div></div>`}).join('')}</div></section>`).join('')}
   ${examSec(sem)}
-  <div class="row" style="margin-top:22px"><button class="ghost" id="notes">오답노트 (${S.wrong.length})</button>${PREVIEW?'':'<button class="ghost" id="myq">내 질문 기록</button>'}<button class="ghost" id="tch">선생님 잠금 설정</button></div>
+  <div class="row" style="margin-top:22px"><button class="ghost" id="notes">오답노트 (${wOpen().length})</button>${PREVIEW?'':'<button class="ghost" id="myq">내 질문 기록</button>'}<button class="ghost" id="tch">선생님 잠금 설정</button></div>
   <p class="muted">단원·차시 구성은 아이스크림 1~6학년 수학 차시 목록을 따랐고, 개념 설명과 문제는 이 프로그램이 새로 만든 것이에요.</p>`;
   syncBadge();
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=b.dataset.sem;save();render()});
@@ -276,14 +276,14 @@ function quiz(){
       r=grade(p,{w,n:nn,d});yours=(w||'')+(nn?` ${nn}/${d}`:'');
     }else if(p.k==='num'){const v=$('av').value;if(!v){$('er').textContent='답을 먼저 써 주세요.';return}r=grade(p,{v});if(r.invalid){$('er').textContent=r.msg;return}yours=v}
     else{if(choice===null){$('er').textContent='하나를 골라 주세요.';return}r=grade(p,{c:choice});yours=p.opts[choice]}
-    if(V.exam){if(r.ok)V.score++;else{const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];const rec={sid:p.sid,rid:null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};V.wrongs.push(rec);S.wrong.unshift(rec);S.wrong=S.wrong.slice(0,80);save()}
+    if(V.exam){if(r.ok)V.score++;else{const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];const rec={sid:p.sid,rid:null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};V.wrongs.push(rec);addWrong(rec)}
       V.res.push({u:p.u,sid:p.sid,ok:!!r.ok});V.i++;if(V.i>=n)V.view='xresult';render();return}
     done=true;
-    if(r.ok){V.score++;$('fb').innerHTML=`<div class="good"><b>정답!</b> ${r.msg||''}<br>${p.why}</div>`}
+    if(r.ok){V.score++;if(V.review&&p.wk&&fixWrong(p.wk))V.fixed=(V.fixed||0)+1;$('fb').innerHTML=`<div class="good"><b>정답!</b> ${r.msg||''}<br>${p.why}</div>`}
     else{const tag=p.rid?RID[p.rid].t:SID[p.sid].t;S.tags[tag]=(S.tags[tag]||0)+1;
       const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];
-      const rec={sid:p.sid,rid:p.rid||null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};
-      V.wrongs.push(rec);S.wrong.unshift(rec);S.wrong=S.wrong.slice(0,80);save();
+      const rec={sid:p.sid,rid:p.rid||p.wrid||null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};
+      V.wrongs.push(rec);addWrong(rec);
       $('fb').innerHTML=`<div class="redpen">${r.msg||'아쉬워요.'}</div><div class="good">${p.why}</div>`}
     $('ok').textContent=V.i+1>=n?'결과 보기':'다음 문제';
     app.querySelectorAll('.ans input,[data-o]').forEach(x=>x.disabled=true);
@@ -293,6 +293,7 @@ function result(){
   const n=V.set.length,sc=V.score;
   if(V.rid)return rresult();
   if(V.xpr)return xpresult();
+  if(V.review)return wresult();
   const pass=sc>=Math.ceil(n*.8);
   let unlocked=[];const st=ss(V.sid);
   if(!V.review&&!V.counted){const before=new Set(ST.filter(s=>stageOpen(s.id)).map(s=>s.id));st.rounds++;st.best=Math.max(st.best||0,sc);
@@ -391,12 +392,41 @@ function myasks(){
   if(!V.loaded){draw(list);api('mh_my_asks',{p_class:S.cls,p_no:S.no,p_pin:S.pin}).then(r=>{if(V.view!=='myasks')return;if(Array.isArray(r)){list=r;V.srv=r;V.loaded=true;S.asks=r.slice(0,100);save()}draw(list)}).catch(()=>{if(V.view==='myasks')draw(list,'인터넷에 연결되지 않아 이 기기에 저장된 질문만 보여요.')})}
   else{list=V.srv||list;draw(list)}
 }
+/* ---------- 오답노트: 같은 유형은 하나로, 다시 도전에서 맞히면 해결 ---------- */
+const wKey=w=>(w.rid||w.sid)+'|'+w.gi;
+function wFix(){if(S.wFixed)return;const m=new Map(),out=[];for(const w of S.wrong){const k=wKey(w),o=m.get(k);if(o)o.n=(o.n||1)+1;else{w.n=w.n||1;m.set(k,w);out.push(w)}}S.wrong=out;S.wFixed=1;save()}
+const wOpen=()=>{wFix();return S.wrong.filter(w=>!w.done)};
+function addWrong(rec){wFix();const k=wKey(rec),i=S.wrong.findIndex(w=>!w.done&&wKey(w)===k);rec.n=1;if(i>=0){rec.n=(S.wrong[i].n||1)+1;S.wrong.splice(i,1)}S.wrong.unshift(rec);
+  S.wrong=[...S.wrong.filter(w=>!w.done).slice(0,80),...S.wrong.filter(w=>w.done).sort((a,b)=>b.done-a.done).slice(0,40)];save()}
+function fixWrong(k){const w=S.wrong.find(w=>!w.done&&wKey(w)===k);if(w){w.done=Date.now();save();return true}return false}
 function notes(){
-  const title=w=>w.rid?`전시학습 · ${RID[w.rid].t}`:SID[w.sid].t;
-  app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>오답노트</h2>${S.wrong.length?`<p class="muted">틀린 문제와 같은 유형으로 숫자만 바꾼 새 문제를 풀 수 있어요.</p><div class="row" style="margin-bottom:10px"><button id="redo">오답 유형 다시 도전 (최근 5개)</button></div>
-  ${S.wrong.slice(0,40).map(w=>`<div class="note"><b>${esc(title(w))}</b><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`).join('')}`:'<p>아직 틀린 문제가 없어요.</p>'}</div></div>`;
+  const title=w=>w.rid?`전시학습 · ${RID[w.rid]?.t||''}`:SID[w.sid]?.t||'';
+  const open=wOpen(),done=S.wrong.filter(w=>w.done);
+  const card=w=>`<div class="note"><b>${esc(title(w))}</b>${w.n>1?` <span class="tag">${w.n}번 틀림</span>`:''}<div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`;
+  app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>오답노트</h2>
+  ${open.length?`<p class="muted">틀린 문제와 같은 유형으로 숫자만 바꾼 새 문제를 풀어요. 맞히면 "해결한 문제"로 옮겨져요.</p><div class="row" style="margin-bottom:10px"><button id="redo">오답 다시 도전 (${Math.min(5,open.length)}문제)</button></div>
+  <h3>아직 해결하지 못한 문제 ${open.length}개</h3>${open.slice(0,40).map(card).join('')}`
+  :`<p>${done.length?'틀렸던 문제를 모두 해결했어요!':'아직 틀린 문제가 없어요.'}</p>`}
+  ${done.length?`<details style="margin-top:14px"><summary>해결한 문제 ${done.length}개</summary>${done.slice(0,40).map(card).join('')}</details>`:''}</div></div>`;
   bindBack();
-  const rd=document.getElementById('redo');if(rd)rd.onclick=()=>{const set=S.wrong.slice(0,5).map(w=>Object.assign((w.rid?RID[w.rid].g[w.gi]:SID[w.sid].g[w.gi])(),{sid:w.sid,rid:null,gi:w.gi}));V={view:'quiz',sid:set[0].sid,set,i:0,score:0,wrongs:[],review:true};render()};
+  const rd=document.getElementById('redo');if(rd)rd.onclick=redoWrong;
+}
+/* 해결하지 못한 오답 중 최근 5개 유형으로 새 문제 */
+function redoWrong(){const set=[];for(const w of wOpen()){if(set.length>=5)break;const g=w.rid?RID[w.rid]?.g[w.gi]:SID[w.sid]?.g[w.gi];if(!g)continue;
+  try{set.push(Object.assign(g(),{sid:w.sid,rid:null,wrid:w.rid||null,gi:w.gi,wk:wKey(w)}))}catch(e){}}
+  if(!set.length){V={view:'notes'};render();return}
+  V={view:'quiz',sid:set[0].sid,set,i:0,score:0,wrongs:[],review:true,fixed:0};render()}
+function wresult(){
+  const n=V.set.length,sc=V.score,fixed=V.fixed||0,left=wOpen().length;
+  if(!V.counted){V.counted=true;send('review','notes',sc,n,null,{notes:true,fixed,left,wrong:V.wrongs.map(w=>({q:plain(w.q),yours:plain(w.yours),right:plain(w.right)}))})}
+  app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><p class="muted" style="margin:0">오답 다시 도전</p><div class="big">${sc}/${n}</div>
+  ${fixed?`<h2 style="margin-top:12px">${fixed}개 해결!</h2>`:`<h2 style="margin-top:12px">조금만 더 연습해요</h2>`}
+  <div class="${left?'redpen':'good'}">${left?`남은 오답 ${left}개. 풀이를 읽어 보고 다시 도전해요.`:'오답노트의 문제를 모두 해결했어요!'}</div>
+  ${V.wrongs.length?`<h3 style="margin-top:16px">이번에 틀린 문제</h3>${V.wrongs.map(w=>`<div class="note"><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`).join('')}`:''}
+  <div class="row">${left?'<button id="wa">남은 오답 다시 도전</button>':''}<button class="ghost" id="wn">오답노트 보기</button></div></div></div>`;
+  bindBack();
+  const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
+  on('wa',redoWrong);on('wn',()=>{V={view:'notes'};render()});
 }
 function teacher(){
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>선생님 잠금 설정</h2><p>반 전체 결과는 <b>교사 대시보드</b>에서 봐요: <a href="dashboard.html">dashboard.html</a></p>

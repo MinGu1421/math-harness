@@ -7,17 +7,17 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261203p">
-<link rel="stylesheet" href="css/theme.css?v=20261203p">
+<link rel="stylesheet" href="css/dashboard.css?v=20261204a">
+<link rel="stylesheet" href="css/theme.css?v=20261204a">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261203p"></script>
-<script src="js/lib/dg.js?v=20261203p"></script><script src="js/lib/dg2.js?v=20261203p"></script><script src="js/content/c1.js?v=20261203p"></script><script src="js/content/c2.js?v=20261203p"></script><script src="js/content/c3.js?v=20261203p"></script><script src="js/content/c4.js?v=20261203p"></script><script src="js/content/c5.js?v=20261203p"></script><script src="js/content/c6.js?v=20261203p"></script><script src="js/content/c7.js?v=20261203p"></script><script src="js/content/c8.js?v=20261203p"></script><script src="js/content/c9.js?v=20261203p"></script><script src="js/content/c10.js?v=20261203p"></script><script src="js/content/c11.js?v=20261203p"></script><script src="js/content/c12.js?v=20261203p"></script><script src="js/content/c13.js?v=20261203p"></script><script src="js/content/c14.js?v=20261203p"></script><script src="js/content/c15.js?v=20261203p"></script><script src="js/content/c16.js?v=20261203p"></script><script src="js/content/c17.js?v=20261203p"></script><script src="js/content/c18.js?v=20261203p"></script><script src="js/content/c19.js?v=20261203p"></script><script src="js/content/c20.js?v=20261203p"></script><script src="js/content/c21.js?v=20261203p"></script><script src="js/content/c22.js?v=20261203p"></script>
-<script src="js/content/c23.js?v=20261203p"></script>
-<script src="js/content/c24.js?v=20261203p"></script>
-<script src="js/content/c25.js?v=20261203p"></script>
-<script src="js/content/c26.js?v=20261203p"></script>
+<script src="js/lib/config.js?v=20261204a"></script>
+<script src="js/lib/dg.js?v=20261204a"></script><script src="js/lib/dg2.js?v=20261204a"></script><script src="js/content/c1.js?v=20261204a"></script><script src="js/content/c2.js?v=20261204a"></script><script src="js/content/c3.js?v=20261204a"></script><script src="js/content/c4.js?v=20261204a"></script><script src="js/content/c5.js?v=20261204a"></script><script src="js/content/c6.js?v=20261204a"></script><script src="js/content/c7.js?v=20261204a"></script><script src="js/content/c8.js?v=20261204a"></script><script src="js/content/c9.js?v=20261204a"></script><script src="js/content/c10.js?v=20261204a"></script><script src="js/content/c11.js?v=20261204a"></script><script src="js/content/c12.js?v=20261204a"></script><script src="js/content/c13.js?v=20261204a"></script><script src="js/content/c14.js?v=20261204a"></script><script src="js/content/c15.js?v=20261204a"></script><script src="js/content/c16.js?v=20261204a"></script><script src="js/content/c17.js?v=20261204a"></script><script src="js/content/c18.js?v=20261204a"></script><script src="js/content/c19.js?v=20261204a"></script><script src="js/content/c20.js?v=20261204a"></script><script src="js/content/c21.js?v=20261204a"></script><script src="js/content/c22.js?v=20261204a"></script>
+<script src="js/content/c23.js?v=20261204a"></script>
+<script src="js/content/c24.js?v=20261204a"></script>
+<script src="js/content/c25.js?v=20261204a"></script>
+<script src="js/content/c26.js?v=20261204a"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -69,7 +69,8 @@ async function load(first,auto){
 }
 function analyze(){
   const S={};
-  for(const e of DATA){const k=e.student_no;const s=S[k]||(S[k]={no:k,name:'',ev:[],st:{},rvOpen:{},last:null,ex:{}});
+  for(const e of DATA){const k=e.student_no;const s=S[k]||(S[k]={no:k,name:'',ev:[],st:{},rvOpen:{},last:null,ex:{},wfix:0,wleft:null});
+    if(e.kind==='review'&&e.stage==='notes'){s.wfix+=e.detail?.fixed||0;s.wleft=e.detail?.left??s.wleft}
     if(e.kind==='exam'){const x=s.ex[e.stage]||(s.ex[e.stage]={tries:0,best:0,first:null,passed:false,weak:[],pr:false});x.tries++;x.best=Math.max(x.best,e.score||0);if(x.first==null)x.first=e.score;if(e.passed)x.passed=true;x.weak=e.detail?.weak||[];x.pr=false;x.last=e.created_at}
     if(e.kind==='expr'&&e.passed&&s.ex[e.stage])s.ex[e.stage].pr=true;s.name=e.student_name||s.name;s.ev.push(e);s.last=e.created_at;
     if(e.kind==='quiz'){const x=s.st[e.stage]||(s.st[e.stage]={passed:false,fails:0,tries:0,best:0,exTries:0,exOk:false});x.tries++;x.best=Math.max(x.best,e.score||0);if(e.passed){x.passed=true;x.fails=0}else x.fails++;x.lastWrong=e.detail?.wrong||[]}
@@ -183,8 +184,9 @@ function detail(s){
     if(e.kind==='ask')return `<b>질문</b> <span class="muted">${h(stTitle(e.stage==='home'?'':e.stage))}</span>${e.detail?.flag?' <span class="tag red">마음 살피기</span>':''}<div class="quote">Q. ${h(e.detail?.q)}\nA. ${h(e.detail?.a)}</div>${e.detail?.dg?`<div class="dgmini">${DG.spec(e.detail.dg)}</div>`:''}`;
     if(e.kind==='exam'){const x=XID[e.stage];return `<b>${h(t)}</b> ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">통과</span>':'<span class="tag red">미통과</span>'} <span class="muted">${e.detail?.try||''}번째</span>${x?`<div class="muted">${x.units.map(u=>`${h(UID[u].t)} ${(e.detail?.per?.[u]||[0,0]).join('/')}`).join(' · ')}</div>`:''}${(e.detail?.wrong||[]).map(w=>`<div class="muted">✗ ${h(w.q)} → 학생: ${h(w.yours)} / 정답: ${h(w.right)}</div>`).join('')}`}
     if(e.kind==='expr')return `<b>${h(t)}</b> 시험 대비 연습 ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">재응시 가능</span>':'<span class="tag amber">다시 연습</span>'}`;
+    if(e.kind==='review'&&e.stage==='notes')return `<b>오답노트 다시 도전</b> ${e.score}/${e.total} <span class="tag" style="color:var(--ok)">${e.detail?.fixed||0}개 해결</span> <span class="muted">남은 오답 ${e.detail?.left??'-'}개</span>`;
     if(e.kind==='review')return `<b>${h(t)}</b> ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">다리 건넘</span>':'<span class="tag red">다시 연습</span>'}`;return h(e.kind)};
-  return `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><h2 style="margin:0">${s.no}번 ${h(s.name)} · ${s.passed}/${ST.length} 단계 통과</h2><span><button class="ghost" data-reset="${s.no}">학생 비밀번호 초기화</button> <span class="muted" id="rsm"></span></span></div>
+  return `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><h2 style="margin:0">${s.no}번 ${h(s.name)} · ${s.passed}/${ST.length} 단계 통과${s.wfix||s.wleft!=null?` <span class="muted" style="font-size:.7em">· 오답 해결 ${s.wfix}개${s.wleft!=null?` (남은 오답 ${s.wleft}개)`:''}</span>`:''}</h2><span><button class="ghost" data-reset="${s.no}">학생 비밀번호 초기화</button> <span class="muted" id="rsm"></span></span></div>
   <div class="two"><div><h3>최근 활동</h3><div class="tl">${ev.map(e=>`<div class="ev"><time>${fmt(e.created_at)}</time>${line(e)}</div>`).join('')}</div></div>
   <div><h3>학생이 쓴 설명</h3>${texts.length?texts.map(t=>`<div class="ev"><b>${h(t.t)}</b>${s.st[t.id].helped?' <span class="tag amber">모범 설명 참고</span>':''}<div class="quote">${h(s.st[t.id].text)}</div></div>`).join(''):'<p class="muted">아직 통과한 설명이 없어요.</p>'}</div></div>`;
 }
