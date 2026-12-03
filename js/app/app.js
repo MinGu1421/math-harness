@@ -61,9 +61,9 @@ function start(){
   <a class="pcard role" href="dashboard.html" id="tch2"><span class="ico blue"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
   <span class="pname">선생님</span><span class="pdesc">교사 대시보드에서 반 학생들의 진도,<br>설명, 시험 결과, 질문을 봐요.</span><span class="pgo bluego">대시보드로 가기 →</span></a></div>
   <p class="muted center" style="margin:0">지금 공부할 수 있는 학년: <b style="color:var(--ok)">${open}</b></p></div>`;
-  document.getElementById('stu').onclick=()=>{V={view:'grade'};render()};
+  document.getElementById('stu').onclick=()=>{V={view:'gradePick'};render()};
 }
-function grade(){
+function gradePick(){
   const inn=!!(S.cls&&S.pin);
   const NOTE={1:'아직 준비 중이에요',2:'아직 준비 중이에요',3:'6학년 다음에 만들 예정이에요',4:'6학년 다음에 만들 예정이에요',5:'준비 중이에요',6:'1학기 · 2학기 구성 중이에요',...GRSOON};
   app.innerHTML=`<div class="pick"><div class="pbar"><button class="ghost pill" id="bk">${inn?'← 학습 지도로':'← 처음으로'}</button><span class="muted">학생 · 1/2 단계</span></div>
@@ -83,10 +83,10 @@ function semPick(){
     return `<button class="pcard scard" data-sem="${x.id}"><span class="srow"><span class="gname">${x.id.split('-')[1]}학기</span><span class="muted">${us.length}단원 · ${stOfSem(x.id).length}차시${xn?` · 종합 시험 ${xn}개`:''}</span></span>
     <ol>${us.map(u=>`<li>${esc(UID[u].t)}</li>`).join('')}</ol><span class="pgo">${x.id.split('-')[1]}학기 시작 →</span></button>`}).join('')}</div>
   <p class="muted" style="margin:0">이미 공부하던 학생은 다음부터 이 화면을 건너뛰고 하던 학기로 바로 이어져요.</p></div>`;
-  document.getElementById('bk').onclick=()=>{V={view:'grade'};render()};
+  document.getElementById('bk').onclick=()=>{V={view:'gradePick'};render()};
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{const sem=b.dataset.sem;if(inn){S.sem=sem;save();V={view:'home'}}else V={view:'login',sem};render()});
 }
-function render(){updateAsk&&setTimeout(updateAsk,0);({start,grade,semPick,confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn,xintro,xresult,myasks})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
+function render(){updateAsk&&setTimeout(updateAsk,0);({start,gradePick,semPick,confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn,xintro,xresult,myasks})[V.view]();try{window.scrollTo(0,0)}catch(e){}}
 
 function login(){
   const keep=!V.other,want=V.sem,wl=want?`${grOf(want)}학년 ${want.split('-')[1]}학기`:'';
@@ -137,7 +137,7 @@ function home(){
   syncBadge();
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=b.dataset.sem;save();render()});
   document.getElementById('out').onclick=()=>{V={view:'login',sem:S.sem};render()};
-  document.getElementById('gchg').onclick=()=>{V={view:'grade'};render()};
+  document.getElementById('gchg').onclick=()=>{V={view:'gradePick'};render()};
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const sid=b.dataset.s;if(!stageOpen(sid)){document.getElementById('toast').innerHTML=`<div class="toast">${LOCK} ${esc(lockReason(sid))}</div>`;try{document.getElementById('toast').scrollIntoView({block:'center'})}catch(e){}return}
     if(!ss(sid).passed&&needsReview(sid)){V={view:'rlearn',rid:RVMAP[sid],from:sid};render();return}V={view:'learn',sid};render()});
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
@@ -379,7 +379,7 @@ function askCtx(){const v=V.view;let sid=V.sid,rid=V.rid||(v==='rlearn'?V.rid:nu
   else if(sid&&SID[sid]){const s=SID[sid],u=UID[s.u];where=`${u.sem} ${u.t} · ${s.t}`;card=plainL(s.card,500);key='s:'+sid;mode=v==='explain'?'explain':v==='quiz'?'quiz':'home'}
   if(v==='quiz'&&V.set&&V.set[V.i]){const p=V.set[V.i];problem=plainL(p.q,240)+(p.opts?' 보기: '+p.opts.map(o=>plainL(o,40)).join(' / '):'');mode=V.rid?'review':'quiz'}
   return{where,card,problem,mode,key,stage:rid||sid||'home'}}
-function updateAsk(){let b=document.getElementById('askbtn');const show=S.cls&&S.pin&&!['start','grade','semPick','login','confirm'].includes(V.view)&&!(V.view==='quiz'&&V.exam);
+function updateAsk(){let b=document.getElementById('askbtn');const show=S.cls&&S.pin&&!['start','gradePick','semPick','login','confirm'].includes(V.view)&&!(V.view==='quiz'&&V.exam);
   if(!b){document.body.insertAdjacentHTML('beforeend',`<button id="askbtn" aria-expanded="false" aria-controls="askpan"><span aria-hidden="true">?</span> 질문하기</button>
   <section id="askpan" role="dialog" aria-label="수학 도우미" hidden><header><b>수학 도우미</b><span class="muted" id="askwhere"></span><button id="askx" class="ghost" aria-label="닫기">✕</button></header>
   <div id="asklog" aria-live="polite"></div><div id="asksug"></div><form id="askf"><textarea id="askq" rows="2" maxlength="300" placeholder="헷갈리는 것을 물어보세요"></textarea><button id="asksend">보내기</button></form><div class="muted" style="font-size:12px;padding:0 12px 10px">정답은 알려 주지 않아요. 대신 생각하는 길을 같이 찾아요. 질문은 선생님도 볼 수 있어요. <a href="#" id="askhist">지난 질문 보기</a></div></section>`);
