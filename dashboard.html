@@ -7,13 +7,13 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261203j">
-<link rel="stylesheet" href="css/theme.css?v=20261203j">
+<link rel="stylesheet" href="css/dashboard.css?v=20261203k">
+<link rel="stylesheet" href="css/theme.css?v=20261203k">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261203j"></script>
-<script src="js/lib/dg.js?v=20261203j"></script><script src="js/lib/dg2.js?v=20261203j"></script><script src="js/content/c1.js?v=20261203j"></script><script src="js/content/c2.js?v=20261203j"></script><script src="js/content/c3.js?v=20261203j"></script><script src="js/content/c4.js?v=20261203j"></script><script src="js/content/c5.js?v=20261203j"></script><script src="js/content/c6.js?v=20261203j"></script><script src="js/content/c7.js?v=20261203j"></script><script src="js/content/c8.js?v=20261203j"></script><script src="js/content/c9.js?v=20261203j"></script><script src="js/content/c10.js?v=20261203j"></script><script src="js/content/c11.js?v=20261203j"></script><script src="js/content/c12.js?v=20261203j"></script><script src="js/content/c13.js?v=20261203j"></script><script src="js/content/c14.js?v=20261203j"></script><script src="js/content/c15.js?v=20261203j"></script><script src="js/content/c16.js?v=20261203j"></script><script src="js/content/c17.js?v=20261203j"></script>
+<script src="js/lib/config.js?v=20261203k"></script>
+<script src="js/lib/dg.js?v=20261203k"></script><script src="js/lib/dg2.js?v=20261203k"></script><script src="js/content/c1.js?v=20261203k"></script><script src="js/content/c2.js?v=20261203k"></script><script src="js/content/c3.js?v=20261203k"></script><script src="js/content/c4.js?v=20261203k"></script><script src="js/content/c5.js?v=20261203k"></script><script src="js/content/c6.js?v=20261203k"></script><script src="js/content/c7.js?v=20261203k"></script><script src="js/content/c8.js?v=20261203k"></script><script src="js/content/c9.js?v=20261203k"></script><script src="js/content/c10.js?v=20261203k"></script><script src="js/content/c11.js?v=20261203k"></script><script src="js/content/c12.js?v=20261203k"></script><script src="js/content/c13.js?v=20261203k"></script><script src="js/content/c14.js?v=20261203k"></script><script src="js/content/c15.js?v=20261203k"></script><script src="js/content/c16.js?v=20261203k"></script><script src="js/content/c17.js?v=20261203k"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -132,7 +132,7 @@ function view(first){
   const flagged=DATA.filter(e=>e.kind==='ask'&&e.detail?.flag&&Date.now()-new Date(e.created_at)<864e5).length;
   const title=!n?'아직 들어온 학생이 없어요':help.length?`지금 도움이 필요한 학생 ${help.length}명`:'막힌 학생 없이 순조로워요';
   app.innerHTML=`<div class="top"><div><p class="muted" style="margin:0">${h(A.cls)} · ${h(CLSNAME)} · 수학 복습하기</p><h1>${title}</h1></div>
-  <div><span class="muted">마지막 갱신 ${LAST?fmt(LAST):''} · 1분마다 자동</span> <button class="ghost" id="jex">설명 모아보기</button> <button class="ghost" id="rf">새로고침</button> <button class="ghost" id="lo">로그아웃</button></div></div>
+  <div><span class="muted">마지막 갱신 ${LAST?fmt(LAST):''} · 1분마다 자동</span> <button class="ghost" id="jex">설명 모아보기</button> <button class="ghost" id="pv">학생 화면 미리보기</button> <button class="ghost" id="rf">새로고침</button> <button class="ghost" id="lo">로그아웃</button></div></div>
   ${flagged?`<div class="card" style="border-color:var(--pen);border-width:2px"><b style="color:var(--pen)">오늘 마음을 살펴야 할 수 있는 질문이 ${flagged}건 있어요.</b> 아래 "학생 질문"에서 확인해 주세요.</div>`:''}
   ${first?'<div class="card" style="border-color:var(--ok)"><b>이 학급의 교사 비밀번호가 정해졌어요.</b> 다음부터 같은 비밀번호로 들어와요.</div>':''}${NEWCLS?'<div class="card" style="border-color:var(--ok)"><b>새 학급을 만들었어요.</b> 아래 주소와 학급 코드를 학생들에게 알려 주세요.</div>':''}
   <div class="card" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center"><span><span class="muted">학생 주소</span> <b>${h(studentURL())}</b></span><span><span class="muted">학급 코드</span> <b style="font-size:20px;letter-spacing:.05em">${h(A.cls)}</b></span><button class="ghost" id="cpy">학생 안내 복사</button><span class="muted" id="cpm"></span></div>
@@ -160,7 +160,7 @@ function view(first){
   app.querySelectorAll('[data-semv]').forEach(b=>b.onclick=()=>{SEMV=b.dataset.semv;view()});
   document.getElementById('cpy').onclick=async()=>{const t=`[5-1 수학 공부 하네스]\n주소: ${studentURL()}\n학급 코드: ${A.cls}\n번호와 이름(또는 별명)을 넣고 시작해요.`;try{await navigator.clipboard.writeText(t);document.getElementById('cpm').textContent='복사했어요.'}catch(e){document.getElementById('cpm').textContent='복사가 막혔어요. 주소와 코드를 직접 알려 주세요.'}};
   document.getElementById('ivf').onsubmit=async e=>{e.preventDefault();const o=document.getElementById('io').value.trim(),nw=document.getElementById('in').value.trim(),m=document.getElementById('ive');if(nw.length<6){m.textContent='새 초대 코드는 6자 이상이어야 해요.';return}try{await call('mh_change_invite',{p_old:o,p_new:nw});m.style.color='var(--ok)';m.textContent='초대 코드를 바꿨어요.'}catch(err){m.style.color='';m.textContent=/invite/.test(err.message)?'지금 초대 코드가 맞지 않아요.':'서버에 연결할 수 없어요.'}};
-  bindEx(L);document.getElementById('jex').onclick=()=>{try{document.getElementById('exsec').scrollIntoView({behavior:'smooth'})}catch(e){}};
+  bindEx(L);document.getElementById('pv').onclick=()=>{location.href='index.html?preview=1'};document.getElementById('jex').onclick=()=>{try{document.getElementById('exsec').scrollIntoView({behavior:'smooth'})}catch(e){}};
   document.getElementById('rf').onclick=()=>load();
   document.getElementById('lo').onclick=()=>{A=null;try{sessionStorage.removeItem('mh-dash')}catch(e){}clearTimeout(timer);loginView()};
   const bindReset=()=>{const r=document.querySelector('[data-reset]');if(!r)return;let arm=false;r.onclick=async()=>{const no=+r.dataset.reset,m=document.getElementById('rsm');if(!arm){arm=true;r.textContent=`${no}번 비밀번호를 초기화할까요? 한 번 더 누르기`;return}

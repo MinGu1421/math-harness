@@ -2,23 +2,26 @@
 {
 const KEY='mh51-v2';
 const blank=()=>({cls:'',clsName:'',no:0,name:'',st:{},rv:{},wrong:[],tags:{},free:false,pin:'',q:[],ex:{}});
-let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+/* 선생님 미리보기: 교사 대시보드에서 ?preview=1 로 들어오면 모든 카드·시험·전시학습이 열리고, 기록은 저장·전송하지 않아요 */
+let PREVIEW=false;try{PREVIEW=new URLSearchParams(location.search).get('preview')==='1'&&!!JSON.parse(sessionStorage.getItem('mh-dash')||'null')}catch(e){}
+let S;if(!PREVIEW){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+if(PREVIEW)S=Object.assign(blank(),{cls:'PREVIEW',clsName:'선생님 미리보기',no:0,name:'선생님',pin:'0000',free:true});
 if(!S||!S.st)S=blank();
 S.rv=S.rv||{};S.q=S.q||[];S.ex=S.ex||{};S.asks=S.asks||[];
 const ss=id=>S.st[id]||(S.st[id]={tries:0,ok:false,helped:false,text:'',best:null,rounds:0,passed:false,fails:0});
 const xs=id=>S.ex[id]||(S.ex[id]={tries:0,best:null,first:null,passed:false,needPr:false,weak:[],wsids:[]});
 const rs=id=>S.rv[id]||(S.rv[id]={passed:false,rounds:0,best:null});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(PREVIEW)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=h=>String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'($1/$2)').replace(/<table[\s\S]*?<\/table>/g,'[표]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,160);
 
 /* ---------- 서버 ---------- */
 const api=async(fn,body)=>{const r=await fetch(`${MH_CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('HTTP '+r.status))}const t=await r.text();return t?JSON.parse(t):null};
 let flushing=false;
-async function flush(){if(flushing||!S.q.length||!S.cls)return;flushing=true;
+async function flush(){if(PREVIEW||flushing||!S.q.length||!S.cls)return;flushing=true;
   try{while(S.q.length){const e=S.q[0],w=e.who||{cls:S.cls,no:S.no,pin:S.pin,name:S.name};await api('mh_submit2',{p_class:w.cls,p_no:w.no,p_pin:w.pin,p_name:w.name,p_kind:e.kind,p_stage:e.stage,p_score:e.score,p_total:e.total,p_passed:e.passed,p_detail:e.detail});S.q.shift();S.pinBad=false;save()}}
   catch(e){if(/wrong pin/.test(e.message)){S.pinBad=true;save()}}finally{flushing=false;syncBadge()}}
-function send(kind,stage,score,total,passed,detail){S.q.push({who:{cls:S.cls,no:S.no,pin:S.pin,name:S.name},kind,stage,score:score??null,total:total??null,passed:passed??null,detail:detail||{}});if(S.q.length>300)S.q=S.q.slice(-300);save();flush()}
+function send(kind,stage,score,total,passed,detail){if(PREVIEW)return;S.q.push({who:{cls:S.cls,no:S.no,pin:S.pin,name:S.name},kind,stage,score:score??null,total:total??null,passed:passed??null,detail:detail||{}});if(S.q.length>300)S.q=S.q.slice(-300);save();flush()}
 function syncBadge(){const el=document.getElementById('sync');if(!el)return;el.className='sync'+(S.q.length?' warn':'');el.textContent=S.pinBad&&S.q.length?'비밀번호가 바뀌었어요. 이름 옆 "바꾸기"를 눌러 다시 들어와 주세요.':S.q.length?`선생님께 보낼 기록 ${S.q.length}건 대기 중 (인터넷이 연결되면 자동 전송)`:'기록이 선생님께 저장됐어요'}
 setInterval(flush,30000);window.addEventListener('online',flush);
 
@@ -45,7 +48,7 @@ const LOCK='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><
 
 const app=document.getElementById('app');
 let me=false;try{me=sessionStorage.getItem('mh-me')===S.cls+'/'+S.no}catch(e){}
-let V={view:!S.cls||!S.pin?'start':me?'home':'confirm'};
+let V={view:PREVIEW?'gradePick':!S.cls||!S.pin?'start':me?'home':'confirm'};
 const grOf=sem=>sem.split('-')[0];
 const semsOfGr=g=>SEMS.filter(x=>grOf(x.id)===String(g));
 const unitsOfSem=sem=>[...new Set(stOfSem(sem).map(s=>s.u))];
@@ -97,6 +100,7 @@ function semPick(){
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{const sem=b.dataset.sem;if(inn){S.sem=sem;save();V={view:'home'}}else V={view:'login',sem};render()});
 }
 function render(){updateAsk&&setTimeout(updateAsk,0);({start,gradePick,semPick,confirm,login,home,learn,explain,quiz,result,notes,teacher,rlearn,xintro,xresult,myasks,backi})[V.view]();
+  if(PREVIEW)app.insertAdjacentHTML('afterbegin',`<div class="bridge"><b>선생님 미리보기</b> · 모든 카드·시험·전시학습이 열려 있고, 푼 기록은 저장되지 않아요. <a href="dashboard.html">← 교사 대시보드로</a></div>`);
   if(['learn','explain','quiz','result'].includes(V.view)&&!V.review){const bb=backBanner(),nw=app.querySelector('.narrow');if(bb&&nw)nw.insertAdjacentHTML('afterbegin',bb)}try{window.scrollTo(0,0)}catch(e){}}
 
 function login(){
@@ -132,7 +136,7 @@ function home(){
   const sem=curSem(),SS=stOfSem(sem),total=SS.length,done=SS.filter(s=>ss(s.id).passed).length,nx=nextStage(),SEM=SEMS.find(x=>x.id===sem);
   const stuck=nx&&needsReview(nx.id)?RID[RVMAP[nx.id]]:null,stuck6=nx&&!(S.back&&S.back.from===nx.id)&&wantBack(nx.id);
   app.innerHTML=`<div class="hero"><div><h1>${grOf(sem)}학년 수학 공부 하네스</h1><p style="margin:0;color:var(--soft)">개념 → 내 말로 설명 → 변형 문제. 앞 단계를 통과해야 다음 단계가 열려요. 두 번 연속 어려우면 예전에 배운 내용(전시학습)으로 다리를 놓아 줘요.</p></div>
-  <div class="sheet" style="margin:0"><div><b>${esc(S.name)}</b> <span class="muted">${esc(S.clsName||S.cls)} · ${S.no}번</span> <button class="ghost" id="out" style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px">바꾸기</button></div>
+  <div class="sheet" style="margin:0"><div><b>${esc(S.name)}</b> <span class="muted">${esc(S.clsName||S.cls)} · ${S.no}번</span> <button class="ghost" id="out" style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px">${PREVIEW?'대시보드로':'바꾸기'}</button></div>
   <div class="muted" style="margin-top:6px">${done} / ${total} 단계 통과${S.free?' · 선생님이 잠금을 풀었어요':''}</div><div class="meter"><i style="width:${done/total*100}%"></i></div>
   <div id="sync" class="sync" style="margin-top:6px"></div>
   ${nx?(stuck6?`<div class="row"><button id="bk6">계열 따라 돌아가기: ${esc(backLbl(backOf(nx.id)[0]))}</button></div>`:stuck?`<div class="row"><button id="rvgo">전시학습: ${esc(stuck.gr+' '+stuck.t)}</button></div>`:`<div class="row"><button id="nx">이어서 공부하기: ${esc(nx.t)}</button></div>`):'<p><b>모든 단계를 통과했어요!</b></p>'}</div></div>
@@ -145,11 +149,11 @@ function home(){
     ${u.base?`<div class="muted" style="font-size:13px;margin:-4px 0 6px">바탕: ${u.base.map(b=>esc(UID[b].sem+' '+UID[b].t)).join(', ')}</div>`:''}
     <div class="meter"><i style="width:${dn/list.length*100}%"></i></div><div class="chips">${list.map((s,i)=>{const st=ss(s.id),op=stageOpen(s.id),cls=st.passed?'pass':op?'open':'locked';return `<button class="chip ${cls} ${nx&&nx.id===s.id?'next':''}" data-s="${s.id}" aria-label="${esc(s.t)} ${st.passed?'통과':op?'열림':'잠김'}"><i>${st.passed?'✓':i+1}</i><span style="flex:1">${s.t}${!st.passed&&needsReview(s.id)?'<span class="rvtag">전시학습</span>':!st.passed&&wantBack(s.id)?'<span class="rvtag">앞 학년으로</span>':''}</span>${op?(st.best!==null?`<small class="muted">${st.best}/5</small>`:''):LOCK}</button>`}).join('')}</div></div>`}).join('')}</div></section>`).join('')}
   ${examSec(sem)}
-  <div class="row" style="margin-top:22px"><button class="ghost" id="notes">오답노트 (${S.wrong.length})</button><button class="ghost" id="myq">내 질문 기록</button><button class="ghost" id="tch">선생님 잠금 설정</button></div>
+  <div class="row" style="margin-top:22px"><button class="ghost" id="notes">오답노트 (${S.wrong.length})</button>${PREVIEW?'':'<button class="ghost" id="myq">내 질문 기록</button>'}<button class="ghost" id="tch">선생님 잠금 설정</button></div>
   <p class="muted">단원·차시 구성은 아이스크림 1~6학년 수학 차시 목록을 따랐고, 개념 설명과 문제는 이 프로그램이 새로 만든 것이에요.</p>`;
   syncBadge();
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=b.dataset.sem;save();render()});
-  document.getElementById('out').onclick=()=>{V={view:'login',sem:S.sem};render()};
+  document.getElementById('out').onclick=()=>{if(PREVIEW){location.href='dashboard.html';return}V={view:'login',sem:S.sem};render()};
   document.getElementById('gchg').onclick=()=>{V={view:'gradePick'};render()};
   {const b6=document.getElementById('bk6');if(b6)b6.onclick=()=>{V={view:'backi',from:nx.id};render()}}
   {const bg=document.getElementById('bkgo');if(bg)bg.onclick=()=>{V={view:'learn',sid:backNext()};render()}}
@@ -163,6 +167,9 @@ function home(){
   on('notes',()=>{V={view:'notes'};render()});
   on('myq',()=>{V={view:'myasks'};render()});
   on('tch',()=>{V={view:'teacher'};render()});
+  if(PREVIEW){const rvl=RV.map(r=>({r,from:Object.keys(RVMAP).find(k=>RVMAP[k]===r.id)})).filter(x=>x.from);
+    app.insertAdjacentHTML('beforeend',`<section class="sheet"><h2>전시학습 카드 모아보기 <span class="muted">(미리보기)</span></h2><div class="chips">${rvl.map((x,i)=>`<button class="chip open" data-pv="${i}"><i>${i+1}</i>${esc(x.r.gr+' '+x.r.un+' · '+x.r.t)}</button>`).join('')}</div></section>`);
+    app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const x=rvl[b.dataset.pv];V={view:'rlearn',rid:x.r.id,from:x.from};render()})}
   app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=XID[b.dataset.x];if(!examOpen(x)){document.getElementById('toast').innerHTML=`<div class="toast">${LOCK} 먼저 ${esc(x.units.filter(u=>!unitDone(u)).map(u=>UID[u].t).join(', '))} 단원을 끝내야 열려요.</div>`;return}V={view:'xintro',xid:x.id};render()});
 }
 function learn(){
@@ -410,7 +417,7 @@ function askCtx(){const v=V.view;let sid=V.sid,rid=V.rid||(v==='rlearn'?V.rid:nu
   else if(sid&&SID[sid]){const s=SID[sid],u=UID[s.u];where=`${u.sem} ${u.t} · ${s.t}`;card=plainL(s.card,500);key='s:'+sid;mode=v==='explain'?'explain':v==='quiz'?'quiz':'home'}
   if(v==='quiz'&&V.set&&V.set[V.i]){const p=V.set[V.i];problem=plainL(p.q,240)+(p.opts?' 보기: '+p.opts.map(o=>plainL(o,40)).join(' / '):'');mode=V.rid?'review':'quiz'}
   return{where,card,problem,mode,key,stage:rid||sid||'home'}}
-function updateAsk(){let b=document.getElementById('askbtn');const show=S.cls&&S.pin&&!['start','gradePick','semPick','login','confirm'].includes(V.view)&&!(V.view==='quiz'&&V.exam);
+function updateAsk(){let b=document.getElementById('askbtn');const show=!PREVIEW&&S.cls&&S.pin&&!['start','gradePick','semPick','login','confirm'].includes(V.view)&&!(V.view==='quiz'&&V.exam);
   if(!b){document.body.insertAdjacentHTML('beforeend',`<button id="askbtn" aria-expanded="false" aria-controls="askpan"><span aria-hidden="true">?</span> 질문하기</button>
   <section id="askpan" role="dialog" aria-label="수학 도우미" hidden><header><b>수학 도우미</b><span class="muted" id="askwhere"></span><button id="askx" class="ghost" aria-label="닫기">✕</button></header>
   <div id="asklog" aria-live="polite"></div><div id="asksug"></div><form id="askf"><textarea id="askq" rows="2" maxlength="300" placeholder="헷갈리는 것을 물어보세요"></textarea><button id="asksend">보내기</button></form><div class="muted" style="font-size:12px;padding:0 12px 10px">정답은 알려 주지 않아요. 대신 생각하는 길을 같이 찾아요. 질문은 선생님도 볼 수 있어요. <a href="#" id="askhist">지난 질문 보기</a></div></section>`);
