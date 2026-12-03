@@ -1,0 +1,57 @@
+# 수학 공부 하네스: 이어서 작업하기 위한 정리 (2026-12-03)
+
+## 1. 지금 상태 한 줄
+5학년 1·2학기(12단원 71차시)와 교사 대시보드가 동작해요. 들어가 있는 기능은 전시학습 연결, 종합 시험, AI 설명 확인, 질문하기 챗봇(그림 답변 포함), 설명 모아보기, 내 질문 기록이에요.
+**다음 할 일**: ① 메인화면(학생/교사 → 학년 → 학기) 앱에 붙이기 ② 6학년 1·2학기 구성 ③ 이후 3·4학년.
+
+## 2. 어디에 있나
+| 무엇 | 위치 |
+|---|---|
+| 학생 앱 | https://mingu1421.github.io/math-harness/ |
+| 교사 대시보드 | https://mingu1421.github.io/math-harness/dashboard.html |
+| 소스 | GitHub `MinGu1421/math-harness` 저장소 최상위 (main에 push하면 1분 뒤 배포). 2026-12-03 `ai-adventure-booth/math-harness/`에서 커밋 기록째 분리. 옛 주소는 새 주소로 자동 이동 |
+| 서버 | Supabase 프로젝트 `investment-ledger` (id `pnwzpicrweiawbakimhz`), 테이블은 `mh_` 접두어 |
+| AI | Supabase Edge Function `mh-evaluate`(설명 확인), `mh-ask`(질문하기). 모델 `claude-haiku-5-5`, 키는 Supabase secret `ANTHROPIC_API_KEY` (값은 절대 다루지 않음) |
+| 메인화면 시안 | Claude 디자인 캔버스 「수학 공부 하네스 메인화면 시안」 (Main → Grade → Semester 3화면) |
+| 교사 가이드북 | 「수학하네스_교사가이드북_2판.pdf」 11쪽 (설명 모아보기, 내 질문 기록, 새 문제 그림은 아직 없음) |
+
+## 3. 파일 구조 (모두 classic script, 최상위 const를 파일끼리 공유)
+불러오는 순서: `config.js → dg.js → dg2.js → c1 … c12 → app.js`. 바꾸면 `index.html`, `dashboard.html`의 `?v=` 값을 함께 올려요 (지금 `20261203b`).
+
+| 파일 | 내용 |
+|---|---|
+| config.js | `MH_CFG={url, key}` (Supabase 주소와 공개 anon 키) |
+| dg.js, dg2.js | 그림 라이브러리 `DG`. 숫자만 받아 SVG를 그림. 분수막대·원·수직선·모눈·점배열·직육면체·평면도형·평균·가능성 / 합동 삼각형·사각형, 선대칭·점대칭, 주머니, 회전판, 막대·꺾은선그래프, 원, 각, 이등변삼각형. `DG.spec(json)`은 챗봇이 고른 그림 틀을 안전하게 그림 |
+| c1~c6 | 5-1 단원·차시 `ST`, 도우미 함수(`R, pick, fr, F, N, M, grade, checkExplain, makeRound`), 1~4학년 전시학습 `RV` |
+| c7, c8 | 5-2 단원 U7~U12 |
+| c9 | 학기 `SEMS`, `semOf`, `stOfSem`, 추가 전시학습, 차시→전시학습 연결 `RVMAP` |
+| c10 | 개념 카드에 그림 붙이기 (`SID[id].card += …`) |
+| c11 | 종합 시험 `EXAMS`(계열 3개 + 학기 2개), `makeExam`, `makeExPractice` |
+| c12 | 문제에 그림 붙이기: 생성기를 감싸 문제 글에서 숫자를 읽어 그림 추가 (구하는 값은 `?`) |
+| app.js | 학생 앱 전체 (`{}` 블록 안). 화면: confirm, login, home, learn, explain, quiz, result, rlearn, rresult, notes, teacher, xintro, xresult, myasks + 질문하기 팝업 |
+| dashboard.html | 교사 대시보드 (로그인, 학급 만들기, 도움 카드, 진도 격자, 막힌 차시, 전시학습 현황, 설명 모아보기, 종합 시험 결과, 학생 질문, 학생 상세, PIN 초기화) |
+
+### 차시 데이터 모양
+```js
+UNITS: {id:'U7', sem:'5-2', no:'01', t:'수의 범위와 어림하기', need:['U?']}
+ST:    {id:'s1', u:'U7', c:'1차시', t:'이상과 이하', card:'<p>…</p>', star:'선생님 강조', model:'모범 설명',
+        rub:[[/정규식/,'빠지면 되물을 질문'], …, DIG], g:[()=>N(문제,답,풀이), ()=>M(문제,[정답,오답…],풀이), …]}
+문제: {k:'num'|'frac'|'mc', q, a | ans, opts, why, word, mixed}
+```
+통과 기준: 변형 문제 4/5, 전시학습 3/4, 2번 연속 미통과 → 전시학습, 종합 시험 80%(미통과 시 연습 5문제 중 4개 맞히면 재응시).
+
+## 4. 서버 (RLS 켜짐, 쓰기는 SECURITY DEFINER 함수로만)
+- 테이블: `mh_classes`(code, name, teacher_hash), `mh_students`(class_code, student_no, name, pin_hash), `mh_events`(kind: explain·quiz·review·route·ask·exam·expr, stage, score, total, passed, detail jsonb), `mh_settings`(invite_hash)
+- 함수: `mh_check_class`, `mh_student_login`(통과 목록·시험 결과 돌려줌), `mh_submit2`, `mh_my_asks`, `mh_ask_guard`(10분에 15번), `mh_teacher_login`, `mh_dashboard`, `mh_create_class`, `mh_change_invite`, `mh_reset_student_pin`
+- 학급: HONGSAN5 (실사용). 테스트용 ZTEST9는 아직 남아 있음 → 지워야 함 (삭제는 사용자 승인 필요)
+
+## 5. 작업 방식 (지켜 온 것)
+- 여러 단계 작업은 먼저 흐름도를 보여 주고 확인받기.
+- 시험: `/home/claude/t`의 jsdom 테스트(목 fetch)로 학생 앱·대시보드를 돌리고, 생성기를 문제당 수백 번 만들어 `undefined/NaN`·오류 검사, 그림은 rsvg로 PNG를 만들어 눈으로 확인.
+- 배포 뒤 내장 브라우저로 실제 사이트 확인. 서버 확인은 임시 학급을 만들어 하고 끝나면 지우기.
+- 학생 화면 안전장치: 설명 쓰는 동안 개념 카드 숨김, 붙여넣기 막힘, 기호·분수 입력 버튼, 시험 중 질문하기 꺼짐.
+
+## 6. 다음 작업 메모
+1. **메인화면**: 시안대로 첫 화면에 학생/선생님 카드 → 학년 카드(1~6) → 학기 카드. 이미 로그인한 학생은 건너뛰고 하던 학기로. 선생님 카드는 dashboard.html로.
+2. **6학년 구성**: 아이스크림 6학년 1·2학기 차시 목록을 기준으로 단원·계열 잠금·전시학습(5학년 차시 포함) 연결. `UNITS`에 `sem:'6-1'`, `'6-2'` 추가, `SEMS`·`EXAMS` 확장, 그림이 필요한 도형·측정 단원(원기둥·원뿔·구, 비와 비율, 원의 넓이, 비례식 등)은 처음부터 `DG` 그림 포함. 6학년은 준비된 단원부터 열기.
+3. **열린 과제**: 가이드북 3판(메인화면·6학년·새 기능), 기록이 없는 학생의 PIN 초기화, ZTEST9 삭제, 학교 정책(외부 AI·서버 사용) 확인.
