@@ -99,5 +99,6 @@ function grade(p,inp){
     return{ok:true}}
   return{ok:inp.c===p.ans};
 }
-function checkExplain(sid,text){const t=text.replace(/\s/g,'');if(t.length<20)return{short:true};return{miss:SID[sid].rub.filter(r=>!r[0].test(t))}}
+/* 표 넣기로 만든 표('| 가 | 나 |' 줄이 2줄 이상)는 '표로 정리했다'로 인정 */
+function checkExplain(sid,text){const rows=text.split('\n').filter(l=>/^\s*\|.*\|.*\|\s*$/.test(l)).length;const t=text.replace(/\s/g,'')+(rows>=2?'(표)':'');if(t.length<20)return{short:true};return{miss:SID[sid].rub.filter(r=>!r[0].test(t))}}
 
