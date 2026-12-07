@@ -89,4 +89,8 @@ function spec(d){if(!d||typeof d!=='object')return'';const cap=d.caption?String(
  case'average':return avg(d.values,{cap,labels:(d.labels||[]).map(l=>String(l).slice(0,6))});
  case'chance':return chance(d.p,{cap,label:d.label?String(d.label).slice(0,12):''});
  }}catch(e){}return''}
-return{bar,cmp,pie,line,grid,dots,box,shape,avg,chance,spec,fl,_:{T,wrap,C,x,n,fl}}})();
+/* AI 답 정리: 답 글 속에 도구 형식('</answer>', '<parameter name="diagram">{…}')이 새어 들어오면 떼어 내고 그림은 살려요 */
+function fix(a,dg){a=String(a??'');const m=a.match(/<parameter name="diagram">\s*([\s\S]*?)\s*(<\/parameter>|$)/);
+  if(m&&!(dg&&typeof dg==='object')){try{const o=JSON.parse(m[1]);if(o&&typeof o.type==='string')dg=o}catch(e){}}
+  a=a.replace(/<parameter name="[^"]*">[\s\S]*$/,'').replace(/<\/?(answer|parameter|invoke|function_calls)[^>]*>/g,'').trim();return{a,dg:dg&&typeof dg==='object'?dg:null}}
+return{bar,cmp,pie,line,grid,dots,box,shape,avg,chance,spec,fix,fl,_:{T,wrap,C,x,n,fl}}})();

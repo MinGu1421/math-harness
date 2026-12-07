@@ -401,7 +401,7 @@ function myasks(){
   const draw=(list,note)=>{const q=(V.aq||'').trim();const L=q?list.filter(x=>(x.q||'').includes(q)||(x.a||'').includes(q)):list;let day='';
     document.getElementById('aqlist').innerHTML=(note?`<p class="muted">${note}</p>`:'')+(L.length?L.map(x=>{const d=new Date(x.created_at),ds=`${d.getMonth()+1}월 ${d.getDate()}일`;const head=ds!==day?(day=ds,`<h3 style="margin:16px 0 6px">${ds}</h3>`):'';
       return `${head}<div class="note qa"><div class="muted">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${esc(where(x.stage))}${SID[x.stage]&&stageOpen(x.stage)?` · <a href="#" data-go="${esc(x.stage)}">이 차시 다시 보기</a>`:''}</div>
-      <div class="bub me">${esc(x.q||'')}</div><div class="bub ai">${fracView(x.a||'')}${x.dg&&typeof DG!=='undefined'?DG.spec(x.dg):''}</div></div>`}).join(''):`<p>${q?'찾는 낱말이 들어간 질문이 없어요.':'아직 질문한 기록이 없어요. 공부하다 헷갈리면 오른쪽 아래 "질문하기"를 눌러 봐요.'}</p>`);
+      <div class="bub me">${esc(x.q||'')}</div>${(()=>{const fx=DG.fix(x.a,x.dg);return `<div class="bub ai">${fracView(fx.a)}${fx.dg?DG.spec(fx.dg):''}</div>`})()}</div>`}).join(''):`<p>${q?'찾는 낱말이 들어간 질문이 없어요.':'아직 질문한 기록이 없어요. 공부하다 헷갈리면 오른쪽 아래 "질문하기"를 눌러 봐요.'}</p>`);
     document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();V={view:'learn',sid:a.dataset.go};render()})};
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>내 질문 기록</h2><p class="muted">수학 도우미에게 물어본 질문과 답을 모아 봤어요. 헷갈렸던 것을 다시 읽어 보면 복습이 돼요.</p>
   <input id="aq" placeholder="낱말로 찾기 (예: 분수)" value="${esc(V.aq||'')}" style="max-width:260px"><div id="aqlist"><p class="muted">불러오는 중…</p></div></div></div>`;
@@ -491,7 +491,7 @@ async function sendAsk(text){text=String(text||'').trim();if(!text||CH.busy)retu
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
     const r=await fetch(`${MH_CFG.url}/functions/v1/mh-ask`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify({cls:S.cls,no:S.no,pin:S.pin,name:S.name,stage:c.stage,q:text,ctx:{where:c.where,card:c.card,problem:c.problem,mode:c.mode},history:hist})});
     clearTimeout(tm);const j=await r.json();
-    if(j.ok){CH.msgs.push({role:'assistant',text:j.answer,flag:j.flag,dg:j.diagram||null});S.asks.unshift({stage:c.stage,created_at:new Date().toISOString(),q:text,a:j.answer,dg:j.diagram||null});S.asks=S.asks.slice(0,100);save()}
+    if(j.ok){const fx=DG.fix(j.answer,j.diagram);CH.msgs.push({role:'assistant',text:fx.a,flag:j.flag,dg:fx.dg});S.asks.unshift({stage:c.stage,created_at:new Date().toISOString(),q:text,a:fx.a,dg:fx.dg});S.asks=S.asks.slice(0,100);save()}
     else msg=j.error==='too many'?'질문을 많이 했어요. 10분쯤 쉬었다가 다시 물어봐요. 급하면 선생님께 물어봐요!':j.error==='wrong pin'?'비밀번호가 바뀌었어요. 이름 옆 "바꾸기"를 눌러 다시 들어와 주세요.':'지금은 답하기 어려워요. 선생님께 물어봐요.'}
   catch(e){msg='인터넷 연결을 확인해 주세요. 안 되면 선생님께 물어봐요.'}
   if(msg)CH.msgs.push({role:'assistant',text:msg});
