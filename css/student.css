@@ -116,3 +116,21 @@ button.pill{border-radius:999px;min-height:42px;background:var(--paper)}
 #asksug{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 6px}#asksug button{min-height:34px;font-size:13px;padding:0 10px;font-weight:400}
 #askf{display:flex;gap:6px;padding:8px 12px;border-top:1px solid var(--line)}#askf textarea{flex:1;min-height:44px;resize:none;font-size:15px;padding:8px 10px}#askf button{min-height:44px}
 @media(max-width:600px){#askbtn{padding:0 14px}}
+/* 단계 그림(AI 위젯): 이전·다음으로 한 단계씩 */
+.dgstep{margin:6px 0 2px}
+.dgstep .dg{margin:4px 0}
+.dgs{transition:opacity .45s ease,transform .65s cubic-bezier(.2,.7,.2,1),stroke-dashoffset .8s ease;transition-delay:var(--d,0ms);transform-box:fill-box}
+.dgs:not(.on){opacity:0;transition-delay:0ms;transition-duration:.2s}
+.dg-drop{transform-origin:50% 0}.dg-drop:not(.on){transform:scaleY(0);opacity:1}
+.dg-grow{transform-origin:50% 100%}.dg-grow:not(.on){transform:scaleY(0);opacity:1}
+.dg-growx{transform-origin:0 50%}.dg-growx:not(.on){transform:scaleX(0);opacity:1}
+.dg-pop{transform-origin:50% 50%}.dg-pop:not(.on){transform:scale(.3)}
+.dg-draw{stroke-dasharray:1}.dg-draw:not(.on){stroke-dashoffset:1;opacity:1}.dg-draw.on{stroke-dashoffset:0}
+.dg-move:not(.on){transform:translateX(var(--tx,0))}
+.dgs.on.dim{opacity:.15}
+.dgcap{margin:4px 0 8px;font-size:15px;line-height:1.6;min-height:3.2em;color:var(--ink)}
+.dgnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dgnav button{min-height:38px;padding:0 14px;font-size:14px}
+.dgnav button:disabled{opacity:.4;cursor:default}
+.dgdots{display:inline-flex;gap:5px}.dgdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dgdots i.done{background:var(--lvsh,var(--line))}.dgdots i.on{background:var(--btn,var(--blue));width:18px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.dgs{transition:none!important}}
