@@ -433,24 +433,25 @@ function myasks(){
 /* ---------- 오답노트: 같은 유형은 하나로, 다시 도전에서 맞히면 해결 ---------- */
 const wKey=w=>(w.rid||w.sid)+'|'+w.gi;
 function wFix(){if(S.wFixed)return;const m=new Map(),out=[];for(const w of S.wrong){const k=wKey(w),o=m.get(k);if(o)o.n=(o.n||1)+1;else{w.n=w.n||1;m.set(k,w);out.push(w)}}S.wrong=out;S.wFixed=1;save()}
-const wOpen=()=>{wFix();return S.wrong.filter(w=>!w.done)};
+const wOpen=()=>{wFix();if(S.wrong.some(w=>w.done)){S.wrong=S.wrong.filter(w=>!w.done);save()}return S.wrong};
 function addWrong(rec){wFix();const k=wKey(rec),i=S.wrong.findIndex(w=>!w.done&&wKey(w)===k);rec.n=1;if(i>=0){rec.n=(S.wrong[i].n||1)+1;S.wrong.splice(i,1)}S.wrong.unshift(rec);
-  S.wrong=[...S.wrong.filter(w=>!w.done).slice(0,80),...S.wrong.filter(w=>w.done).sort((a,b)=>b.done-a.done).slice(0,40)];save()}
-function fixWrong(k){const w=S.wrong.find(w=>!w.done&&wKey(w)===k);if(w){w.done=Date.now();save();return true}return false}
+  S.wrong=S.wrong.filter(w=>!w.done).slice(0,80);save()}
+/* 다시 풀어 맞히면 오답노트에서 지워요 */
+function fixWrong(k){const i=S.wrong.findIndex(w=>!w.done&&wKey(w)===k);if(i>=0){S.wrong.splice(i,1);save();return true}return false}
 function notes(){
   const title=w=>w.rid?`전시학습 · ${RID[w.rid]?.t||''}`:SID[w.sid]?.t||'';
-  const open=wOpen(),done=S.wrong.filter(w=>w.done);
-  const card=w=>`<div class="note"><b>${esc(title(w))}</b>${w.n>1?` <span class="tag">${w.n}번 틀림</span>`:''}<div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`;
+  const open=wOpen(),can=w=>!!(w.rid?RID[w.rid]?.g[w.gi]:SID[w.sid]?.g[w.gi]);
+  const card=w=>`<div class="note"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>${esc(title(w))}${w.n>1?` <span class="tag">${w.n}번 틀림</span>`:''}</b>${can(w)?`<button class="ghost" data-wk="${esc(wKey(w))}">다시 풀기</button>`:''}</div><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`;
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>오답노트</h2>
-  ${open.length?`<p class="muted">틀린 문제와 같은 유형으로 숫자만 바꾼 새 문제를 풀어요. 맞히면 "해결한 문제"로 옮겨져요.</p><div class="row" style="margin-bottom:10px"><button id="redo">오답 다시 도전 (${Math.min(5,open.length)}문제)</button></div>
+  ${open.length?`<p class="muted">같은 유형으로 숫자만 바꾼 새 문제를 풀어요. 맞히면 오답노트에서 지워져요. 문제 옆 "다시 풀기"로 하나만 풀 수도 있어요.</p><div class="row" style="margin-bottom:10px"><button id="redo">오답 다시 도전 (${Math.min(5,open.filter(can).length)}문제)</button></div>
   <h3>아직 해결하지 못한 문제 ${open.length}개</h3>${open.slice(0,40).map(card).join('')}`
-  :`<p>${done.length?'틀렸던 문제를 모두 해결했어요!':'아직 틀린 문제가 없어요.'}</p>`}
-  ${done.length?`<details style="margin-top:14px"><summary>해결한 문제 ${done.length}개</summary>${done.slice(0,40).map(card).join('')}</details>`:''}</div></div>`;
+  :`<p>오답노트가 비어 있어요. 틀린 문제가 생기면 여기에 모여요.</p>`}</div></div>`;
   bindBack();
-  const rd=document.getElementById('redo');if(rd)rd.onclick=redoWrong;
+  const rd=document.getElementById('redo');if(rd)rd.onclick=()=>redoWrong();
+  app.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>redoWrong(b.dataset.wk));
 }
 /* 해결하지 못한 오답 중 최근 5개 유형으로 새 문제 */
-function redoWrong(){const set=[];for(const w of wOpen()){if(set.length>=5)break;const g=w.rid?RID[w.rid]?.g[w.gi]:SID[w.sid]?.g[w.gi];if(!g)continue;
+function redoWrong(only){const set=[];for(const w of wOpen()){if(set.length>=5)break;if(only&&wKey(w)!==only)continue;const g=w.rid?RID[w.rid]?.g[w.gi]:SID[w.sid]?.g[w.gi];if(!g)continue;
   try{set.push(Object.assign(g(),{sid:w.sid,rid:null,wrid:w.rid||null,gi:w.gi,wk:wKey(w)}))}catch(e){}}
   if(!set.length){V={view:'notes'};render();return}
   V={view:'quiz',sid:set[0].sid,set,i:0,score:0,wrongs:[],review:true,fixed:0};render()}
@@ -458,7 +459,7 @@ function wresult(){
   const n=V.set.length,sc=V.score,fixed=V.fixed||0,left=wOpen().length;
   if(!V.counted){V.counted=true;send('review','notes',sc,n,null,{notes:true,fixed,left,wrong:V.wrongs.map(w=>({q:plain(w.q),yours:plain(w.yours),right:plain(w.right)}))})}
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><p class="muted" style="margin:0">오답 다시 도전</p><div class="big">${sc}/${n}</div>
-  ${fixed?`<h2 style="margin-top:12px">${fixed}개 해결!</h2>`:`<h2 style="margin-top:12px">조금만 더 연습해요</h2>`}
+  ${fixed?`<h2 style="margin-top:12px">${fixed}개 해결! 오답노트에서 지웠어요</h2>`:`<h2 style="margin-top:12px">조금만 더 연습해요</h2>`}
   <div class="${left?'redpen':'good'}">${left?`남은 오답 ${left}개. 풀이를 읽어 보고 다시 도전해요.`:'오답노트의 문제를 모두 해결했어요!'}</div>
   ${V.wrongs.length?`<h3 style="margin-top:16px">이번에 틀린 문제</h3>${V.wrongs.map(w=>`<div class="note"><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`).join('')}`:''}
   <div class="row">${left?'<button id="wa">남은 오답 다시 도전</button>':''}<button class="ghost" id="wn">오답노트 보기</button></div></div></div>`;
