@@ -409,7 +409,7 @@ function myasks(){
   const draw=(list,note)=>{const q=(V.aq||'').trim();const L=q?list.filter(x=>(x.q||'').includes(q)||(x.a||'').includes(q)):list;let day='';
     document.getElementById('aqlist').innerHTML=(note?`<p class="muted">${note}</p>`:'')+(L.length?L.map(x=>{const d=new Date(x.created_at),ds=`${d.getMonth()+1}월 ${d.getDate()}일`;const head=ds!==day?(day=ds,`<h3 style="margin:16px 0 6px">${ds}</h3>`):'';
       return `${head}<div class="note qa"><div class="muted">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${esc(where(x.stage))}${SID[x.stage]&&stageOpen(x.stage)?` · <a href="#" data-go="${esc(x.stage)}">이 차시 다시 보기</a>`:''}</div>
-      <div class="bub me">${esc(x.q||'')}</div>${(()=>{const fx=DG.fix(x.a,x.dg);return `<div class="bub ai">${fracView(fx.a)}${fx.dg?DG.spec(fx.dg):''}</div>`})()}</div>`}).join(''):`<p>${q?'찾는 낱말이 들어간 질문이 없어요.':'아직 질문한 기록이 없어요. 공부하다 헷갈리면 오른쪽 아래 "질문하기"를 눌러 봐요.'}</p>`);
+      <div class="bub me">${esc(x.q||'')}</div>${(()=>{const fx=DG.fix(x.a,x.dg);return `<div class="bub ai">${fracView(fx.a)}${fx.dg?DG.live(fx.dg,false):''}</div>`})()}</div>`}).join(''):`<p>${q?'찾는 낱말이 들어간 질문이 없어요.':'아직 질문한 기록이 없어요. 공부하다 헷갈리면 오른쪽 아래 "질문하기"를 눌러 봐요.'}</p>`);
     document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();V={view:'learn',sid:a.dataset.go};render()})};
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>내 질문 기록</h2><p class="muted">수학 도우미에게 물어본 질문과 답을 모아 봤어요. 헷갈렸던 것을 다시 읽어 보면 복습이 돼요.</p>
   <input id="aq" placeholder="낱말로 찾기 (예: 분수)" value="${esc(V.aq||'')}" style="max-width:260px"><div id="aqlist"><p class="muted">불러오는 중…</p></div></div></div>`;
@@ -487,7 +487,7 @@ function toggleAsk(o){CH.open=o;const p=document.getElementById('askpan'),b=docu
 function drawAsk(){const c=askCtx();if(CH.key!==c.key){CH.key=c.key;CH.msgs=[]}
   document.getElementById('askwhere').textContent=c.where;
   const log=document.getElementById('asklog');
-  log.innerHTML=`<div class="bub ai">헷갈리는 걸 편하게 물어보세요! 정답 대신 힌트와 질문으로 같이 생각해 볼게요.</div>`+CH.msgs.map(m=>`<div class="bub ${m.role==='user'?'me':'ai'}${m.flag?' flag':''}">${m.role==='user'?esc(m.text):fracView(m.text)+(m.dg&&typeof DG!=='undefined'?DG.spec(m.dg):'')}</div>`).join('')+(CH.busy?'<div class="bub ai">생각하는 중…</div>':'');
+  log.innerHTML=`<div class="bub ai">헷갈리는 걸 편하게 물어보세요! 정답 대신 힌트와 질문으로 같이 생각해 볼게요.</div>`+CH.msgs.map(m=>`<div class="bub ${m.role==='user'?'me':'ai'}${m.flag?' flag':''}">${m.role==='user'?esc(m.text):fracView(m.text)+(m.dg&&typeof DG!=='undefined'?DG.live(m.dg,!m.played):'')}</div>`).join('')+(CH.busy?'<div class="bub ai">생각하는 중…</div>':'');CH.msgs.forEach(m=>{if(m.dg)m.played=true});
   log.scrollTop=log.scrollHeight;
   const sug=c.mode==='quiz'||c.mode==='review'?['이 문제는 어디서부터 생각해요?','힌트 하나만 주세요','그림으로 보여 주세요']:c.mode==='explain'?['무엇을 꼭 써야 할까요?','이 개념이 왜 그렇게 돼요?','그림으로 보여 주세요']:['이 개념이 무슨 뜻이에요?','예를 하나 더 보여 주세요','그림으로 보여 주세요'];
   document.getElementById('asksug').innerHTML=CH.msgs.length?'':sug.map(t=>`<button type="button" class="ghost">${esc(t)}</button>`).join('');

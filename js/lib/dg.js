@@ -17,15 +17,22 @@ function bar(whole,num,den,o={}){den=n(den,1,24,4);num=n(num,0,96,1);whole=n(who
  return wrap(320,top+rows*(H+g)+(o.cap?22:2),s,o.cap||'분수막대')}
 /* 약분·통분 막대: 같은 길이 막대에 굵은 칸(작은 분모)과 가는 칸(큰 분모)을 함께 그려 n/d = n×m/d / m 를 보여 줌
    rows: [[n,d,m], ...]  m은 바꾼 분모(통분이면 d의 배수, 약분이면 d의 약수) */
-function eqv(rows,o={}){rows=(rows||[]).slice(0,3);const W=240,H=28,g=26,top=6;let s='',ok=0;
+function eqv(rows,o={}){rows=(rows||[]).slice(0,3);const W=240,H=28,g=26,top=6,A=!!o.anim;let s='',ok=0;
+ /* 애니메이션(o.anim): 나타나기 fi(시작초), 흐려지기 fo(시작초) — 브라우저 SMIL, 정지 그림에서는 마지막 모습과 같게 보이도록 처음 값만 바꿈 */
+ const fi=b=>A?` opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${b.toFixed(2)}s" dur="0.45s" fill="freeze"/`:'',
+       fo=b=>A?`><animate attributeName="opacity" from="1" to="0.25" begin="${b.toFixed(2)}s" dur="0.6s" fill="freeze"/`:'';
+ const tag=(t,attr,anim)=>anim?`<${t} ${attr}${anim}></${t}>`:`<${t} ${attr}/>`;
+ let end=0;
  rows.forEach((r,i)=>{let d=n(r[1],1,60,2),nn=n(r[0],0,d,1),m=n(r[2],1,60,d);const F=Math.max(d,m),c=Math.min(d,m);if(F%c||(nn*m)%d)return;ok++;
-  const y=top+i*(H+g),px=20,col=i%2?'#f0a868':C.f;
+  const y=top+i*(H+g),px=20,col=i%2?'#f0a868':C.f,red=m<d,t0=0.5+i*0.3;
   s+=`<rect x="${px}" y="${y}" width="${W}" height="${H}" fill="#fff"/><rect x="${px}" y="${y}" width="${(W*nn/d).toFixed(1)}" height="${H}" fill="${col}"/>`;
-  for(let k=1;k<F;k++){const xx=(px+W*k/F).toFixed(1);if(k%(F/c))s+=`<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y+H}" stroke="${C.s}" stroke-width="0.8" stroke-dasharray="3 2"/>`}
-  for(let k=1;k<c;k++){const xx=(px+W*k/c).toFixed(1);s+=`<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y+H}" stroke="${C.s}" stroke-width="2.4"/>`}
+  let fine=0;for(let k=1;k<F;k++){if(!(k%(F/c)))continue;const xx=(px+W*k/F).toFixed(1);
+   s+=tag('line',`x1="${xx}" y1="${y}" x2="${xx}" y2="${y+H}" stroke="${C.s}" stroke-width="0.8" stroke-dasharray="3 2"`,red?fo(t0+0.9):fi(t0+fine*0.07));fine++}
+  for(let k=1;k<c;k++){const xx=(px+W*k/c).toFixed(1);s+=tag('line',`x1="${xx}" y1="${y}" x2="${xx}" y2="${y+H}" stroke="${C.s}" stroke-width="2.4"`,red?fi(t0+0.2*k):'')}
   s+=`<rect x="${px}" y="${y}" width="${W}" height="${H}" fill="none" stroke="${C.s}" stroke-width="2.4"/>`;
-  const op=m>d?`×${m/d}`:m<d?`÷${d/m}`:'';
-  s+=fl(290,y+12,nn,d)+T(318,y+18,'=')+fl(346,y+12,nn*m/d,m,{c:C.o})+(op?T(318,y+1,op,{fs:11,c:C.o}):'')});
+  const op=m>d?`×${m/d}`:m<d?`÷${d/m}`:'',tr=red?t0+0.2*c+0.9:t0+fine*0.07+0.3;end=Math.max(end,tr);
+  const right=T(318,y+18,'=')+fl(346,y+12,nn*m/d,m,{c:C.o})+(op?T(318,y+1,op,{fs:11,c:C.o}):'');
+  s+=fl(290,y+12,nn,d)+(A?`<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${tr.toFixed(2)}s" dur="0.5s" fill="freeze"/>${right}</g>`:right)});
  if(!ok)return'';const h=top+ok*(H+g)-g+6;
  s+=T(20,h+12,'━ 굵은 칸',{fs:11,a:'start',c:C.m})+T(110,h+12,'┅ 가는 칸',{fs:11,a:'start',c:C.m});
  if(o.cap)s+=T(190,h+34,o.cap,{fs:14,b:1});
@@ -92,12 +99,12 @@ function chance(p,o={}){const X=44,W=262,Y=40;let s=`<line x1="${X}" y1="${Y}" x
  if(p!=null&&p!==''){const v=Math.min(1,Math.max(0,Number(p)||0));s+=`<circle cx="${X+v*W}" cy="${Y}" r="7" fill="${C.o}"/>`+(o.label?T(X+v*W,Y-14,o.label,{fs:12,c:C.o,b:1}):'')}
  return wrap(340,Y+(o.cap?66:50),s+(o.cap?T(170,Y+62,o.cap,{fs:14,b:1}):''),o.cap||'가능성')}
 /* 챗봇이 보낸 그림 설명(JSON)을 안전하게 그림으로 */
-function spec(d){if(!d||typeof d!=='object')return'';const cap=d.caption?String(d.caption).slice(0,40):'';try{switch(d.type){
+function spec(d,so={}){if(!d||typeof d!=='object')return'';const cap=d.caption?String(d.caption).slice(0,40):'',anim=!!so.anim;try{switch(d.type){
  case'fraction_bar':return bar(d.whole,d.num,d.den,{cap});
  case'pie':return pie(d.whole,d.num,d.den,{cap});
  case'compare':return cmp((d.fractions||[]).map(f=>[f[0],f[1]]),{cap});
- case'reduce':{const nu=n(d.num,1,60,1),de=n(d.den,2,60,2),by=n(d.by,2,60,2);return de%by||nu%by?'':eqv([[nu,de,de/by]],{cap})}
- case'common':{const fs=(d.fractions||[]).slice(0,3).map(f=>[n(f[0],0,60,1),n(f[1],1,30,2)]);const gg=(a,b)=>b?gg(b,a%b):a;const L=n(d.den,1,60,0)||fs.reduce((a,f)=>a*f[1]/gg(a,f[1]),1);return fs.every(f=>L%f[1]===0)&&L<=60?eqv(fs.map(f=>[f[0],f[1],L]),{cap}):''}
+ case'reduce':{const nu=n(d.num,1,60,1),de=n(d.den,2,60,2),by=n(d.by,2,60,2);return de%by||nu%by?'':eqv([[nu,de,de/by]],{cap,anim})}
+ case'common':{const fs=(d.fractions||[]).slice(0,3).map(f=>[n(f[0],0,60,1),n(f[1],1,30,2)]);const gg=(a,b)=>b?gg(b,a%b):a;const L=n(d.den,1,60,0)||fs.reduce((a,f)=>a*f[1]/gg(a,f[1]),1);return fs.every(f=>L%f[1]===0)&&L<=60?eqv(fs.map(f=>[f[0],f[1],L]),{cap,anim}):''}
  case'number_line':{const mn=Number(d.min)||0,mx=Number(d.max);return line(mn,Number.isFinite(mx)?mx:mn+10,d.step,{cap,marks:(d.marks||[]).map(m=>({v:m.value,label:m.label!=null?String(m.label).slice(0,10):undefined})),range:d.range?{a:d.range.from,b:d.range.to,ia:!!d.range.include_from,ib:!!d.range.include_to}:null,jumps:d.jumps?{from:d.jumps.from,size:d.jumps.size,n:d.jumps.count}:null})}
  case'grid':return grid(d.cols,d.rows,d.shade_cols,d.shade_rows,{cap,hc:d.shade_cols,hr:d.shade_rows});
  case'dots':return dots(d.rows,d.cols,{cap});
@@ -106,8 +113,14 @@ function spec(d){if(!d||typeof d!=='object')return'';const cap=d.caption?String(
  case'average':return avg(d.values,{cap,labels:(d.labels||[]).map(l=>String(l).slice(0,6))});
  case'chance':return chance(d.p,{cap,label:d.label?String(d.label).slice(0,12):''});
  }}catch(e){}return''}
+/* 움직이는 그림(AI 위젯): 약분·통분은 한 번 움직이고 '다시 보기'로 다시 재생. '동작 줄이기'를 켠 기기는 멈춘 그림 */
+const ANIM=['reduce','common'];
+const calm=()=>{try{return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function live(d,play=true){const st=spec(d);if(!st||!d||!ANIM.includes(d.type)||calm())return st;
+ return `<div class="dglive" data-dg="${x(JSON.stringify(d))}">${play?spec(d,{anim:true}):st}</div><button type="button" class="ghost dgre">▶ 다시 보기</button>`}
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.dgre');if(!b)return;const w=b.previousElementSibling;if(!w||!w.classList.contains('dglive'))return;try{w.innerHTML=spec(JSON.parse(w.dataset.dg),{anim:true})}catch(_){}});
 /* AI 답 정리: 답 글 속에 도구 형식('</answer>', '<parameter name="diagram">{…}')이 새어 들어오면 떼어 내고 그림은 살려요 */
 function fix(a,dg){a=String(a??'');const m=a.match(/<parameter name="diagram">\s*([\s\S]*?)\s*(<\/parameter>|$)/);
   if(m&&!(dg&&typeof dg==='object')){try{const o=JSON.parse(m[1]);if(o&&typeof o.type==='string')dg=o}catch(e){}}
   a=a.replace(/<parameter name="[^"]*">[\s\S]*$/,'').replace(/<\/?(answer|parameter|invoke|function_calls)[^>]*>/g,'').trim();return{a,dg:dg&&typeof dg==='object'?dg:null}}
-return{bar,cmp,eqv,pie,line,grid,dots,box,shape,avg,chance,spec,fix,fl,_:{T,wrap,C,x,n,fl}}})();
+return{bar,cmp,eqv,live,pie,line,grid,dots,box,shape,avg,chance,spec,fix,fl,_:{T,wrap,C,x,n,fl}}})();
