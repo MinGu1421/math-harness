@@ -139,10 +139,13 @@ function login(){
     }catch(err){const m=err.message||'';$('go').disabled=false;
       er.textContent=/wrong pin/.test(m)?'비밀번호가 달라요. 잊어버렸으면 선생님께 말해요.':/unknown class/.test(m)?'없는 학급 코드예요. 선생님께 다시 물어봐요.':'서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.'}};
 }
+/* 캐릭터 말풍선: who='minji'|'junho', cls='good'|'redpen' */
+const CH_IMG={minji:'media/char/minji.webp',junho:'media/char/junho.webp'};
+function say(who,html,cls){return `<div class="says ${who==='junho'?'rev':''}"><img class="av" src="${CH_IMG[who]}" alt="" width="56" height="56"><div class="${cls||'bubl'}">${html}</div></div>`}
 function home(){
   const sem=curSem(),SS=stOfSem(sem),total=SS.length,done=SS.filter(s=>ss(s.id).passed).length,nx=nextStage(),SEM=SEMS.find(x=>x.id===sem);
   const stuck=nx&&needsReview(nx.id)?RID[RVMAP[nx.id]]:null,stuck6=nx&&!(S.back&&S.back.from===nx.id)&&wantBack(nx.id);
-  app.innerHTML=`<div class="hero"><div><h1>${grOf(sem)}학년 수학 공부 하네스</h1><p style="margin:0;color:var(--soft)">개념 → 내 말로 설명 → 변형 문제. 앞 단계를 통과해야 다음 단계가 열려요. 계속 어려우면 예전에 배운 내용(전시학습이나 앞 학년 차시)으로 돌아가 다리를 놓아 줘요.</p></div>
+  app.innerHTML=`<div class="hero"><div><h1>${grOf(sem)}학년 수학 공부 하네스</h1>${say('minji',done?`오늘도 한 걸음 가 볼까?`:`안녕! 같이 시작해 보자.`,'bubl')}<p style="margin:0;color:var(--soft)">개념 → 내 말로 설명 → 변형 문제. 앞 단계를 통과해야 다음 단계가 열려요. 계속 어려우면 예전에 배운 내용(전시학습이나 앞 학년 차시)으로 돌아가 다리를 놓아 줘요.</p></div>
   <div class="sheet" style="margin:0"><div><b>${esc(S.name)}</b> <span class="muted">${esc(S.clsName||S.cls)} · ${S.no}번</span> <button class="ghost" id="out" style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px">${PREVIEW?'대시보드로':'바꾸기'}</button></div>
   <div class="muted" style="margin-top:6px">${done} / ${total} 단계 통과${S.free?' · 선생님이 잠금을 풀었어요':''}</div><div class="meter"><i style="width:${done/total*100}%"></i></div>
   <div id="sync" class="sync" style="margin-top:6px"></div>
@@ -314,12 +317,12 @@ function quiz(){
     if(V.exam){if(r.ok)V.score++;else{const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];const rec={sid:p.sid,rid:null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};V.wrongs.push(rec);addWrong(rec)}
       V.res.push({u:p.u,sid:p.sid,ok:!!r.ok});V.i++;if(V.i>=n)V.view='xresult';render();return}
     done=true;
-    if(r.ok){V.score++;if(V.review&&p.wk&&fixWrong(p.wk))V.fixed=(V.fixed||0)+1;$('fb').innerHTML=`<div class="good"><b>정답!</b> ${r.msg||''}<br>${p.why}</div>`}
+    if(r.ok){V.score++;if(V.review&&p.wk&&fixWrong(p.wk))V.fixed=(V.fixed||0)+1;$('fb').innerHTML=say('minji',`<b>정답!</b> ${r.msg||''}<br>${p.why}`,'good')}
     else{const tag=p.rid?RID[p.rid].t:SID[p.sid].t;S.tags[tag]=(S.tags[tag]||0)+1;
       const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];
       const rec={sid:p.sid,rid:p.rid||p.wrid||null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};
       V.wrongs.push(rec);addWrong(rec);
-      $('fb').innerHTML=`<div class="redpen">${r.msg||'아쉬워요.'}</div><div class="good">${p.why}</div>`}
+      $('fb').innerHTML=say('junho',r.msg||'아쉬워요.','redpen')+`<div class="good">${p.why}</div>`}
     $('ok').textContent=V.i+1>=n?'결과 보기':'다음 문제';
     app.querySelectorAll('.ans input,[data-o]').forEach(x=>x.disabled=true);
   };
@@ -484,7 +487,7 @@ function askCtx(){const v=V.view;let sid=V.sid,rid=V.rid||(v==='rlearn'?V.rid:nu
   return{where,card,problem,mode,key,stage:rid||sid||'home'}}
 function updateAsk(){let b=document.getElementById('askbtn');const show=!PREVIEW&&S.cls&&S.pin&&!['start','gradePick','semPick','login','confirm'].includes(V.view)&&!(V.view==='quiz'&&V.exam);
   if(!b){document.body.insertAdjacentHTML('beforeend',`<button id="askbtn" aria-expanded="false" aria-controls="askpan"><span aria-hidden="true">?</span> 질문하기</button>
-  <section id="askpan" role="dialog" aria-label="수학 도우미" hidden><header><b>수학 도우미</b><span class="muted" id="askwhere"></span><button id="askx" class="ghost" aria-label="닫기">✕</button></header>
+  <section id="askpan" role="dialog" aria-label="수학 도우미" hidden><header><img class="av sm" src="media/char/minji.webp" alt="" width="36" height="36"><b>수학 도우미</b><span class="muted" id="askwhere"></span><button id="askx" class="ghost" aria-label="닫기">✕</button></header>
   <div id="asklog" aria-live="polite"></div><div id="asksug"></div><form id="askf"><textarea id="askq" rows="2" maxlength="300" placeholder="헷갈리는 것을 물어보세요"></textarea><button id="asksend">보내기</button></form><div class="muted" style="font-size:12px;padding:0 12px 10px">정답은 알려 주지 않아요. 대신 생각하는 길을 같이 찾아요. 질문은 선생님도 볼 수 있어요. <a href="#" id="askhist">지난 질문 보기</a></div></section>`);
     b=document.getElementById('askbtn');b.onclick=()=>toggleAsk(!CH.open);document.getElementById('askx').onclick=()=>toggleAsk(false);
     document.getElementById('askhist').onclick=e=>{e.preventDefault();toggleAsk(false);V={view:'myasks'};render();try{scrollTo(0,0)}catch(_){}};

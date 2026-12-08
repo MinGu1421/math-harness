@@ -122,3 +122,20 @@ pre{border-radius:18px}
 .xsum{border:2px solid var(--line);border-radius:20px}
 .quote{border-radius:16px}
 @media(prefers-reduced-motion:reduce){button,.pcard{transition:none}}
+
+/* 5. 아기자기 개편(학생 앱만): 따뜻한 크림 바탕 + 코랄 버튼, 민지·준호 캐릭터 */
+html:has(link[href^="css/student.css"]){
+--bg:light-dark(#FDF5EC,#1d1a1f);
+--ink:light-dark(#4A4544,#efe9e6);--soft:light-dark(#6E6663,#bdb3af);
+--line:light-dark(#EFE2D3,#3d3538);
+--btn:light-dark(#E86A6A,#f08a8a);--btnsh:light-dark(#C94F4F,#8a3b3b);
+--pk:light-dark(#FBE3E3,#4a2c33);--pksh:light-dark(#F2B8B8,#2f1b20);
+--mt:light-dark(#DDF1EA,#1f3a30);--mtsh:light-dark(#B8E0D1,#122219)}
+.says{display:flex;align-items:flex-end;gap:10px;margin:12px 0}
+.says.rev{flex-direction:row-reverse}
+.says>div{flex:1;margin:0;border-radius:22px 22px 22px 6px}
+.says.rev>div{border-radius:22px 22px 6px 22px}
+.says .bubl{background:var(--paper);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);padding:10px 14px;font-size:16px;line-height:1.55}
+.av{width:56px;height:56px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 3px 0 var(--line);background:var(--paper);flex:none;object-fit:cover}
+.av.sm{width:36px;height:36px;border-width:2px}
+h1,h2{color:var(--ink)}
