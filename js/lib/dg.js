@@ -15,6 +15,21 @@ function bar(whole,num,den,o={}){den=n(den,1,24,4);num=n(num,0,96,1);whole=n(who
  for(let r=0;r<rows;r++){const y=top+r*(H+g),full=r<whole;s+=rowBar(20,y,W,H,full?den:num,full?(o.solidWhole?1:den):den);s+=full?T(296,y+18,'1',{a:'start'}):fl(300,y+12,num,den)}
  if(o.cap)s+=T(150,top+rows*(H+g)+12,o.cap,{fs:14,b:1});
  return wrap(320,top+rows*(H+g)+(o.cap?22:2),s,o.cap||'분수막대')}
+/* 약분·통분 막대: 같은 길이 막대에 굵은 칸(작은 분모)과 가는 칸(큰 분모)을 함께 그려 n/d = n×m/d / m 를 보여 줌
+   rows: [[n,d,m], ...]  m은 바꾼 분모(통분이면 d의 배수, 약분이면 d의 약수) */
+function eqv(rows,o={}){rows=(rows||[]).slice(0,3);const W=240,H=28,g=26,top=6;let s='',ok=0;
+ rows.forEach((r,i)=>{let d=n(r[1],1,60,2),nn=n(r[0],0,d,1),m=n(r[2],1,60,d);const F=Math.max(d,m),c=Math.min(d,m);if(F%c||(nn*m)%d)return;ok++;
+  const y=top+i*(H+g),px=20,col=i%2?'#f0a868':C.f;
+  s+=`<rect x="${px}" y="${y}" width="${W}" height="${H}" fill="#fff"/><rect x="${px}" y="${y}" width="${(W*nn/d).toFixed(1)}" height="${H}" fill="${col}"/>`;
+  for(let k=1;k<F;k++){const xx=(px+W*k/F).toFixed(1);if(k%(F/c))s+=`<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y+H}" stroke="${C.s}" stroke-width="0.8" stroke-dasharray="3 2"/>`}
+  for(let k=1;k<c;k++){const xx=(px+W*k/c).toFixed(1);s+=`<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y+H}" stroke="${C.s}" stroke-width="2.4"/>`}
+  s+=`<rect x="${px}" y="${y}" width="${W}" height="${H}" fill="none" stroke="${C.s}" stroke-width="2.4"/>`;
+  const op=m>d?`×${m/d}`:m<d?`÷${d/m}`:'';
+  s+=fl(290,y+12,nn,d)+T(318,y+18,'=')+fl(346,y+12,nn*m/d,m,{c:C.o})+(op?T(318,y+1,op,{fs:11,c:C.o}):'')});
+ if(!ok)return'';const h=top+ok*(H+g)-g+6;
+ s+=T(20,h+12,'━ 굵은 칸',{fs:11,a:'start',c:C.m})+T(110,h+12,'┅ 가는 칸',{fs:11,a:'start',c:C.m});
+ if(o.cap)s+=T(190,h+34,o.cap,{fs:14,b:1});
+ return wrap(380,h+(o.cap?42:20),s,o.cap||'약분·통분 막대')}
 /* 여러 분수 비교 막대 */
 function cmp(list,o={}){list=(list||[]).slice(0,4);const W=240,H=24,g=14;let s='';list.forEach(([a,b],i)=>{b=n(b,1,24,2);a=n(a,0,b,1);const y=6+i*(H+g);s+=rowBar(20,y,W,H,a,b,i%2?'#f0a868':C.f)+fl(290,y+11,a,b)});
  if(o.line){s+=`<line x1="${20+W*o.line}" y1="2" x2="${20+W*o.line}" y2="${list.length*(H+g)+4}" stroke="#d14" stroke-dasharray="4 3"/>`}
@@ -81,6 +96,8 @@ function spec(d){if(!d||typeof d!=='object')return'';const cap=d.caption?String(
  case'fraction_bar':return bar(d.whole,d.num,d.den,{cap});
  case'pie':return pie(d.whole,d.num,d.den,{cap});
  case'compare':return cmp((d.fractions||[]).map(f=>[f[0],f[1]]),{cap});
+ case'reduce':{const nu=n(d.num,1,60,1),de=n(d.den,2,60,2),by=n(d.by,2,60,2);return de%by||nu%by?'':eqv([[nu,de,de/by]],{cap})}
+ case'common':{const fs=(d.fractions||[]).slice(0,3).map(f=>[n(f[0],0,60,1),n(f[1],1,30,2)]);const gg=(a,b)=>b?gg(b,a%b):a;const L=n(d.den,1,60,0)||fs.reduce((a,f)=>a*f[1]/gg(a,f[1]),1);return fs.every(f=>L%f[1]===0)&&L<=60?eqv(fs.map(f=>[f[0],f[1],L]),{cap}):''}
  case'number_line':{const mn=Number(d.min)||0,mx=Number(d.max);return line(mn,Number.isFinite(mx)?mx:mn+10,d.step,{cap,marks:(d.marks||[]).map(m=>({v:m.value,label:m.label!=null?String(m.label).slice(0,10):undefined})),range:d.range?{a:d.range.from,b:d.range.to,ia:!!d.range.include_from,ib:!!d.range.include_to}:null,jumps:d.jumps?{from:d.jumps.from,size:d.jumps.size,n:d.jumps.count}:null})}
  case'grid':return grid(d.cols,d.rows,d.shade_cols,d.shade_rows,{cap,hc:d.shade_cols,hr:d.shade_rows});
  case'dots':return dots(d.rows,d.cols,{cap});
@@ -93,4 +110,4 @@ function spec(d){if(!d||typeof d!=='object')return'';const cap=d.caption?String(
 function fix(a,dg){a=String(a??'');const m=a.match(/<parameter name="diagram">\s*([\s\S]*?)\s*(<\/parameter>|$)/);
   if(m&&!(dg&&typeof dg==='object')){try{const o=JSON.parse(m[1]);if(o&&typeof o.type==='string')dg=o}catch(e){}}
   a=a.replace(/<parameter name="[^"]*">[\s\S]*$/,'').replace(/<\/?(answer|parameter|invoke|function_calls)[^>]*>/g,'').trim();return{a,dg:dg&&typeof dg==='object'?dg:null}}
-return{bar,cmp,pie,line,grid,dots,box,shape,avg,chance,spec,fix,fl,_:{T,wrap,C,x,n,fl}}})();
+return{bar,cmp,eqv,pie,line,grid,dots,box,shape,avg,chance,spec,fix,fl,_:{T,wrap,C,x,n,fl}}})();
