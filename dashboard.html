@@ -7,17 +7,17 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261209c">
-<link rel="stylesheet" href="css/theme.css?v=20261209c">
+<link rel="stylesheet" href="css/dashboard.css?v=20261209d">
+<link rel="stylesheet" href="css/theme.css?v=20261209d">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261209c"></script>
-<script src="js/lib/dg.js?v=20261209c"></script><script src="js/lib/dg2.js?v=20261209c"></script><script src="js/content/c1.js?v=20261209c"></script><script src="js/content/c2.js?v=20261209c"></script><script src="js/content/c3.js?v=20261209c"></script><script src="js/content/c4.js?v=20261209c"></script><script src="js/content/c5.js?v=20261209c"></script><script src="js/content/c6.js?v=20261209c"></script><script src="js/content/c7.js?v=20261209c"></script><script src="js/content/c8.js?v=20261209c"></script><script src="js/content/c9.js?v=20261209c"></script><script src="js/content/c10.js?v=20261209c"></script><script src="js/content/c11.js?v=20261209c"></script><script src="js/content/c12.js?v=20261209c"></script><script src="js/content/c13.js?v=20261209c"></script><script src="js/content/c14.js?v=20261209c"></script><script src="js/content/c15.js?v=20261209c"></script><script src="js/content/c16.js?v=20261209c"></script><script src="js/content/c17.js?v=20261209c"></script><script src="js/content/c18.js?v=20261209c"></script><script src="js/content/c19.js?v=20261209c"></script><script src="js/content/c20.js?v=20261209c"></script><script src="js/content/c21.js?v=20261209c"></script><script src="js/content/c22.js?v=20261209c"></script>
-<script src="js/content/c23.js?v=20261209c"></script>
-<script src="js/content/c24.js?v=20261209c"></script>
-<script src="js/content/c25.js?v=20261209c"></script>
-<script src="js/content/c26.js?v=20261209c"></script>
+<script src="js/lib/config.js?v=20261209d"></script>
+<script src="js/lib/dg.js?v=20261209d"></script><script src="js/lib/dg2.js?v=20261209d"></script><script src="js/content/c1.js?v=20261209d"></script><script src="js/content/c2.js?v=20261209d"></script><script src="js/content/c3.js?v=20261209d"></script><script src="js/content/c4.js?v=20261209d"></script><script src="js/content/c5.js?v=20261209d"></script><script src="js/content/c6.js?v=20261209d"></script><script src="js/content/c7.js?v=20261209d"></script><script src="js/content/c8.js?v=20261209d"></script><script src="js/content/c9.js?v=20261209d"></script><script src="js/content/c10.js?v=20261209d"></script><script src="js/content/c11.js?v=20261209d"></script><script src="js/content/c12.js?v=20261209d"></script><script src="js/content/c13.js?v=20261209d"></script><script src="js/content/c14.js?v=20261209d"></script><script src="js/content/c15.js?v=20261209d"></script><script src="js/content/c16.js?v=20261209d"></script><script src="js/content/c17.js?v=20261209d"></script><script src="js/content/c18.js?v=20261209d"></script><script src="js/content/c19.js?v=20261209d"></script><script src="js/content/c20.js?v=20261209d"></script><script src="js/content/c21.js?v=20261209d"></script><script src="js/content/c22.js?v=20261209d"></script>
+<script src="js/content/c23.js?v=20261209d"></script>
+<script src="js/content/c24.js?v=20261209d"></script>
+<script src="js/content/c25.js?v=20261209d"></script>
+<script src="js/content/c26.js?v=20261209d"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -26,7 +26,7 @@ const call=async(fn,body)=>{const r=await fetch(`${MH_CFG.url}/rest/v1/rpc/${fn}
 let A=null;try{A=JSON.parse(sessionStorage.getItem('mh-dash'))}catch(e){}
 let DATA=[],CLSNAME='',SEL=null,timer=null,LAST=null,SEMV='5-1';
 /* 보기 방식: 반 전체(class) / 학생별(stu), 활동 기록 거르기(EVF) */
-const PG=['home','grid','stu','ex','exam','ask','stat','set'],PGT={home:'홈',grid:'학급 진도',stu:'학생별 기록',ex:'설명 모아보기',exam:'종합 시험',ask:'학생 질문',stat:'단계·전시학습 통계',set:'학급 설정'},PGI={home:'🏠',grid:'🗺️',stu:'🧑‍🎓',ex:'💬',exam:'📝',ask:'🙋',stat:'📊',set:'⚙️'};
+const PG=['home','grid','score','stu','ex','exam','ask','stat','set'],PGT={home:'홈',grid:'학급 진도',score:'학생 점수',stu:'학생별 기록',ex:'설명 모아보기',exam:'종합 시험',ask:'학생 질문',stat:'단계·전시학습 통계',set:'학급 설정'},PGI={home:'🏠',grid:'🗺️',score:'💯',stu:'🧑‍🎓',ex:'💬',exam:'📝',ask:'🙋',stat:'📊',set:'⚙️'};
 let PAGE='home',EVF='all';try{const v=JSON.parse(sessionStorage.getItem('mh-dash-v')||'{}');PAGE=PG.includes(v.page)?v.page:(v.mode==='stu'?'stu':'home');SEL=v.sel??null;const hp=(location.hash||'').slice(1);if(PG.includes(hp))PAGE=hp}catch(e){}
 /* 학생을 고르면 그 학생이 마지막으로 공부한 학기로 */
 const lastSem=no=>{const e=[...DATA].reverse().find(e=>e.student_no===no&&SID[e.stage]);return e?semOf(e.stage):SEMV};
@@ -133,6 +133,12 @@ function bindEx(L){const re=()=>{const el=document.getElementById('exsec');el.ou
       const lastQ=[...r.a].reverse().find(e=>!e.passed&&e.detail?.missing);out.push([r.s.no,r.s.name,t.t,{ok:'통과',help:'모범 설명 참고',fix:'고치는 중'}[r.st],r.fin.detail?.tries||r.a.length,r.fin.detail?.text,r.a[0].detail?.text,lastQ?.detail?.missing,new Date(r.fin.created_at).toLocaleString('ko-KR')].map(c).join(','))});
     const b=new Blob(['﻿'+out.join('\r\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`설명_${A.cls}_${t.t.replace(/[\\/:*?"<>|]/g,'')}.csv`;document.body.appendChild(a);a.click();a.remove()};
 }
+/* 학생 점수 (학기별): 진도 점수 = 통과 단계 ÷ 학기 전체 단계 × 100, 시험 점수 = 학기 종합 시험들의 최고 점수 비율 평균 × 100 (안 본 시험은 0점), 종합 = 진도 70% + 시험 30% */
+const W_PROG=0.7,W_EXAM=0.3;
+function scoreOf(s,SS,XS){const pg=SS.length?SS.filter(t=>s.st[t.id]?.passed).length/SS.length*100:0;
+  const ex=XS.length?XS.reduce((a,x)=>a+(s.ex[x.id]?Math.min(1,s.ex[x.id].best/x.n):0),0)/XS.length*100:0;
+  return{pg,ex,tot:pg*W_PROG+ex*W_EXAM,took:XS.filter(x=>s.ex[x.id]).length}}
+let SSORT='no';
 function view(first){
   const SS=stOfSem(SEMV),pin=s=>SS.filter(t=>s.st[t.id]?.passed).length;
   const L=analyze(),n=L.length,help=L.filter(s=>s.help.length),today=new Date().toDateString();
@@ -153,7 +159,8 @@ function view(first){
     document.getElementById('pv').onclick=()=>{location.href='index.html?preview=1'};
     document.getElementById('rf').onclick=()=>load();
     document.getElementById('lo').onclick=()=>{A=null;try{sessionStorage.removeItem('mh-dash')}catch(e){}clearTimeout(timer);loginView()};
-    app.querySelectorAll('[data-semv]').forEach(b=>b.onclick=()=>{SEMV=b.dataset.semv;view()})};
+    app.querySelectorAll('[data-semv]').forEach(b=>b.onclick=()=>{SEMV=b.dataset.semv;view()});
+    app.querySelectorAll('[data-ssort]').forEach(b=>b.onclick=()=>{SSORT=b.dataset.ssort;view()})};
   const semRow=`<div class="row" style="margin:0 0 4px">${SEMS.map(x=>`<button class="${x.id===SEMV?'':'ghost'}" data-semv="${x.id}">${x.t}</button>`).join(' ')}</div>`;
   const P={};
   P.home=`${flagged?`<div class="card" style="border-color:var(--pen);border-width:2px"><b style="color:var(--pen)">오늘 마음을 살펴야 할 수 있는 질문이 ${flagged}건 있어요.</b> 아래 "학생 질문"에서 확인해 주세요.</div>`:''}
@@ -165,6 +172,16 @@ function view(first){
   P.grid=`<section class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="margin:0">학급 진도 격자</h2><span>${SEMS.map(x=>`<button class="${x.id===SEMV?'':'ghost'}" data-semv="${x.id}">${x.t}</button>`).join(' ')}</span></div><div class="legend"><span><i class="c-p"></i>통과</span><span><i class="c-t"></i>시도 중</span><span><i class="c-s"></i>2번 이상 연속 미통과</span><span><i class="c-r"></i>전시학습 중</span><span>숫자 = 미통과 횟수 · 이름을 누르면 학생별 보기</span></div>
   ${n?`<div class="scroll"><table class="grid"><thead><tr><th class="nm">단원 →</th>${UNITS.filter(u=>u.sem===SEMV).map(u=>`<th colspan="${byUnit(u.id).length}" title="${h(u.t)}">${u.no}</th>`).join('')}</tr><tr><th class="nm">학생</th>${SS.map((t,i)=>`<th title="${h(UID[t.u].t+' · '+t.t)}">${byUnit(t.u).indexOf(t)+1}</th>`).join('')}</tr></thead>
   <tbody>${L.map(s=>`<tr><th class="nm" data-no="${s.no}">${s.no} ${h(s.name)} <span class="muted">${pin(s)}</span></th>${SS.map(t=>{const x=s.st[t.id];if(!x)return `<td title="${h(t.t)}"></td>`;const c=x.passed?'c-p':s.rvOpen[t.id]?'c-r':x.fails>=2?'c-s':'c-t';return `<td class="${c}" title="${h(t.t)} · 최고 ${x.best}/5 · 시도 ${x.tries}">${x.passed?'':x.fails||''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">학생이 학급 코드로 들어오면 여기에 나타나요.</div>'}</section>`;
+  P.score=(()=>{const XS=examsOf(SEMV),r1=v=>(Math.round(v*10)/10).toFixed(1);
+    const rows=L.map(s=>({s,...scoreOf(s,SS,XS)}));if(SSORT==='tot')rows.sort((a,b)=>b.tot-a.tot||a.s.no-b.s.no);
+    const av=k=>rows.length?rows.reduce((a,r)=>a+r[k],0)/rows.length:0;
+    return `<section class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="margin:0">학생 점수 <span class="muted">(${h(SEMV)})</span></h2><span>${SEMS.map(x=>`<button class="${x.id===SEMV?'':'ghost'}" data-semv="${x.id}">${x.t}</button>`).join(' ')}</span></div>
+    <p class="muted">종합 점수 = 진도 점수 × 70% + 시험 점수 × 30% (100점 만점). 진도 점수는 이 학기 ${SS.length}단계 중 통과한 단계의 비율, 시험 점수는 이 학기 종합 시험 ${XS.length}개의 최고 점수 비율 평균이에요. 아직 안 본 시험은 0점으로 셈해요.</p>
+    <div class="row" style="margin:6px 0"><span class="muted">정렬</span><button class="${SSORT==='no'?'':'ghost'}" data-ssort="no">번호순</button><button class="${SSORT==='tot'?'':'ghost'}" data-ssort="tot">종합 점수순</button></div>
+    ${rows.length?(()=>{const c='padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap',hc=c+';font-size:13px';
+    return `<div class="scroll"><table class="st" style="width:100%;border-collapse:collapse"><thead><tr><th style="${hc}">학생</th><th style="${hc}">진도 점수 (70%)</th><th style="${hc}">시험 점수 (30%)</th><th style="${hc}">종합 점수</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><th class="nm" data-no="${r.s.no}" style="${c};cursor:pointer">${r.s.no} ${h(r.s.name)}</th><td style="${c}">${r1(r.pg)} <span class="muted">(${pin(r.s)}/${SS.length}단계)</span></td><td style="${c}">${r1(r.ex)} <span class="muted">(${r.took}/${XS.length}개 응시)</span></td><td style="${c}"><b>${r1(r.tot)}</b></td></tr>`).join('')}
+    <tr><th style="${c}">반 평균</th><td style="${c}">${r1(av('pg'))}</td><td style="${c}">${r1(av('ex'))}</td><td style="${c}"><b>${r1(av('tot'))}</b></td></tr></tbody></table></div>`})():'<div class="empty">학생이 학급 코드로 들어오면 여기에 나타나요.</div>'}</section>`})();
   P.stu=stuView(L,SS,pin);
   P.ex=exSec(L);
   P.exam=`${(()=>{const XS=examsOf(SEMV);const all=DATA.filter(e=>e.kind==='exam');
@@ -225,6 +242,7 @@ function stuView(L,SS,pin){
   const sp=pin(s),today=s.last&&new Date(s.last).toDateString()===new Date().toDateString();
   return pick+`<section class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><h2 style="margin:0">${s.no}번 ${h(s.name)}</h2>${semBtns}</div>
   <div class="kpis"><div class="kpi"><b>${sp}<small style="font-size:18px">/${SS.length}</small></b><span>${h(SEMV)} 통과 단계</span></div><div class="kpi ${s.help.length?'alert':''}"><b>${s.help.length}</b><span>도움 필요</span></div><div class="kpi"><b>${s.wleft??'-'}</b><span>남은 오답 · 해결 ${s.wfix}개</span></div><div class="kpi"><b style="font-size:20px">${s.last?fmt(s.last):'-'}</b><span>마지막 활동${today?' (오늘)':''}</span></div></div>
+  ${(()=>{const sc=scoreOf(s,SS,examsOf(SEMV)),r1=v=>(Math.round(v*10)/10).toFixed(1);return `<p style="margin:6px 0 0"><b>${h(SEMV)} 종합 점수 ${r1(sc.tot)}점</b> <span class="muted">= 진도 ${r1(sc.pg)} × 70% + 시험 ${r1(sc.ex)} × 30%</span></p>`})()}
   <h3>단원별 진도 <span class="muted">(${h(SEMV)})</span></h3>${prog}</section>
   <section class="card"><h2>도움이 필요한 곳</h2>${help}</section>
   <section class="card"><h2>차시별 기록 <span class="muted">(${h(SEMV)} · 누르면 설명 글과 틀린 문제)</span></h2>${lessons}</section>
