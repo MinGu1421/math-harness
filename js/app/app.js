@@ -179,9 +179,17 @@ function home(){
     app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const x=rvl[b.dataset.pv];V={view:'rlearn',rid:x.r.id,from:x.from};render()})}
   app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=XID[b.dataset.x];if(!examOpen(x)){document.getElementById('toast').innerHTML=`<div class="toast">${LOCK} 먼저 ${esc(x.units.filter(u=>!unitDone(u)).map(u=>UID[u].t).join(', '))} 단원을 끝내야 열려요.</div>`;return}V={view:'xintro',xid:x.id};render()});
 }
+/* 개념 소개 장면: 이전·다음 버튼으로 한 장씩 넘겨요 (차시 내용에 slides:[이미지 주소…]가 있을 때만) */
+function slideBox(L){if(!Array.isArray(L)||!L.length)return'';const N=L.length;
+  return `<div class="lslides" data-n="${N}" data-i="0"><div class="lsimg">${L.map((u,i)=>`<img src="${esc(u)}" alt="개념 소개 ${i+1}/${N}장" ${i?'hidden loading="lazy"':''}>`).join('')}</div>
+  <div class="dgnav"><button type="button" class="ghost" data-lsp disabled>◀ 이전</button><span class="dgdots">${L.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><button type="button" data-lsn>다음 ▶</button><span class="muted lsno">1 / ${N}</span></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lsn],[data-lsp]');if(!b)return;const w=b.closest('.lslides');if(!w)return;
+  const N=+w.dataset.n;let i=+w.dataset.i;i=b.hasAttribute('data-lsp')?Math.max(0,i-1):(i>=N-1?0:i+1);w.dataset.i=i;
+  w.querySelectorAll('.lsimg img').forEach((im,k)=>im.hidden=k!==i);w.querySelectorAll('.dgdots i').forEach((d,k)=>d.className=k===i?'on':k<i?'done':'');
+  w.querySelector('[data-lsp]').disabled=!i;w.querySelector('[data-lsn]').textContent=i<N-1?'다음 ▶':'↺ 처음부터';w.querySelector('.lsno').textContent=`${i+1} / ${N}`});
 function learn(){
   const s=SID[V.sid];
-  app.innerHTML=`<div class="narrow">${back()}${stepPills(0)}<div class="sheet">${crumb(V.sid)}<h2>${s.t}</h2>${s.card}
+  app.innerHTML=`<div class="narrow">${back()}${stepPills(0)}<div class="sheet">${crumb(V.sid)}<h2>${s.t}</h2>${s.slides?slideBox(s.slides):''}${s.card}
   <div class="star"><b>★ 선생님 강조</b><br>${s.star}</div>
   <p class="muted">이제 이 내용을 보지 않고, 친구에게 가르쳐 주듯 내 말로 설명해 볼 거예요.</p>
   <div class="row"><button id="go">내 말로 설명하러 가기</button></div></div></div>`;
