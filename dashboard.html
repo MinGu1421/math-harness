@@ -7,17 +7,17 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261208a">
-<link rel="stylesheet" href="css/theme.css?v=20261208a">
+<link rel="stylesheet" href="css/dashboard.css?v=20261208c">
+<link rel="stylesheet" href="css/theme.css?v=20261208c">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261208a"></script>
-<script src="js/lib/dg.js?v=20261208a"></script><script src="js/lib/dg2.js?v=20261208a"></script><script src="js/content/c1.js?v=20261208a"></script><script src="js/content/c2.js?v=20261208a"></script><script src="js/content/c3.js?v=20261208a"></script><script src="js/content/c4.js?v=20261208a"></script><script src="js/content/c5.js?v=20261208a"></script><script src="js/content/c6.js?v=20261208a"></script><script src="js/content/c7.js?v=20261208a"></script><script src="js/content/c8.js?v=20261208a"></script><script src="js/content/c9.js?v=20261208a"></script><script src="js/content/c10.js?v=20261208a"></script><script src="js/content/c11.js?v=20261208a"></script><script src="js/content/c12.js?v=20261208a"></script><script src="js/content/c13.js?v=20261208a"></script><script src="js/content/c14.js?v=20261208a"></script><script src="js/content/c15.js?v=20261208a"></script><script src="js/content/c16.js?v=20261208a"></script><script src="js/content/c17.js?v=20261208a"></script><script src="js/content/c18.js?v=20261208a"></script><script src="js/content/c19.js?v=20261208a"></script><script src="js/content/c20.js?v=20261208a"></script><script src="js/content/c21.js?v=20261208a"></script><script src="js/content/c22.js?v=20261208a"></script>
-<script src="js/content/c23.js?v=20261208a"></script>
-<script src="js/content/c24.js?v=20261208a"></script>
-<script src="js/content/c25.js?v=20261208a"></script>
-<script src="js/content/c26.js?v=20261208a"></script>
+<script src="js/lib/config.js?v=20261208c"></script>
+<script src="js/lib/dg.js?v=20261208c"></script><script src="js/lib/dg2.js?v=20261208c"></script><script src="js/content/c1.js?v=20261208c"></script><script src="js/content/c2.js?v=20261208c"></script><script src="js/content/c3.js?v=20261208c"></script><script src="js/content/c4.js?v=20261208c"></script><script src="js/content/c5.js?v=20261208c"></script><script src="js/content/c6.js?v=20261208c"></script><script src="js/content/c7.js?v=20261208c"></script><script src="js/content/c8.js?v=20261208c"></script><script src="js/content/c9.js?v=20261208c"></script><script src="js/content/c10.js?v=20261208c"></script><script src="js/content/c11.js?v=20261208c"></script><script src="js/content/c12.js?v=20261208c"></script><script src="js/content/c13.js?v=20261208c"></script><script src="js/content/c14.js?v=20261208c"></script><script src="js/content/c15.js?v=20261208c"></script><script src="js/content/c16.js?v=20261208c"></script><script src="js/content/c17.js?v=20261208c"></script><script src="js/content/c18.js?v=20261208c"></script><script src="js/content/c19.js?v=20261208c"></script><script src="js/content/c20.js?v=20261208c"></script><script src="js/content/c21.js?v=20261208c"></script><script src="js/content/c22.js?v=20261208c"></script>
+<script src="js/content/c23.js?v=20261208c"></script>
+<script src="js/content/c24.js?v=20261208c"></script>
+<script src="js/content/c25.js?v=20261208c"></script>
+<script src="js/content/c26.js?v=20261208c"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -26,10 +26,12 @@ const call=async(fn,body)=>{const r=await fetch(`${MH_CFG.url}/rest/v1/rpc/${fn}
 let A=null;try{A=JSON.parse(sessionStorage.getItem('mh-dash'))}catch(e){}
 let DATA=[],CLSNAME='',SEL=null,timer=null,LAST=null,SEMV='5-1';
 /* 보기 방식: 반 전체(class) / 학생별(stu), 활동 기록 거르기(EVF) */
-let MODE='class',EVF='all';try{const v=JSON.parse(sessionStorage.getItem('mh-dash-v')||'{}');MODE=v.mode==='stu'?'stu':'class';SEL=v.sel??null}catch(e){}
+const PG=['home','grid','stu','ex','exam','ask','stat','set'],PGT={home:'홈',grid:'학급 진도',stu:'학생별 기록',ex:'설명 모아보기',exam:'종합 시험',ask:'학생 질문',stat:'단계·전시학습 통계',set:'학급 설정'},PGI={home:'🏠',grid:'🗺️',stu:'🧑‍🎓',ex:'💬',exam:'📝',ask:'🙋',stat:'📊',set:'⚙️'};
+let PAGE='home',EVF='all';try{const v=JSON.parse(sessionStorage.getItem('mh-dash-v')||'{}');PAGE=PG.includes(v.page)?v.page:(v.mode==='stu'?'stu':'home');SEL=v.sel??null;const hp=(location.hash||'').slice(1);if(PG.includes(hp))PAGE=hp}catch(e){}
 /* 학생을 고르면 그 학생이 마지막으로 공부한 학기로 */
 const lastSem=no=>{const e=[...DATA].reverse().find(e=>e.student_no===no&&SID[e.stage]);return e?semOf(e.stage):SEMV};
-const keepV=()=>{try{sessionStorage.setItem('mh-dash-v',JSON.stringify({mode:MODE,sel:SEL}))}catch(e){}};
+const keepV=()=>{try{sessionStorage.setItem('mh-dash-v',JSON.stringify({page:PAGE,sel:SEL}))}catch(e){}};
+const go=p=>{PAGE=p;keepV();try{history.replaceState(null,'','#'+p)}catch(e){}view();try{window.scrollTo(0,0)}catch(e){}};
 const EXV={sid:null,f:'all',all:false,anon:false,q:''};
 const fmt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 /* 학생 설명 속 '| 가 | 나 |' 줄은 표로 보여 줘요 */
@@ -123,7 +125,7 @@ function bindEx(L){const re=()=>{const el=document.getElementById('exsec');el.ou
   $e('exall').onchange=e=>{EXV.all=e.target.checked;re()};$e('exanon').onchange=e=>{EXV.anon=e.target.checked;re()};
   let tm;$e('exq').oninput=e=>{EXV.q=e.target.value;clearTimeout(tm);tm=setTimeout(()=>{re();const i=$e('exq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},350)};
   document.querySelectorAll('#exsec [data-semv]').forEach(b=>b.onclick=()=>{SEMV=b.dataset.semv;view()});
-  document.querySelectorAll('#exsec [data-no]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.no;MODE='stu';EVF='all';SEMV=lastSem(SEL);keepV();view();try{window.scrollTo(0,0)}catch(e){}});
+  document.querySelectorAll('#exsec [data-no]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.no;EVF='all';SEMV=lastSem(SEL);go('stu')});
   $e('exprint').onclick=()=>{document.body.classList.add('pex');window.print();setTimeout(()=>document.body.classList.remove('pex'),500)};
   $e('excsv').onclick=()=>{const sid=EXV.sid,t=SID[sid],rows=exData(sid,L);const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
     const out=[['번호','이름','차시','상태','시도 횟수','최종 설명','첫 설명','마지막 AI 질문','시각'].map(c).join(',')];
@@ -143,46 +145,51 @@ function view(first){
   const maxR=Math.max(1,...rvStat.map(x=>x.to));
   const flagged=DATA.filter(e=>e.kind==='ask'&&e.detail?.flag&&Date.now()-new Date(e.created_at)<864e5).length;
   const title=!n?'아직 들어온 학생이 없어요':help.length?`지금 도움이 필요한 학생 ${help.length}명`:'막힌 학생 없이 순조로워요';
-  const TOP=`<div class="top"><div><p class="muted" style="margin:0">${h(A.cls)} · ${h(CLSNAME)} · 수학 복습하기</p><h1>${title}</h1></div>
-  <div><span class="muted">마지막 갱신 ${LAST?fmt(LAST):''} · 1분마다 자동</span> <button class="ghost" id="jex">설명 모아보기</button> <button class="ghost" id="pv">학생 화면 미리보기</button> <button class="ghost" id="rf">새로고침</button> <button class="ghost" id="lo">로그아웃</button></div></div>`;
-  const TABS=`<div class="row" style="margin:4px 0 12px"><button class="${MODE==='class'?'':'ghost'}" data-mode="class">반 전체</button><button class="${MODE==='stu'?'':'ghost'}" data-mode="stu">학생별</button></div>`;
-  const bindTop=()=>{app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;keepV();view();try{window.scrollTo(0,0)}catch(e){}});
+  const TOP=`<div class="top"><div><p class="muted" style="margin:0">${h(A.cls)} · ${h(CLSNAME)} · 수학 복습하기</p><h1>${PAGE==='home'?title:PGT[PAGE]}</h1></div>
+  <div><span class="muted">마지막 갱신 ${LAST?fmt(LAST):''} · 1분마다 자동</span></div></div>`;
+  const badge=k=>k==='home'&&help.length?`<span class="nbadge">${help.length}</span>`:k==='ask'&&flagged?`<span class="nbadge">${flagged}</span>`:'';
+  const NAV=`<nav class="dnav" aria-label="교사 메뉴"><div class="dnav-t">${h(A.cls)}</div>${PG.map(k=>`<button class="dnav-i ${k===PAGE?'on':''}" data-page="${k}"${k===PAGE?' aria-current="page"':''}><span class="ni">${PGI[k]}</span><span>${PGT[k]}</span>${badge(k)}</button>`).join('')}<div class="dnav-f"><button class="ghost" id="pv">학생 화면 미리보기</button><button class="ghost" id="rf">새로고침</button><button class="ghost" id="lo">로그아웃</button></div></nav>`;
+  const bindTop=()=>{app.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
     document.getElementById('pv').onclick=()=>{location.href='index.html?preview=1'};
-    document.getElementById('jex').onclick=()=>{if(MODE!=='class'){MODE='class';keepV();view()}try{document.getElementById('exsec').scrollIntoView({behavior:'smooth'})}catch(e){}};
     document.getElementById('rf').onclick=()=>load();
     document.getElementById('lo').onclick=()=>{A=null;try{sessionStorage.removeItem('mh-dash')}catch(e){}clearTimeout(timer);loginView()};
     app.querySelectorAll('[data-semv]').forEach(b=>b.onclick=()=>{SEMV=b.dataset.semv;view()})};
-  if(MODE==='stu'){app.innerHTML=TOP+TABS+stuView(L,SS,pin);NEWCLS=false;bindTop();bindStu();return}
-  app.innerHTML=TOP+TABS+`
-  ${flagged?`<div class="card" style="border-color:var(--pen);border-width:2px"><b style="color:var(--pen)">오늘 마음을 살펴야 할 수 있는 질문이 ${flagged}건 있어요.</b> 아래 "학생 질문"에서 확인해 주세요.</div>`:''}
+  const semRow=`<div class="row" style="margin:0 0 4px">${SEMS.map(x=>`<button class="${x.id===SEMV?'':'ghost'}" data-semv="${x.id}">${x.t}</button>`).join(' ')}</div>`;
+  const P={};
+  P.home=`${flagged?`<div class="card" style="border-color:var(--pen);border-width:2px"><b style="color:var(--pen)">오늘 마음을 살펴야 할 수 있는 질문이 ${flagged}건 있어요.</b> 아래 "학생 질문"에서 확인해 주세요.</div>`:''}
   ${first?'<div class="card" style="border-color:var(--ok)"><b>이 학급의 교사 비밀번호가 정해졌어요.</b> 다음부터 같은 비밀번호로 들어와요.</div>':''}${NEWCLS?'<div class="card" style="border-color:var(--ok)"><b>새 학급을 만들었어요.</b> 아래 주소와 학급 코드를 학생들에게 알려 주세요.</div>':''}
-  <div class="card" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center"><span><span class="muted">학생 주소</span> <b>${h(studentURL())}</b></span><span><span class="muted">학급 코드</span> <b style="font-size:20px;letter-spacing:.05em">${h(A.cls)}</b></span><button class="ghost" id="cpy">학생 안내 복사</button><span class="muted" id="cpm"></span></div>
   <div class="kpis"><div class="kpi"><b>${n}</b><span>참여 학생</span></div><div class="kpi"><b>${avg.toFixed(1)}<small style="font-size:18px">/${SS.length}</small></b><span>평균 통과 단계 (${SEMV})</span></div><div class="kpi ${help.length?'alert':''}"><b>${help.length}</b><span>도움 필요</span></div><div class="kpi"><b>${rvNow}</b><span>전시학습 중 · 다리 건넘 ${rvDone}회</span></div></div>
   <section class="card"><h2>도움이 필요한 학생</h2>${help.length?`<div class="help">${help.map(s=>s.help.map(x=>`<button class="hcard ${x.type==='rv'?'rv':''}" data-no="${s.no}"><div class="who">${s.no}번 ${h(s.name)}</div><div><span class="muted">${semOf(x.sid)}</span> ${h(SID[x.sid].t)}</div>
     ${x.type==='rv'?`<span class="tag blue">전시학습 중: ${h(RID[x.rv]?.gr+' '+RID[x.rv]?.t)}</span>`:x.type==='fail'?`<span class="tag red">문제 ${x.fails}번 연속 미통과</span>`:`<span class="tag amber">설명 ${x.tries}번째 막힘</span>`}
-    ${x.type==='ex'&&x.miss?`<div class="muted" style="margin-top:4px">빠진 생각: ${h(x.miss)}</div>`:''}<div class="muted" style="margin-top:4px">마지막 활동 ${fmt(s.last)}</div></button>`).join('')).join('')}</div>`:'<div class="empty">지금은 막힌 학생이 없어요.</div>'}</section>
-  <section class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="margin:0">학급 진도 격자</h2><span>${SEMS.map(x=>`<button class="${x.id===SEMV?'':'ghost'}" data-semv="${x.id}">${x.t}</button>`).join(' ')}</span></div><div class="legend"><span><i class="c-p"></i>통과</span><span><i class="c-t"></i>시도 중</span><span><i class="c-s"></i>2번 이상 연속 미통과</span><span><i class="c-r"></i>전시학습 중</span><span>숫자 = 미통과 횟수 · 이름을 누르면 학생별 보기</span></div>
+    ${x.type==='ex'&&x.miss?`<div class="muted" style="margin-top:4px">빠진 생각: ${h(x.miss)}</div>`:''}<div class="muted" style="margin-top:4px">마지막 활동 ${fmt(s.last)}</div></button>`).join('')).join('')}</div>`:'<div class="empty">지금은 막힌 학생이 없어요.</div>'}</section>`;
+  P.grid=`<section class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="margin:0">학급 진도 격자</h2><span>${SEMS.map(x=>`<button class="${x.id===SEMV?'':'ghost'}" data-semv="${x.id}">${x.t}</button>`).join(' ')}</span></div><div class="legend"><span><i class="c-p"></i>통과</span><span><i class="c-t"></i>시도 중</span><span><i class="c-s"></i>2번 이상 연속 미통과</span><span><i class="c-r"></i>전시학습 중</span><span>숫자 = 미통과 횟수 · 이름을 누르면 학생별 보기</span></div>
   ${n?`<div class="scroll"><table class="grid"><thead><tr><th class="nm">단원 →</th>${UNITS.filter(u=>u.sem===SEMV).map(u=>`<th colspan="${byUnit(u.id).length}" title="${h(u.t)}">${u.no}</th>`).join('')}</tr><tr><th class="nm">학생</th>${SS.map((t,i)=>`<th title="${h(UID[t.u].t+' · '+t.t)}">${byUnit(t.u).indexOf(t)+1}</th>`).join('')}</tr></thead>
-  <tbody>${L.map(s=>`<tr><th class="nm" data-no="${s.no}">${s.no} ${h(s.name)} <span class="muted">${pin(s)}</span></th>${SS.map(t=>{const x=s.st[t.id];if(!x)return `<td title="${h(t.t)}"></td>`;const c=x.passed?'c-p':s.rvOpen[t.id]?'c-r':x.fails>=2?'c-s':'c-t';return `<td class="${c}" title="${h(t.t)} · 최고 ${x.best}/5 · 시도 ${x.tries}">${x.passed?'':x.fails||''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">학생이 학급 코드로 들어오면 여기에 나타나요.</div>'}</section>
-  <details class="card"><summary><b>단계·전시학습 통계</b> <span class="muted">가장 많이 막힌 단계, 전시학습 연결 현황</span></summary><div class="two"><section><h2>가장 많이 막힌 단계 <span class="muted">(${SEMV})</span></h2>${stuck.length?stuck.map(x=>`<div class="brow"><span title="${h(UID[x.t.u].t)}">${h(x.t.t)}</span><div class="bar"><i style="width:${x.fails/maxF*100}%"></i></div><span class="n">${x.fails}회 · ${x.who}명</span></div>`).join(''):'<div class="empty">아직 미통과 기록이 없어요.</div>'}<p class="muted">미통과 횟수 · 두 번 이상 시도한 학생 수</p></section>
-  <section><h2>전시학습 연결 현황</h2>${rvStat.length?rvStat.map(x=>`<div class="brow"><span>${h(x.r.gr+' '+x.r.t)}</span><div class="bar b"><i style="width:${x.to/maxR*100}%"></i></div><span class="n">${x.to}회 · 통과 ${x.ok}</span></div>`).join(''):'<div class="empty">아직 전시학습으로 연결된 학생이 없어요.</div>'}<p class="muted">연결된 횟수 · 전시학습 통과 횟수</p></section></div></details>
-  ${exSec(L)}
-  <details class="card"><summary><b>관리자: 초대 코드 바꾸기</b> <span class="muted">새 학급을 만들 때 쓰는 코드</span></summary><form id="ivf" style="max-width:420px"><label for="io">지금 초대 코드</label><input id="io" autocomplete="off"><label for="in">새 초대 코드 (6자 이상)</label><input id="in" autocomplete="off"><div class="err" id="ive"></div><button>바꾸기</button></form></details>
-  ${(()=>{const XS=examsOf(SEMV);const all=DATA.filter(e=>e.kind==='exam');
+  <tbody>${L.map(s=>`<tr><th class="nm" data-no="${s.no}">${s.no} ${h(s.name)} <span class="muted">${pin(s)}</span></th>${SS.map(t=>{const x=s.st[t.id];if(!x)return `<td title="${h(t.t)}"></td>`;const c=x.passed?'c-p':s.rvOpen[t.id]?'c-r':x.fails>=2?'c-s':'c-t';return `<td class="${c}" title="${h(t.t)} · 최고 ${x.best}/5 · 시도 ${x.tries}">${x.passed?'':x.fails||''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">학생이 학급 코드로 들어오면 여기에 나타나요.</div>'}</section>`;
+  P.stu=stuView(L,SS,pin);
+  P.ex=exSec(L);
+  P.exam=`${(()=>{const XS=examsOf(SEMV);const all=DATA.filter(e=>e.kind==='exam');
     const sum=XS.map(x=>{const ev=all.filter(e=>e.stage===x.id),who=L.filter(s=>s.ex[x.id]),ok=who.filter(s=>s.ex[x.id].passed),fs=who.map(s=>s.ex[x.id].first);const per={};x.units.forEach(u=>per[u]=[0,0]);ev.forEach(e=>Object.entries(e.detail?.per||{}).forEach(([u,v])=>{if(per[u]){per[u][0]+=v[0];per[u][1]+=v[1]}}));
       return `<div class="xsum"><b>${h(x.kind)} · ${h(x.t)}</b> <span class="muted">${x.n}문제 · ${x.pass}개 통과</span><div class="muted">응시 ${who.length}명 · 통과 ${ok.length}명${fs.length?` · 첫 응시 평균 ${(fs.reduce((a,b)=>a+b,0)/fs.length).toFixed(1)}점`:''}</div>${ev.length?x.units.map(u=>`<div class="brow"><span>${h(UID[u].t)}</span><div class="bar"><i style="width:${per[u][1]?per[u][0]/per[u][1]*100:0}%"></i></div><span class="n">${per[u][1]?Math.round(per[u][0]/per[u][1]*100):'-'}%</span></div>`).join(''):''}</div>`}).join('');
     return `<section class="card"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h2 style="margin:0">종합 시험 결과 <span class="muted">(${SEMV})</span></h2><span>${SEMS.map(x=>`<button class="${x.id===SEMV?'':'ghost'}" data-semv="${x.id}">${x.t}</button>`).join(' ')}</span></div>
     <div class="xsums">${sum}</div><p class="muted">막대는 반 전체 응시에서 단원별로 맞힌 비율이에요. 낮은 단원을 다시 짚어 주면 좋아요.</p>
     ${n?`<div class="scroll"><table class="grid xt"><thead><tr><th class="nm">학생</th>${XS.map(x=>`<th title="${h(x.t)}">${h(x.kind)}<br>${h(x.t.replace(' 종합 시험',''))}</th>`).join('')}</tr></thead><tbody>${L.map(s=>`<tr><th class="nm" data-no="${s.no}">${s.no} ${h(s.name)}</th>${XS.map(x=>{const e=s.ex[x.id];if(!e)return '<td></td>';return `<td class="${e.passed?'c-p':'c-s'}" title="첫 ${e.first}/${x.n} · 최고 ${e.best}/${x.n} · ${e.tries}회${e.weak.length?' · 약한 단원: '+h(e.weak.map(u=>UID[u]?.t).join(', ')):''}">${e.best}/${x.n}<small>${e.tries>1?` · ${e.tries}회`:''}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="muted">칸에는 최고 점수가 보여요. 마우스를 올리면 첫 점수, 응시 횟수, 약한 단원이 보여요. 초록은 통과, 빨강은 아직 미통과예요.</p>`:''}</section>`})()}
-  <section class="card"><h2>학생 질문 <span class="muted">(수학 도우미)</span></h2>${(()=>{const qs=DATA.filter(e=>e.kind==='ask').slice().reverse();const fl=qs.filter(e=>e.detail?.flag);const list=[...fl.slice(0,5),...qs.filter(e=>!e.detail?.flag).slice(0,10)];return list.length?list.map(e=>`<div class="ev" style="cursor:pointer" data-no="${e.student_no}"><time>${fmt(e.created_at)}</time><b>${e.student_no}번 ${h(e.student_name)}</b> <span class="muted">${h(e.stage==='home'?'학습 지도':stTitle(e.stage))}</span>${e.detail?.flag?' <span class="tag red">마음 살피기</span>':''}${e.detail?.off?' <span class="tag amber">수학 밖 질문</span>':''}<div class="quote">Q. ${h(e.detail?.q)}\nA. ${h(DG.fix(e.detail?.a,e.detail?.dg).a)}</div>${(fx=>fx.dg?`<div class="dgmini">${DG.spec(fx.dg)}</div>`:'')(DG.fix(e.detail?.a,e.detail?.dg))}</div>`).join(''):'<div class="empty">아직 질문이 없어요.</div>'})()}<p class="muted">"마음 살피기"는 학생이 힘들다는 이야기를 했을 수 있다는 표시예요. 꼭 직접 살펴봐 주세요.</p></section>
-  `;
+    <p class="muted">칸에는 최고 점수가 보여요. 마우스를 올리면 첫 점수, 응시 횟수, 약한 단원이 보여요. 초록은 통과, 빨강은 아직 미통과예요.</p>`:''}</section>`})()}`;
+  P.ask=`<section class="card"><h2>학생 질문 <span class="muted">(수학 도우미)</span></h2>${(()=>{const qs=DATA.filter(e=>e.kind==='ask').slice().reverse();const fl=qs.filter(e=>e.detail?.flag);const list=[...fl.slice(0,5),...qs.filter(e=>!e.detail?.flag).slice(0,10)];return list.length?list.map(e=>`<div class="ev" style="cursor:pointer" data-no="${e.student_no}"><time>${fmt(e.created_at)}</time><b>${e.student_no}번 ${h(e.student_name)}</b> <span class="muted">${h(e.stage==='home'?'학습 지도':stTitle(e.stage))}</span>${e.detail?.flag?' <span class="tag red">마음 살피기</span>':''}${e.detail?.off?' <span class="tag amber">수학 밖 질문</span>':''}<div class="quote">Q. ${h(e.detail?.q)}\nA. ${h(DG.fix(e.detail?.a,e.detail?.dg).a)}</div>${(fx=>fx.dg?`<div class="dgmini">${DG.spec(fx.dg)}</div>`:'')(DG.fix(e.detail?.a,e.detail?.dg))}</div>`).join(''):'<div class="empty">아직 질문이 없어요.</div>'})()}<p class="muted">"마음 살피기"는 학생이 힘들다는 이야기를 했을 수 있다는 표시예요. 꼭 직접 살펴봐 주세요.</p></section>`;
+  P.stat=`${semRow}
+  <section class="card"><div class="two"><section><h2>가장 많이 막힌 단계 <span class="muted">(${SEMV})</span></h2>${stuck.length?stuck.map(x=>`<div class="brow"><span title="${h(UID[x.t.u].t)}">${h(x.t.t)}</span><div class="bar"><i style="width:${x.fails/maxF*100}%"></i></div><span class="n">${x.fails}회 · ${x.who}명</span></div>`).join(''):'<div class="empty">아직 미통과 기록이 없어요.</div>'}<p class="muted">미통과 횟수 · 두 번 이상 시도한 학생 수</p></section>
+  <section><h2>전시학습 연결 현황</h2>${rvStat.length?rvStat.map(x=>`<div class="brow"><span>${h(x.r.gr+' '+x.r.t)}</span><div class="bar b"><i style="width:${x.to/maxR*100}%"></i></div><span class="n">${x.to}회 · 통과 ${x.ok}</span></div>`).join(''):'<div class="empty">아직 전시학습으로 연결된 학생이 없어요.</div>'}<p class="muted">연결된 횟수 · 전시학습 통과 횟수</p></section></div></section>`;
+  P.set=`<div class="card" style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center"><span><span class="muted">학생 주소</span> <b>${h(studentURL())}</b></span><span><span class="muted">학급 코드</span> <b style="font-size:20px;letter-spacing:.05em">${h(A.cls)}</b></span><button class="ghost" id="cpy">학생 안내 복사</button><span class="muted" id="cpm"></span></div>
+  <section class="card"><h2>관리자: 초대 코드 바꾸기 <span class="muted">새 학급을 만들 때 쓰는 코드</span></h2><form id="ivf" style="max-width:420px"><label for="io">지금 초대 코드</label><input id="io" autocomplete="off"><label for="in">새 초대 코드 (6자 이상)</label><input id="in" autocomplete="off"><div class="err" id="ive"></div><button>바꾸기</button></form></section>`;
+  app.innerHTML=`<div class="dshell">${NAV}<div class="dmain">${TOP}${P[PAGE]}</div></div>`;
   NEWCLS=false;
   bindTop();
-  document.getElementById('cpy').onclick=async()=>{const t=`[5-1 수학 공부 하네스]\n주소: ${studentURL()}\n학급 코드: ${A.cls}\n번호와 이름(또는 별명)을 넣고 시작해요.`;try{await navigator.clipboard.writeText(t);document.getElementById('cpm').textContent='복사했어요.'}catch(e){document.getElementById('cpm').textContent='복사가 막혔어요. 주소와 코드를 직접 알려 주세요.'}};
-  document.getElementById('ivf').onsubmit=async e=>{e.preventDefault();const o=document.getElementById('io').value.trim(),nw=document.getElementById('in').value.trim(),m=document.getElementById('ive');if(nw.length<6){m.textContent='새 초대 코드는 6자 이상이어야 해요.';return}try{await call('mh_change_invite',{p_old:o,p_new:nw});m.style.color='var(--ok)';m.textContent='초대 코드를 바꿨어요.'}catch(err){m.style.color='';m.textContent=/invite/.test(err.message)?'지금 초대 코드가 맞지 않아요.':'서버에 연결할 수 없어요.'}};
-  bindEx(L);
-  app.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.no;MODE='stu';EVF='all';SEMV=lastSem(SEL);keepV();view();try{window.scrollTo(0,0)}catch(e){}});
+  if(PAGE==='stu')bindStu();
+  else{
+  const cb=document.getElementById('cpy');if(cb)cb.onclick=async()=>{const t=`[5-1 수학 공부 하네스]\n주소: ${studentURL()}\n학급 코드: ${A.cls}\n번호와 이름(또는 별명)을 넣고 시작해요.`;try{await navigator.clipboard.writeText(t);document.getElementById('cpm').textContent='복사했어요.'}catch(e){document.getElementById('cpm').textContent='복사가 막혔어요. 주소와 코드를 직접 알려 주세요.'}};
+  const ivf=document.getElementById('ivf');if(ivf)ivf.onsubmit=async e=>{e.preventDefault();const o=document.getElementById('io').value.trim(),nw=document.getElementById('in').value.trim(),m=document.getElementById('ive');if(nw.length<6){m.textContent='새 초대 코드는 6자 이상이어야 해요.';return}try{await call('mh_change_invite',{p_old:o,p_new:nw});m.style.color='var(--ok)';m.textContent='초대 코드를 바꿨어요.'}catch(err){m.style.color='';m.textContent=/invite/.test(err.message)?'지금 초대 코드가 맞지 않아요.':'서버에 연결할 수 없어요.'}};
+  if(PAGE==='ex')bindEx(L);
+  app.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.no;EVF='all';SEMV=lastSem(SEL);go('stu')});
+  }
 }
 /* 활동 한 줄 */
 const evLine=e=>{const t=stTitle(e.stage);
