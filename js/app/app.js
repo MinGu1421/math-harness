@@ -18,6 +18,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const FOP='(?:\\d+|\\([0-9×÷+−xX*\\s-]+\\))';
 const opTxt=o=>o.replace(/^\(|\)$/g,'').replace(/[xX*]/g,'×').replace(/-/g,'−').replace(/\s+/g,'');
 const frText=t=>t.replace(new RegExp(`(\\d+)(과|와) (${FOP})\\/(${FOP})`,'g'),(m,w,j,n,d)=>`${w}${fr(opTxt(n),opTxt(d))}`).replace(new RegExp(`(${FOP})\\/(${FOP})`,'g'),(m,n,d)=>fr(opTxt(n),opTxt(d)));
+/* 설명 피드백: 무엇이 빠졌는지(확인 기준별 ✓/○)와 어떻게 고칠지(할 일)를 구체적으로 */
+const ISSUE_MSG={wrong_math:'설명이나 계산 중에 틀린 곳이 있어요. 내가 쓴 식을 한 줄씩 다시 계산해 보세요.',wrong_example:'예시 계산이 맞는지 다시 확인해 보세요. 식과 답이 서로 맞아야 해요.',no_example:'직접 고른 수로 계산하는 숫자 예시를 하나 넣어 주세요.',off_topic:'이 차시 내용(개념 카드의 주제)에 맞게 다시 써 주세요.'};
+const todoOf=x=>x[2]||(x===DIG?'직접 고른 수로 계산해 보는 숫자 예시를 한 줄 넣어 보세요.':`"${x[1].replace(/<[^>]+>/g,'')}" 이 물음에 대한 답을 내 말로 한 문장 더 써 보세요.`);
+function explainFb(sid,text,ai){const s=SID[sid],r=checkExplain(sid,text),miss=r.miss||[];
+  const items=s.rub.map(x=>({q:x[1],ok:!miss.includes(x),todo:todoOf(x)}));
+  return{lead:ai&&ai.question?ai.question:(miss[0]||[0,'설명에서 빠진 생각이 있어요.'])[1],issue:ai&&ISSUE_MSG[ai.issue]||'',items}}
+const fbHtml=fb=>{const todo=fb.items.filter(i=>!i.ok);return `<div class="redpen"><b>선생님 질문:</b> ${fb.lead}${fb.issue?`<div style="margin-top:6px">${fb.issue}</div>`:''}
+  ${todo.length?`<div style="margin-top:8px"><b>이렇게 고쳐 보세요</b><ol style="margin:4px 0 0;padding-left:1.4em">${todo.map(i=>`<li>${i.todo}</li>`).join('')}</ol></div>`:''}
+  <div style="margin-top:8px;font-size:.92em"><b>확인 기준</b> ${fb.items.map(i=>`<div>${i.ok?'✓':'○'} ${i.q}${i.ok?' <span class="muted">(설명에 있어요)</span>':''}</div>`).join('')}</div></div>`};
 const isRow=l=>/^\s*\|.*\|\s*$/.test(l);
 /* 공약수로 나누기(ㄴ 나눗셈) 줄: '2 ) 18 30' 줄들 + 바로 다음 '3 5'(남은 몫) 줄 */
 const LADR=/^\s*(\d{1,4})\s*\)\s*(\d{1,6}(?:\s+\d{1,6}){1,2})\s*$/,LADE=/^\s*(\d{1,6}(?:\s+\d{1,6}){1,2})\s*$/;
@@ -204,12 +213,12 @@ function learn(){
   <div class="star"><b>★ 선생님 강조</b><br>${s.star}</div>
   <p class="muted">이제 이 내용을 보지 않고, 친구에게 가르쳐 주듯 내 말로 설명해 볼 거예요.</p>
   <div class="row"><button id="go">내 말로 설명하러 가기</button></div></div></div>`;
-  bindBack();document.getElementById('go').onclick=()=>{V.view='explain';V.miss=null;render()};
+  bindBack();document.getElementById('go').onclick=()=>{V.view='explain';V.miss=null;V.fb=null;render()};
 }
 function explain(){
   const s=SID[V.sid],st=ss(V.sid);
   const ask=V.back?`<div class="good"><b>전시학습 통과!</b> 이제 예전에 배운 내용을 떠올리며 설명을 다시 써 봐요.</div>`:V.retry?`<div class="redpen">틀린 문제를 떠올리며 설명을 고쳐 보세요.</div>`:'';
-  const q=V.miss&&V.miss.length?`<div class="redpen">선생님 질문: ${V.miss[0][1]}</div>`:'';
+  const q=V.fb?fbHtml(V.fb):V.miss&&V.miss.length?`<div class="redpen">선생님 질문: ${V.miss[0][1]}</div>`:'';
   app.innerHTML=`<div class="narrow">${back()}${stepPills(1)}<div class="sheet">${crumb(V.sid)}<h2>내 말로 설명하기</h2>
   <p>"${s.t}"을(를) 친구에게 알려 주듯 써 보세요. <span class="muted">숫자 예시도 하나 넣어요.</span></p>
   <p class="muted">개념 카드는 보지 않고 내 기억으로 써요. 붙여넣기는 할 수 없어요.</p>
@@ -284,7 +293,7 @@ function explain(){
     const r=checkExplain(V.sid,tx.value),er=document.getElementById('er'),btn=document.getElementById('chk');
     if(r.short){er.textContent='조금 더 자세히 써 주세요. (띄어쓰기 빼고 20자 이상)';return}
     st.tries++;save();
-    if(!/\d/.test(tx.value)){send('explain',V.sid,null,null,false,{tries:st.tries,missing:DIG[1],text:tx.value.slice(0,600)});V.miss=[DIG];render();return}
+    if(!/\d/.test(tx.value)){send('explain',V.sid,null,null,false,{tries:st.tries,missing:DIG[1],text:tx.value.slice(0,600)});V.miss=[DIG];V.fb=explainFb(V.sid,tx.value,null);V.fb.lead=DIG[1];render();return}
     btn.disabled=true;er.textContent='선생님 AI가 설명을 읽고 있어요…';
     let ai=null;
     try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
@@ -294,8 +303,8 @@ function explain(){
     if(ai){
       if(ai.pass)return pass(ai);
       const q=ai.question||'설명에서 빠진 생각이 있어요. 개념을 다시 떠올려 볼까요?';
-      send('explain',V.sid,null,null,false,{tries:st.tries,ai:true,issue:ai.issue,missing:q,text:tx.value.slice(0,600)});V.miss=[[null,q]];render();return}
-    if(r.miss.length){send('explain',V.sid,null,null,false,{tries:st.tries,missing:r.miss[0][1],text:tx.value.slice(0,600)});V.miss=r.miss;render();return}
+      send('explain',V.sid,null,null,false,{tries:st.tries,ai:true,issue:ai.issue,missing:q,text:tx.value.slice(0,600)});V.miss=[[null,q]];V.fb=explainFb(V.sid,tx.value,ai);render();return}
+    if(r.miss.length){send('explain',V.sid,null,null,false,{tries:st.tries,missing:r.miss[0][1],text:tx.value.slice(0,600)});V.miss=r.miss;V.fb=explainFb(V.sid,tx.value,null);render();return}
     pass(null);
   };
   const pk=document.getElementById('peek');if(pk)pk.onclick=()=>{st.helped=true;st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:true,text:tx.value.slice(0,600)});
