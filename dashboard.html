@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261209i">
-<link rel="stylesheet" href="css/theme.css?v=20261209i">
+<link rel="stylesheet" href="css/dashboard.css?v=20261209j">
+<link rel="stylesheet" href="css/theme.css?v=20261209j">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261209i"></script>
-<script src="js/lib/dg.js?v=20261209i"></script><script src="js/lib/dg2.js?v=20261209i"></script><script src="js/content/c1.js?v=20261209i"></script><script src="js/content/c2.js?v=20261209i"></script><script src="js/content/c3.js?v=20261209i"></script><script src="js/content/c4.js?v=20261209i"></script><script src="js/content/c5.js?v=20261209i"></script><script src="js/content/c6.js?v=20261209i"></script><script src="js/content/c7.js?v=20261209i"></script><script src="js/content/c8.js?v=20261209i"></script><script src="js/content/c9.js?v=20261209i"></script><script src="js/content/c10.js?v=20261209i"></script><script src="js/content/c11.js?v=20261209i"></script><script src="js/content/c12.js?v=20261209i"></script><script src="js/content/c13.js?v=20261209i"></script><script src="js/content/c14.js?v=20261209i"></script><script src="js/content/c15.js?v=20261209i"></script><script src="js/content/c16.js?v=20261209i"></script><script src="js/content/c17.js?v=20261209i"></script><script src="js/content/c18.js?v=20261209i"></script><script src="js/content/c19.js?v=20261209i"></script><script src="js/content/c20.js?v=20261209i"></script><script src="js/content/c21.js?v=20261209i"></script><script src="js/content/c22.js?v=20261209i"></script>
-<script src="js/content/c23.js?v=20261209i"></script>
-<script src="js/content/c24.js?v=20261209i"></script>
-<script src="js/content/c25.js?v=20261209i"></script>
-<script src="js/content/c26.js?v=20261209i"></script>
-<script src="js/content/c27.js?v=20261209i"></script>
+<script src="js/lib/config.js?v=20261209j"></script>
+<script src="js/lib/dg.js?v=20261209j"></script><script src="js/lib/dg2.js?v=20261209j"></script><script src="js/content/c1.js?v=20261209j"></script><script src="js/content/c2.js?v=20261209j"></script><script src="js/content/c3.js?v=20261209j"></script><script src="js/content/c4.js?v=20261209j"></script><script src="js/content/c5.js?v=20261209j"></script><script src="js/content/c6.js?v=20261209j"></script><script src="js/content/c7.js?v=20261209j"></script><script src="js/content/c8.js?v=20261209j"></script><script src="js/content/c9.js?v=20261209j"></script><script src="js/content/c10.js?v=20261209j"></script><script src="js/content/c11.js?v=20261209j"></script><script src="js/content/c12.js?v=20261209j"></script><script src="js/content/c13.js?v=20261209j"></script><script src="js/content/c14.js?v=20261209j"></script><script src="js/content/c15.js?v=20261209j"></script><script src="js/content/c16.js?v=20261209j"></script><script src="js/content/c17.js?v=20261209j"></script><script src="js/content/c18.js?v=20261209j"></script><script src="js/content/c19.js?v=20261209j"></script><script src="js/content/c20.js?v=20261209j"></script><script src="js/content/c21.js?v=20261209j"></script><script src="js/content/c22.js?v=20261209j"></script>
+<script src="js/content/c23.js?v=20261209j"></script>
+<script src="js/content/c24.js?v=20261209j"></script>
+<script src="js/content/c25.js?v=20261209j"></script>
+<script src="js/content/c26.js?v=20261209j"></script>
+<script src="js/content/c27.js?v=20261209j"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -36,7 +36,13 @@ const go=p=>{PAGE=p;keepV();try{history.replaceState(null,'','#'+p)}catch(e){}vi
 const EXV={sid:null,f:'all',all:false,anon:false,q:''};
 const fmt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 /* 학생 설명 속 '| 가 | 나 |' 줄은 표로 보여 줘요 */
-const hx=(t,f=h)=>{const out=[];let buf=[];const td='border:1px solid var(--line);padding:3px 10px;text-align:center';const flush=()=>{if(buf.length){out.push('<table style="border-collapse:collapse;margin:4px 0">'+buf.map(r=>'<tr>'+r.map(c=>`<td style="${td}">${h(c.trim())}</td>`).join('')+'</tr>').join('')+'</table>');buf=[]}};for(const l of String(t??'').split('\n')){if(/^\s*\|.*\|\s*$/.test(l))buf.push(l.trim().slice(1,-1).split('|'));else{flush();out.push(f(l))}}flush();return out.join('\n').replace(/\n(<table)/g,'$1').replace(/(<\/table>)\n/g,'$1')};
+const hx=(t,f=h)=>{const out=[];let buf=[],lad=[];const td='border:1px solid var(--line);padding:3px 10px;text-align:center',bl='2px solid currentColor';
+  const flush=()=>{if(buf.length){out.push('<table style="border-collapse:collapse;margin:4px 0">'+buf.map(r=>'<tr>'+r.map(c=>`<td style="${td}">${h(c.trim())}</td>`).join('')+'</tr>').join('')+'</table>');buf=[]}};
+  const flushL=last=>{if(lad.length){out.push(`<table style="border-collapse:collapse;margin:4px 0">${lad.map(([d,v])=>`<tr><td style="padding:2px 6px;text-align:right">${h(d)}</td>${v.map((x,i)=>`<td style="padding:2px 12px;text-align:center;border-bottom:${bl}${i===0?';border-left:'+bl:''}">${h(x)}</td>`).join('')}</tr>`).join('')}${last?`<tr><td></td>${last.map(x=>`<td style="padding:2px 12px;text-align:center">${h(x)}</td>`).join('')}</tr>`:''}</table>`);lad=[]}};
+  for(const l of String(t??'').split('\n')){const m=l.match(/^\s*(\d{1,4})\s*\)\s*(\d{1,6}(?:\s+\d{1,6}){1,2})\s*$/);if(m){flush();lad.push([m[1],m[2].trim().split(/\s+/)]);continue}
+    if(lad.length){const e=l.match(/^\s*(\d{1,6}(?:\s+\d{1,6}){1,2})\s*$/);if(e&&e[1].trim().split(/\s+/).length===lad[0][1].length){flushL(e[1].trim().split(/\s+/));continue}flushL(null)}
+    if(/^\s*\|.*\|\s*$/.test(l))buf.push(l.trim().slice(1,-1).split('|'));else{flush();out.push(f(l))}}
+  flush();flushL(null);return out.join('\n').replace(/\n(<table)/g,'$1').replace(/(<\/table>)\n/g,'$1')};
 const stTitle=id=>XID[id]?`${XID[id].sem} ${XID[id].t}`:SID[id]?SID[id].t:RID[id]?`전시 ${RID[id].gr} ${RID[id].t}`:id;
 
 function loginView(msg){
