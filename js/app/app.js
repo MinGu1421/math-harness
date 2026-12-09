@@ -44,8 +44,12 @@ const plain=h=>String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?
 /* ---------- 서버 ---------- */
 const api=async(fn,body)=>{const r=await fetch(`${MH_CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('HTTP '+r.status))}const t=await r.text();return t?JSON.parse(t):null};
 let flushing=false;
+// 우리반 마을 포인트: mh_submit2가 끝난 뒤에만 부르고, 실패해도 진행을 막지 않아요(포인트 계산은 서버가 해요)
+const AWARD_KINDS=['quiz','review','exam'];
+function award(w,e){try{api('cv_harness_award',{p_class:w.cls,p_no:w.no,p_pin:w.pin,p_kind:e.kind,p_stage:e.stage}).then(r=>{const n=+(r&&r.awarded)||0;if(n>0)pointToast(n)}).catch(x=>console.warn('cv_harness_award',x&&x.message))}catch(x){console.warn('cv_harness_award',x)}}
+function pointToast(n){try{const d=document.createElement('div');d.className='ptoast';d.setAttribute('role','status');d.textContent='+'+n+'P';d.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;padding:8px 18px;border-radius:999px;background:var(--pk);color:var(--ink);font-weight:700;font-size:18px;box-shadow:0 3px 0 var(--pksh);transition:opacity .4s;pointer-events:none';document.body.appendChild(d);setTimeout(()=>{d.style.opacity='0'},1800);setTimeout(()=>d.remove(),2300)}catch(x){}}
 async function flush(){if(PREVIEW||flushing||!S.q.length||!S.cls)return;flushing=true;
-  try{while(S.q.length){const e=S.q[0],w=e.who||{cls:S.cls,no:S.no,pin:S.pin,name:S.name};await api('mh_submit2',{p_class:w.cls,p_no:w.no,p_pin:w.pin,p_name:w.name,p_kind:e.kind,p_stage:e.stage,p_score:e.score,p_total:e.total,p_passed:e.passed,p_detail:e.detail});S.q.shift();S.pinBad=false;save()}}
+  try{while(S.q.length){const e=S.q[0],w=e.who||{cls:S.cls,no:S.no,pin:S.pin,name:S.name};await api('mh_submit2',{p_class:w.cls,p_no:w.no,p_pin:w.pin,p_name:w.name,p_kind:e.kind,p_stage:e.stage,p_score:e.score,p_total:e.total,p_passed:e.passed,p_detail:e.detail});if(e.passed===true&&AWARD_KINDS.includes(e.kind))award(w,e);S.q.shift();S.pinBad=false;save()}}
   catch(e){if(/wrong pin/.test(e.message)){S.pinBad=true;save()}}finally{flushing=false;syncBadge()}}
 function send(kind,stage,score,total,passed,detail){if(PREVIEW)return;S.q.push({who:{cls:S.cls,no:S.no,pin:S.pin,name:S.name},kind,stage,score:score??null,total:total??null,passed:passed??null,detail:detail||{}});if(S.q.length>300)S.q=S.q.slice(-300);save();flush()}
 function syncBadge(){const el=document.getElementById('sync');if(!el)return;el.className='sync'+(S.q.length?' warn':'');el.textContent=S.pinBad&&S.q.length?'비밀번호가 바뀌었어요. 이름 옆 "바꾸기"를 눌러 다시 들어와 주세요.':S.q.length?`선생님께 보낼 기록 ${S.q.length}건 대기 중 (인터넷이 연결되면 자동 전송)`:'기록이 선생님께 저장됐어요'}
@@ -295,7 +299,7 @@ function explain(){
     const r=checkExplain(V.sid,tx.value),er=document.getElementById('er'),btn=document.getElementById('chk');
     if(r.short){er.textContent='조금 더 자세히 써 주세요. (띄어쓰기 빼고 20자 이상)';return}
     st.tries++;save();
-    if(!/\d/.test(tx.value)){send('explain',V.sid,null,null,false,{tries:st.tries,missing:DIG[1],text:tx.value.slice(0,600)});V.miss=[DIG];V.fb=explainFb(V.sid,tx.value,null);V.fb.lead=DIG[1];render();return}
+    if(!/\d/.test(tx.value)){send('explain',V.sid,null,null,false,{tries:st.tries,missing:DIG[1],chk:explainFb(V.sid,tx.value,null).items.map(i=>i.ok?1:0),text:tx.value.slice(0,600)});V.miss=[DIG];V.fb=explainFb(V.sid,tx.value,null);V.fb.lead=DIG[1];render();return}
     btn.disabled=true;er.textContent='선생님 AI가 설명을 읽고 있어요…';
     let ai=null;
     try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
@@ -305,8 +309,8 @@ function explain(){
     if(ai){
       if(ai.pass)return pass(ai);
       const q=ai.question||'설명에서 빠진 생각이 있어요. 개념을 다시 떠올려 볼까요?';
-      send('explain',V.sid,null,null,false,{tries:st.tries,ai:true,issue:ai.issue,missing:q,fix:ai.fix||'',todo:ai.todo||'',text:tx.value.slice(0,600)});V.miss=[[null,q]];V.fb=explainFb(V.sid,tx.value,ai);render();return}
-    if(r.miss.length){send('explain',V.sid,null,null,false,{tries:st.tries,missing:r.miss[0][1],text:tx.value.slice(0,600)});V.miss=r.miss;V.fb=explainFb(V.sid,tx.value,null);render();return}
+      send('explain',V.sid,null,null,false,{tries:st.tries,ai:true,issue:ai.issue,missing:q,fix:ai.fix||'',todo:ai.todo||'',chk:explainFb(V.sid,tx.value,ai).items.map(i=>i.ok?1:0),text:tx.value.slice(0,600)});V.miss=[[null,q]];V.fb=explainFb(V.sid,tx.value,ai);render();return}
+    if(r.miss.length){send('explain',V.sid,null,null,false,{tries:st.tries,missing:r.miss[0][1],chk:explainFb(V.sid,tx.value,null).items.map(i=>i.ok?1:0),text:tx.value.slice(0,600)});V.miss=r.miss;V.fb=explainFb(V.sid,tx.value,null);render();return}
     pass(null);
   };
   const pk=document.getElementById('peek');if(pk)pk.onclick=()=>{st.helped=true;st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:true,text:tx.value.slice(0,600)});
