@@ -22,10 +22,12 @@ const frText=t=>t.replace(new RegExp(`(\\d+)(과|와) (${FOP})\\/(${FOP})`,'g'),
 const ISSUE_MSG={wrong_math:'설명이나 계산 중에 틀린 곳이 있어요. 내가 쓴 식을 한 줄씩 다시 계산해 보세요.',wrong_example:'예시 계산이 맞는지 다시 확인해 보세요. 식과 답이 서로 맞아야 해요.',no_example:'직접 고른 수로 계산하는 숫자 예시를 하나 넣어 주세요.',off_topic:'이 차시 내용(개념 카드의 주제)에 맞게 다시 써 주세요.'};
 const todoOf=x=>x[2]||(x===DIG?'직접 고른 수로 계산해 보는 숫자 예시를 한 줄 넣어 보세요.':`"${x[1].replace(/<[^>]+>/g,'')}" 이 물음에 대한 답을 내 말로 한 문장 더 써 보세요.`);
 function explainFb(sid,text,ai){const s=SID[sid],r=checkExplain(sid,text),miss=r.miss||[];
-  const items=s.rub.map(x=>({q:x[1],ok:!miss.includes(x),todo:todoOf(x)}));
-  return{lead:ai&&ai.question?ai.question:(miss[0]||[0,'설명에서 빠진 생각이 있어요.'])[1],issue:ai&&ISSUE_MSG[ai.issue]||'',items}}
-const fbHtml=fb=>{const todo=fb.items.filter(i=>!i.ok);return `<div class="redpen"><b>선생님 질문:</b> ${fb.lead}${fb.issue?`<div style="margin-top:6px">${fb.issue}</div>`:''}
-  ${todo.length?`<div style="margin-top:8px"><b>이렇게 고쳐 보세요</b><ol style="margin:4px 0 0;padding-left:1.4em">${todo.map(i=>`<li>${i.todo}</li>`).join('')}</ol></div>`:''}
+  /* AI가 기준별 확인(checks)을 주면 그것을, 아니면 낱말 확인 결과를 써요. 숫자 예시 기준은 늘 낱말 확인 */
+  const ideas=s.rub.filter(x=>x!==DIG),ac=ai&&Array.isArray(ai.checks)&&ai.checks.length===ideas.length?ai.checks:null;
+  const items=s.rub.map(x=>({q:x[1],ok:x!==DIG&&ac?!!ac[ideas.indexOf(x)]:!miss.includes(x),todo:todoOf(x)}));
+  return{lead:ai&&ai.question?ai.question:(miss[0]||[0,'설명에서 빠진 생각이 있어요.'])[1],fix:ai&&ai.fix||'',aiTodo:ai&&ai.todo||'',issue:ai&&!ai.fix&&ISSUE_MSG[ai.issue]||'',items}}
+const fbHtml=fb=>{const todo=[...(fb.aiTodo?[esc(fb.aiTodo)]:[]),...fb.items.filter(i=>!i.ok).map(i=>i.todo)].slice(0,4);return `<div class="redpen"><b>선생님 질문:</b> ${esc(fb.lead)}${fb.fix?`<div style="margin-top:6px"><b>빠지거나 틀린 곳:</b> ${esc(fb.fix)}</div>`:''}${fb.issue?`<div style="margin-top:6px">${fb.issue}</div>`:''}
+  ${todo.length?`<div style="margin-top:8px"><b>이렇게 고쳐 보세요</b><ol style="margin:4px 0 0;padding-left:1.4em">${todo.map(t=>`<li>${t}</li>`).join('')}</ol></div>`:''}
   <div style="margin-top:8px;font-size:.92em"><b>확인 기준</b> ${fb.items.map(i=>`<div>${i.ok?'✓':'○'} ${i.q}${i.ok?' <span class="muted">(설명에 있어요)</span>':''}</div>`).join('')}</div></div>`};
 const isRow=l=>/^\s*\|.*\|\s*$/.test(l);
 /* 공약수로 나누기(ㄴ 나눗셈) 줄: '2 ) 18 30' 줄들 + 바로 다음 '3 5'(남은 몫) 줄 */
@@ -303,7 +305,7 @@ function explain(){
     if(ai){
       if(ai.pass)return pass(ai);
       const q=ai.question||'설명에서 빠진 생각이 있어요. 개념을 다시 떠올려 볼까요?';
-      send('explain',V.sid,null,null,false,{tries:st.tries,ai:true,issue:ai.issue,missing:q,text:tx.value.slice(0,600)});V.miss=[[null,q]];V.fb=explainFb(V.sid,tx.value,ai);render();return}
+      send('explain',V.sid,null,null,false,{tries:st.tries,ai:true,issue:ai.issue,missing:q,fix:ai.fix||'',todo:ai.todo||'',text:tx.value.slice(0,600)});V.miss=[[null,q]];V.fb=explainFb(V.sid,tx.value,ai);render();return}
     if(r.miss.length){send('explain',V.sid,null,null,false,{tries:st.tries,missing:r.miss[0][1],text:tx.value.slice(0,600)});V.miss=r.miss;V.fb=explainFb(V.sid,tx.value,null);render();return}
     pass(null);
   };
