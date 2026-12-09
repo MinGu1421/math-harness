@@ -17,7 +17,7 @@ const jb27=n=>/[013678]$/.test(String(n));const eul=n=>`${n}${jb27(n)?'을':'를
 const uniq3=(c,...w)=>[c,...w.filter((v,i,arr)=>v!==c&&arr.indexOf(v)===i)];
 
 ST.push(
-{id:'d5',u:'U2S',c:'심화 1',t:'최대공약수를 구하는 여러 방법',slides:[],
+{id:'d5',u:'U2S',c:'심화 1',t:'최대공약수를 구하는 여러 방법',slides:[1,2,3,4,5].map(n=>`media/d5/${n}.webp`),slides:[],
  card:`<p><b>방법 1. 여러 수의 곱으로 나타내기</b><br>18 = 2 × 3 × 3, &nbsp;30 = 2 × 3 × 5<br>두 식에 <span class="hl">공통으로 들어 있는 곱</span> 2 × 3 = <b>6</b>이 최대공약수예요.</p>
  <p><b>방법 2. 공약수로 나누기</b><br>18과 30을 1 말고는 공약수가 없을 때까지 공약수로 나누어요.</p>${ladT(18,30)}
  <p>왼쪽에 <span class="hl">나눈 수를 모두 곱하면</span> 2 × 3 = <b>6</b>이 최대공약수예요.</p>`,
@@ -29,7 +29,7 @@ ST.push(
   ()=>{const{G,a,b}=gxy();return N(`${wa(a)} ${eul(b)} 여러 수의 곱으로 나타내거나 공약수로 나누어 최대공약수를 구해 보세요.`,G,`${a} = ${xj(pfac(a))}, ${b} = ${xj(pfac(b))} → 공통인 ${xj(pfac(G))} = ${G}`)},
   ()=>{const{G,x,y,a,b}=gxy();return M(`${a} = ${xj(pfac(a))}, &nbsp;${b} = ${xj(pfac(b))}일 때 최대공약수를 구하는 식은?`,uniq3(xj(pfac(G)),xj([...pfac(G),...pfac(x),...pfac(y)].sort((p,q)=>p-q)),xj([...pfac(x),...pfac(y)].sort((p,q)=>p-q))),'두 식에 공통으로 들어 있는 수만 곱해요.')}]},
 
-{id:'d6',u:'U2S',c:'심화 2',t:'최소공배수를 구하는 여러 방법',slides:[],
+{id:'d6',u:'U2S',c:'심화 2',t:'최소공배수를 구하는 여러 방법',slides:[1,2,3,4,5].map(n=>`media/d6/${n}.webp`),slides:[],
  card:`<p><b>방법 1. 여러 수의 곱으로 나타내기</b><br>18 = 2 × 3 × 3, &nbsp;30 = 2 × 3 × 5<br><span class="hl">공통으로 들어 있는 2 × 3은 한 번만</span> 곱하고, <span class="hl">공통이 아닌 남은 수</span> 3과 5를 곱해요.<br>2 × 3 × 3 × 5 = <b>90</b></p>
  <p><b>방법 2. 공약수로 나누기</b><br>1 말고는 공약수가 없을 때까지 공약수로 나누어요.</p>${ladT(18,30)}
  <p>왼쪽에 <span class="hl">나눈 수</span> 2, 3과 아래에 <span class="hl">남은 몫</span> 3, 5를 모두 곱하면 2 × 3 × 3 × 5 = <b>90</b>이 최소공배수예요.</p>`,
@@ -41,7 +41,7 @@ ST.push(
   ()=>{const{a,b,L}=gxy();return N(`${wa(a)} ${eul(b)} 여러 수의 곱으로 나타내거나 공약수로 나누어 최소공배수를 구해 보세요.`,L,`${a} = ${xj(pfac(a))}, ${b} = ${xj(pfac(b))} → ${xj(pfac(L))} = ${L}`)},
   ()=>{const{G,x,y,a,b}=gxy();return M(`${a} = ${xj(pfac(a))}, &nbsp;${b} = ${xj(pfac(b))}일 때 최소공배수를 구하는 식은?`,uniq3(xj([...pfac(G),...pfac(x),...pfac(y)].sort((p,q)=>p-q)),xj(pfac(G)),xj([...pfac(a),...pfac(b)].sort((p,q)=>p-q))),'공통인 수는 한 번만 곱하고, 남은 수는 모두 곱해요.')}]},
 
-{id:'d7',u:'U2S',c:'심화 3',t:'최대공약수와 최소공배수의 활용',slides:[],
+{id:'d7',u:'U2S',c:'심화 3',t:'최대공약수와 최소공배수의 활용',slides:[1,2,3,4,5].map(n=>`media/d7/${n}.webp`),slides:[],
  card:`<p>문제를 읽고 <span class="hl">무엇을 구하는지</span> 먼저 정해요.</p>
  <p><b>최대공약수</b>: 남김없이 똑같이 나누어 주기, 가장 큰 정사각형으로 자르기, 똑같이 묶기</p>
  <p><b>최소공배수</b>: 동시에 출발하기, 다시 만나는 날, 늘어놓아 가장 작은 정사각형 만들기</p>
