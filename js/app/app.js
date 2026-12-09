@@ -295,7 +295,7 @@ function explain(){
     const r=checkExplain(V.sid,tx.value),er=document.getElementById('er'),btn=document.getElementById('chk');
     if(r.short){er.textContent='조금 더 자세히 써 주세요. (띄어쓰기 빼고 20자 이상)';return}
     st.tries++;save();
-    if(!/\d/.test(tx.value)){send('explain',V.sid,null,null,false,{tries:st.tries,missing:DIG[1],text:tx.value.slice(0,600)});V.miss=[DIG];V.fb=explainFb(V.sid,tx.value,null);V.fb.lead=DIG[1];render();return}
+    if(!/\d/.test(tx.value)){send('explain',V.sid,null,null,false,{tries:st.tries,missing:DIG[1],chk:explainFb(V.sid,tx.value,null).items.map(i=>i.ok?1:0),text:tx.value.slice(0,600)});V.miss=[DIG];V.fb=explainFb(V.sid,tx.value,null);V.fb.lead=DIG[1];render();return}
     btn.disabled=true;er.textContent='선생님 AI가 설명을 읽고 있어요…';
     let ai=null;
     try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
@@ -305,8 +305,8 @@ function explain(){
     if(ai){
       if(ai.pass)return pass(ai);
       const q=ai.question||'설명에서 빠진 생각이 있어요. 개념을 다시 떠올려 볼까요?';
-      send('explain',V.sid,null,null,false,{tries:st.tries,ai:true,issue:ai.issue,missing:q,fix:ai.fix||'',todo:ai.todo||'',text:tx.value.slice(0,600)});V.miss=[[null,q]];V.fb=explainFb(V.sid,tx.value,ai);render();return}
-    if(r.miss.length){send('explain',V.sid,null,null,false,{tries:st.tries,missing:r.miss[0][1],text:tx.value.slice(0,600)});V.miss=r.miss;V.fb=explainFb(V.sid,tx.value,null);render();return}
+      send('explain',V.sid,null,null,false,{tries:st.tries,ai:true,issue:ai.issue,missing:q,fix:ai.fix||'',todo:ai.todo||'',chk:explainFb(V.sid,tx.value,ai).items.map(i=>i.ok?1:0),text:tx.value.slice(0,600)});V.miss=[[null,q]];V.fb=explainFb(V.sid,tx.value,ai);render();return}
+    if(r.miss.length){send('explain',V.sid,null,null,false,{tries:st.tries,missing:r.miss[0][1],chk:explainFb(V.sid,tx.value,null).items.map(i=>i.ok?1:0),text:tx.value.slice(0,600)});V.miss=r.miss;V.fb=explainFb(V.sid,tx.value,null);render();return}
     pass(null);
   };
   const pk=document.getElementById('peek');if(pk)pk.onclick=()=>{st.helped=true;st.ok=true;save();send('explain',V.sid,null,null,true,{tries:st.tries,helped:true,text:tx.value.slice(0,600)});
