@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p32">
-<link rel="stylesheet" href="css/theme.css?v=20261210p32">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p33">
+<link rel="stylesheet" href="css/theme.css?v=20261210p33">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -78,13 +78,13 @@ main:has(.plan-tblwrap){max-width:min(1720px,98vw);padding-left:14px;padding-rig
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p32"></script>
-<script src="js/lib/dg.js?v=20261210p32"></script><script src="js/lib/dg2.js?v=20261210p32"></script><script src="js/content/c1.js?v=20261210p32"></script><script src="js/content/c2.js?v=20261210p32"></script><script src="js/content/c3.js?v=20261210p32"></script><script src="js/content/c4.js?v=20261210p32"></script><script src="js/content/c5.js?v=20261210p32"></script><script src="js/content/c6.js?v=20261210p32"></script><script src="js/content/c7.js?v=20261210p32"></script><script src="js/content/c8.js?v=20261210p32"></script><script src="js/content/c9.js?v=20261210p32"></script><script src="js/content/c10.js?v=20261210p32"></script><script src="js/content/c11.js?v=20261210p32"></script><script src="js/content/c12.js?v=20261210p32"></script><script src="js/content/c13.js?v=20261210p32"></script><script src="js/content/c14.js?v=20261210p32"></script><script src="js/content/c15.js?v=20261210p32"></script><script src="js/content/c16.js?v=20261210p32"></script><script src="js/content/c17.js?v=20261210p32"></script><script src="js/content/c18.js?v=20261210p32"></script><script src="js/content/c19.js?v=20261210p32"></script><script src="js/content/c20.js?v=20261210p32"></script><script src="js/content/c21.js?v=20261210p32"></script><script src="js/content/c22.js?v=20261210p32"></script>
-<script src="js/content/c23.js?v=20261210p32"></script>
-<script src="js/content/c24.js?v=20261210p32"></script>
-<script src="js/content/c25.js?v=20261210p32"></script>
-<script src="js/content/c26.js?v=20261210p32"></script>
-<script src="js/content/c27.js?v=20261210p32"></script>
+<script src="js/lib/config.js?v=20261210p33"></script>
+<script src="js/lib/dg.js?v=20261210p33"></script><script src="js/lib/dg2.js?v=20261210p33"></script><script src="js/content/c1.js?v=20261210p33"></script><script src="js/content/c2.js?v=20261210p33"></script><script src="js/content/c3.js?v=20261210p33"></script><script src="js/content/c4.js?v=20261210p33"></script><script src="js/content/c5.js?v=20261210p33"></script><script src="js/content/c6.js?v=20261210p33"></script><script src="js/content/c7.js?v=20261210p33"></script><script src="js/content/c8.js?v=20261210p33"></script><script src="js/content/c9.js?v=20261210p33"></script><script src="js/content/c10.js?v=20261210p33"></script><script src="js/content/c11.js?v=20261210p33"></script><script src="js/content/c12.js?v=20261210p33"></script><script src="js/content/c13.js?v=20261210p33"></script><script src="js/content/c14.js?v=20261210p33"></script><script src="js/content/c15.js?v=20261210p33"></script><script src="js/content/c16.js?v=20261210p33"></script><script src="js/content/c17.js?v=20261210p33"></script><script src="js/content/c18.js?v=20261210p33"></script><script src="js/content/c19.js?v=20261210p33"></script><script src="js/content/c20.js?v=20261210p33"></script><script src="js/content/c21.js?v=20261210p33"></script><script src="js/content/c22.js?v=20261210p33"></script>
+<script src="js/content/c23.js?v=20261210p33"></script>
+<script src="js/content/c24.js?v=20261210p33"></script>
+<script src="js/content/c25.js?v=20261210p33"></script>
+<script src="js/content/c26.js?v=20261210p33"></script>
+<script src="js/content/c27.js?v=20261210p33"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -223,7 +223,7 @@ const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:nul
   pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',corpora:null,corpusIndex:null},
   scan:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',open:false},
   plan:{list:null,loading:false,busy:false,msg:'',err:'',openKey:null,searchKey:null,edits:{},armDel:null},
-  catalog:{list:null,loading:false,err:''},units:{list:null,err:''},
+  catalog:{list:null,loading:false,err:''},units:{list:null,err:''},publishers:{map:{},err:'',msg:'',busy:false},
   res:{stdId:null,roster:null,saved:{},checks:{},chkEdits:{},chkOpenNo:null,edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null,folded:{},onlyTodo:false,neis:{open:false,idx:0,done:{},skipped:{},msg:''}}};
 /* 인식 로딩 표시: 시작 시각을 상태에 보관해 1분 자동 새로고침으로 화면이 다시 그려져도 경과 시간이 이어진다.
    1초 타이머는 경과 시간 글자만 바꾸고 화면 전체를 다시 그리지 않아 입력 포커스를 건드리지 않는다. */
@@ -251,7 +251,10 @@ async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
     try{ASMT.catalog.list=await call('cv_standard_catalog_list',{p_class:A.cls,p_pw:A.pw,p_subject:''});ASMT.catalog.err=''}
     catch(e){ASMT.catalog.list=[];ASMT.catalog.err=/cv_standard_catalog|function|schema cache|404/.test(e.message)?'성취기준 목록은 마이그레이션 0020 적용 뒤 사용할 수 있어요. 직접 입력은 그대로 돼요.':asmtErr(e)}
     try{ASMT.units.list=await call('cv_unit_catalog_list',{p_class:A.cls,p_pw:A.pw,p_subject:''});ASMT.units.err=''}
-    catch(e){ASMT.units.list=[];ASMT.units.err='단원 목록은 마이그레이션 0022 적용 뒤 사용할 수 있어요. 직접 입력은 그대로 돼요.'}}
+    catch(e){ASMT.units.list=[];ASMT.units.err='단원 목록은 마이그레이션 0022 적용 뒤 사용할 수 있어요. 직접 입력은 그대로 돼요.'}
+    try{const rows=await call('cv_subject_publishers_list',{p_class:A.cls,p_pw:A.pw});
+      ASMT.publishers.map=Object.fromEntries((rows||[]).map(r=>[r.subject,r.publisher]));ASMT.publishers.err=''}
+    catch(e){ASMT.publishers.map={};ASMT.publishers.err='출판사 설정은 마이그레이션 0023 적용 뒤 사용할 수 있어요.'}}
   catch(e){ASMT.list=[];ASMT.err=asmtErr(e)}
   ASMT.loading=false;if(PAGE==='assess')view()}
 /* 수행평가 박스 접기 상태는 ASMT.fold에 보관해 화면을 다시 그려도 유지된다.
@@ -276,8 +279,21 @@ function assessSec(){
     ${(a.subject||'수학')==='수학'?`<div style="display:flex;flex-wrap:wrap;gap:5px">${(a.units||[]).map(id=>`<span class="tag blue" style="margin:0;padding:2px 9px">${h(unitName(id))}</span>`).join('')||'<span class="muted">연결된 단원이 없어요</span>'}</div>`:''}
     <div style="margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:6px"><button type="button" data-asmt-open="${a.id}">${(a.subject||'수학')==='수학'?'근거·문장 보기':'체크리스트·문장 보기'}</button><button type="button" class="ghost" data-asmt-edit="${a.id}">수정</button><button type="button" class="ghost" data-asmt-del="${a.id}">${ASMT.armDel===a.id?'정말 지울까요? 한 번 더 누르기':'삭제'}</button></div></div>`).join('');
   const subjPills=ASMT_SUBJECTS.map(s=>`<button type="button" class="${s===ASMT.subject?'':'ghost'}" data-asmt-subject="${s}" aria-pressed="${s===ASMT.subject}" style="border-radius:999px;min-height:44px;padding:8px 16px">${s}</button>`).join(' ');
-  return asmtBox('subject','수행평가 과목',`<p class="muted">과목을 고르면 그 과목 성취기준만 보여요. 수학은 학습 기록이 근거가 되고, 다른 과목은 체크리스트(상·중·하·관찰 메모)가 근거가 돼요.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:6px">${subjPills}</div>`)+planSec(inp)+pdfSec(inp)+asmtBox('input',`${h(ASMT.subject)} 수행평가 성취기준`,`
+  const pubCur=publisherOf(ASMT.subject);
+  const pubOpts=publisherOptions(ASMT.subject);
+  const pubUnitCount=planUnitOpts(ASMT.subject).length;
+  const pubHtml=`<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <label for="as-publisher"><b>${h(ASMT.subject)} 교과서 출판사</b></label>
+    <select id="as-publisher" ${ASMT.publishers.busy?'disabled':''} style="min-height:44px;border-radius:999px;padding:8px 12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit">
+      <option value="">설정 안 함 (전체 단원 후보)</option>
+      ${pubOpts.map(o=>`<option value="${h(o)}" ${o===pubCur?'selected':''}>${h(o)}</option>`).join('')}
+    </select>
+    <span class="muted">${pubCur?`${h(pubCur)} 단원 ${pubUnitCount}개가 자동완성에 나와요.`:'출판사를 고르면 그 출판사 단원만 자동완성에 나와요.'}</span>
+    ${ASMT.publishers.err?`<span class="muted">${h(ASMT.publishers.err)}</span>`:''}
+    ${ASMT.publishers.msg?`<span style="color:var(--ok);font-size:14px" aria-live="polite">${h(ASMT.publishers.msg)}</span>`:''}
+  </div>`;
+  return asmtBox('subject','수행평가 과목',`<p class="muted">과목을 고르면 그 과목 성취기준만 보여요. 수학은 학습 기록이 근거가 되고, 다른 과목은 체크리스트(상·중·하·관찰 메모)가 근거가 돼요. 단원명은 출판사마다 달라서 과목별로 교과서 출판사를 한 번 설정해 두면 계획 표 자동완성이 그 출판사 기준으로 걸러져요.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">${subjPills}</div>${pubHtml}`)+planSec(inp)+pdfSec(inp)+asmtBox('input',`${h(ASMT.subject)} 수행평가 성취기준`,`
   <p class="muted">${ASMT.subject==='수학'?'성취기준과 평가요소를 입력하고 관련 단원을 연결해 두면, 아래에서 학생별 근거와 문장 초안을 만들 수 있어요.':'성취기준과 평가요소를 입력해 두면, 아래에서 학생별 체크리스트를 기록하고 문장 초안을 만들 수 있어요. 단원 연결은 필요 없어요.'}</p>
   <form id="asmtf" style="display:grid;gap:4px">
     ${catPickerHtml(inp,f.subject,'form')}
@@ -434,7 +450,28 @@ const PLAN_TEMPLATES={
 const planAreasOf=subject=>[...new Set([...(PLAN_AREAS[subject]||[]),
   ...(ASMT.catalog.list||[]).filter(c=>c.subject===subject).map(c=>c.area).filter(Boolean)])];
 const planUnitLabel=u=>`${u.unit_no?u.unit_no+'. ':''}${u.unit_name}`;
-const planUnitMeta=u=>[u.grade?u.grade+'학년':'',u.semester?u.semester+'학기':''].filter(Boolean).join(' ');
+const planUnitMeta=u=>[u.publisher||'',u.grade?u.grade+'학년':'',u.semester?u.semester+'학기':''].filter(Boolean).join(' ');
+/* 과목별 교과서 출판사 후보: 국정 과목은 '국정' 하나로 고정하고, 검정 과목은 주요 출판사를 고르게 한다.
+   후보 목록은 PLAN_PUBLISHERS에서 바꾸고, 실제 설정은 학급별로 서버(0023)에 저장된다. */
+const PLAN_PUBLISHERS={'국어':['국정'],'도덕':['국정'],'바른 생활':['국정'],'슬기로운 생활':['국정'],'즐거운 생활':['국정'],
+ '수학':['아이스크림미디어','동아출판','미래엔','천재교과서','비상교육','YBM','금성출판사'],
+ '사회':['아이스크림미디어','미래엔','천재교과서','비상교육','동아출판','지학사','금성출판사'],
+ '과학':['아이스크림미디어','지학사','비상교육','천재교과서','미래엔','동아출판'],
+ '영어':['천재교과서','YBM','동아출판','대교'],
+ '음악':['아이스크림미디어','미래엔','동아출판','비상교육','천재교과서'],
+ '미술':['아이스크림미디어','동아출판','미래엔','비상교육','지학사'],
+ '체육':['아이스크림미디어','비상교육','미래엔','동아출판','YBM'],
+ '실과':['아이스크림미디어','비상교육','미래엔','동아출판','지학사','천재교과서']};
+const publisherOf=subject=>(ASMT.publishers.map||{})[subject]||'';
+const publisherOptions=subject=>[...new Set([...(PLAN_PUBLISHERS[subject]||[]),
+  ...(ASMT.units.list||[]).filter(u=>u.subject===subject).map(u=>u.publisher).filter(Boolean),
+  publisherOf(subject)].filter(Boolean))];
+/* 단원 자동완성 후보: 출판사를 설정했으면 그 출판사 단원만, 설정이 없으면 전체를 보여준다. */
+function planUnitOpts(subject){
+  const all=(ASMT.units.list||[]).filter(u=>u.subject===subject);
+  const pub=publisherOf(subject);
+  return pub?all.filter(u=>(u.publisher||'')===pub):all;
+}
 function planPrevPhrases(subject,field){
   const out=[];
   (ASMT.plan.list||[]).forEach(x=>{if(x[field])out.push({t:x[field],same:(x.subject||'수학')===subject})});
@@ -478,7 +515,7 @@ function planSec(inp){
   const cellSel=(e,k,opts,ph)=>{const cur=e[k]||'';const all=cur&&!opts.includes(cur)?[cur,...opts]:opts;
     return `<select data-plan-f="${e.key}:${k}" aria-label="${k}"><option value="">${ph||'고르기'}</option>${all.map(o=>`<option value="${h(o)}" ${o===cur?'selected':''}>${h(o)}</option>`).join('')}</select>`};
   const cellCombo=(e,k,listId,max,ph)=>`<input data-plan-f="${e.key}:${k}" maxlength="${max}" value="${h(e[k])}" placeholder="${ph||''}" aria-label="${k}" list="${listId}" autocomplete="off">`;
-  const unitOpts=(ASMT.units.list||[]).filter(u=>u.subject===ASMT.subject);
+  const unitOpts=planUnitOpts(ASMT.subject);
   const datalists=`<datalist id="plan-units">${unitOpts.map(u=>`<option value="${h(planUnitLabel(u))}" label="${h(planUnitMeta(u))}"></option>`).join('')}</datalist>
     <datalist id="plan-methods">${[...new Set([...PLAN_METHODS,...planPrevPhrases(ASMT.subject,'method')])].map(m=>`<option value="${h(m)}"></option>`).join('')}</datalist>`;
   const cellTa=(e,k,max,ph)=>`<textarea data-plan-f="${e.key}:${k}" rows="2" maxlength="${max}" placeholder="${ph||''}" aria-label="${k}">${h(e[k])}</textarea>`;
@@ -2185,6 +2222,15 @@ function bindAssess(){
   document.querySelectorAll('[data-asmt-fold]').forEach(b=>b.onclick=()=>{
     const k=b.dataset.asmtFold;ASMT.fold[k]=!ASMT.fold[k];view()});
   bindPlan();bindPdf();bindResults();
+  const pubSel=document.getElementById('as-publisher');
+  if(pubSel)pubSel.onchange=async()=>{
+    const subject=ASMT.subject,publisher=pubSel.value;
+    ASMT.publishers.busy=true;ASMT.publishers.msg='';view();
+    try{await call('cv_subject_publisher_save',{p_class:A.cls,p_pw:A.pw,p_subject:subject,p_publisher:publisher});
+      if(publisher)ASMT.publishers.map[subject]=publisher;else delete ASMT.publishers.map[subject];
+      ASMT.publishers.err='';ASMT.publishers.msg=publisher?`${subject} 출판사를 ${publisher}(으)로 설정했어요.`:`${subject} 출판사 설정을 해제했어요.`}
+    catch(e){ASMT.publishers.err='출판사 설정을 저장하지 못했어요. 마이그레이션 0023 적용 뒤 사용할 수 있어요.'}
+    ASMT.publishers.busy=false;view()};
   bindCatPickers((target,c)=>{
     if(target==='form'){ASMT.f.code=normCode(c.code);ASMT.f.standard=c.text;ASMT.f.subject=c.subject;ASMT.subject=c.subject;view();return}
     const key=target.slice(5),e=ASMT.plan.edits[key];if(!e)return;
