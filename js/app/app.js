@@ -168,24 +168,30 @@ function say(who,html,cls){return `<div class="says ${who==='junho'?'rev':''}"><
 function home(){
   const sem=curSem(),SS=stOfSem(sem),total=SS.length,done=SS.filter(s=>ss(s.id).passed).length,nx=nextStage(),SEM=SEMS.find(x=>x.id===sem);
   const stuck=nx&&needsReview(nx.id)?RID[RVMAP[nx.id]]:null,stuck6=nx&&!(S.back&&S.back.from===nx.id)&&wantBack(nx.id);
-  app.innerHTML=`<div class="hero"><div><h1>${grOf(sem)}학년 수학 공부 하네스</h1>${say('minji',done?`오늘도 한 걸음 가 볼까?`:`안녕! 같이 시작해 보자.`,'bubl')}<p style="margin:0;color:var(--soft)">개념 → 내 말로 설명 → 변형 문제. 앞 단계를 통과해야 다음 단계가 열려요. 계속 어려우면 예전에 배운 내용(전시학습이나 앞 학년 차시)으로 돌아가 다리를 놓아 줘요.</p></div>
-  <div class="sheet" style="margin:0"><div><b>${esc(S.name)}</b> <span class="muted">${esc(S.clsName||S.cls)} · ${S.no}번</span> <button class="ghost" id="out" style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px">${PREVIEW?'대시보드로':'바꾸기'}</button></div>
-  <div class="muted" style="margin-top:6px">${done} / ${total} 단계 통과${S.free?' · 선생님이 잠금을 풀었어요':''}</div><div class="meter"><i style="width:${done/total*100}%"></i></div>
-  <div id="sync" class="sync" style="margin-top:6px"></div>
-  ${nx?(stuck6?`<div class="row"><button id="bk6">계열 따라 돌아가기: ${esc(backLbl(backOf(nx.id)[0]))}</button></div>`:stuck?`<div class="row"><button id="rvgo">전시학습: ${esc(stuck.gr+' '+stuck.t)}</button></div>`:`<div class="row"><button id="nx">이어서 공부하기: ${esc(nx.t)}</button></div>`):'<p><b>모든 단계를 통과했어요!</b></p>'}</div></div>
+  const allUnits=SEM.tiers.flatMap(T=>T.u);
+  app.innerHTML=`<div class="ig-top"><h1 class="ig-logo">${grOf(sem)}학년 수학 <span class="ig-grad">마을</span></h1><span class="ig-chip">${done}/${total} 통과</span></div>
+  <div class="ig-profile"><span class="ig-ring"><img src="${CH_IMG.minji}" alt="" width="56" height="56"></span><div class="ig-who"><b>${esc(S.name)}</b><span>${esc(S.clsName||S.cls)} · ${S.no}번</span></div><button class="ghost ig-out" id="out">${PREVIEW?'대시보드로':'바꾸기'}</button></div>
+  ${say('minji',done?`오늘도 한 걸음 가 볼까?`:`안녕! 같이 시작해 보자.`,'bubl')}
+  <div class="ig-hero"><div class="ig-hero-t">${SEM.t} 내 진행</div><div class="ig-hero-n">${done}<small> / ${total} 단계 통과</small></div>
+  <div class="meter ig-meter"><i style="width:${done/total*100}%"></i></div>
+  <div id="sync" class="sync ig-sync"></div>
+  ${S.free?'<div class="ig-hero-s">선생님이 잠금을 풀었어요</div>':''}
+  ${nx?(stuck6?`<div class="row"><button class="ig-cta" id="bk6">계열 따라 돌아가기: ${esc(backLbl(backOf(nx.id)[0]))}</button></div>`:stuck?`<div class="row"><button class="ig-cta" id="rvgo">전시학습: ${esc(stuck.gr+' '+stuck.t)}</button></div>`:`<div class="row"><button class="ig-cta" id="nx">이어서 공부하기: ${esc(nx.t)}</button></div>`):'<p class="ig-hero-s"><b>모든 단계를 통과했어요!</b></p>'}</div>
+  <p class="ig-guide">개념 → 내 말로 설명 → 변형 문제. 앞 단계를 통과해야 다음 단계가 열려요. 계속 어려우면 예전에 배운 내용(전시학습이나 앞 학년 차시)으로 돌아가 다리를 놓아 줘요.</p>
   ${S.back&&backNext()?`<div class="bridge"><b>계열 되돌아가기 중</b> · "${esc(SID[S.back.from].t)}"을(를) 위해 <b>${esc(backLbl(backNext()))}</b>을(를) 다시 배우는 중이에요 (${S.back.done.length}/${S.back.list.length}). <button id="bkgo" style="margin-left:6px;min-height:36px">이어서 하기</button></div>`:''}
   <div id="toast"></div>
-  <div class="semtabs" role="tablist">${semsOfGr(grOf(sem)).map(x=>`<button role="tab" aria-selected="${x.id===sem}" class="${x.id===sem?'on':''}" data-sem="${x.id}">${x.t} <small>${stOfSem(x.id).filter(t=>ss(t.id).passed).length}/${stOfSem(x.id).length}</small></button>`).join('')}<button class="ghost gchg" id="gchg">학년 바꾸기</button></div>
+  <div class="ig-stories" role="tablist" aria-label="학기와 단원">${semsOfGr(grOf(sem)).map(x=>`<button role="tab" aria-selected="${x.id===sem}" class="ig-story ${x.id===sem?'on':''}" data-sem="${x.id}"><span class="ig-ring sm"><span class="ig-ring-in">${x.t.replace(/.*?(\d)학기/,'$1')}</span></span><span class="ig-story-t">${x.t}<small>${stOfSem(x.id).filter(t=>ss(t.id).passed).length}/${stOfSem(x.id).length}</small></span></button>`).join('')}${allUnits.map(uid=>{const u=UID[uid],list=byUnit(uid),dn=list.filter(s=>ss(s.id).passed).length;return `<button class="ig-story" data-goto="unit-${uid}" aria-label="${esc(u.t)} 단원으로 이동"><span class="ig-ring sm ${dn===list.length?'done':unitOpen(uid)?'':'muted'}"><span class="ig-ring-in">${u.no}</span></span><span class="ig-story-t">${esc(u.t)}<small>${dn}/${list.length}</small></span></button>`}).join('')}<button class="ig-story" id="gchg"><span class="ig-ring sm muted"><span class="ig-ring-in">⇄</span></span><span class="ig-story-t">학년 바꾸기</span></button></div>
   ${SEM.tiers.map(T=>`<section class="tier"><header><b>${T.t}</b><span>${T.s}</span></header><div class="units">${T.u.map(uid=>{const u=UID[uid],list=byUnit(uid),dn=list.filter(s=>ss(s.id).passed).length,open=unitOpen(uid),full=dn===list.length;
-    return `<div class="unit ${open?'':'lock'} ${full?'done':''}">${full?'<span class="stamp">완료</span>':''}<h3>${u.no} ${u.t}</h3>
+    return `<div class="unit ig-post ${open?'':'lock'} ${full?'done':''}" id="unit-${uid}"><div class="ig-post-head g${allUnits.indexOf(uid)%4}"><span class="ig-ring sm on-dark"><span class="ig-ring-in">${full?'✓':u.no}</span></span><div class="ig-post-tt"><h3>${u.no} ${u.t}</h3><span>${dn}/${list.length} 차시 통과</span></div>${full?'<span class="ig-stamp">완료</span>':''}</div><div class="ig-post-body">
     ${u.need.length?`<div class="need ${u.need.every(unitDone)?'okk':''}">${u.need.every(unitDone)?'✓ ':''}먼저: ${u.need.map(n=>UID[n].t).join(', ')}</div>`:'<div class="need okk">바로 시작</div>'}
     ${u.base?`<div class="muted" style="font-size:13px;margin:-4px 0 6px">바탕: ${u.base.map(b=>esc(UID[b].sem+' '+UID[b].t)).join(', ')}</div>`:''}
-    <div class="meter"><i style="width:${dn/list.length*100}%"></i></div><div class="chips">${list.map((s,i)=>{const st=ss(s.id),op=stageOpen(s.id),cls=st.passed?'pass':op?'open':'locked';return `<button class="chip ${cls} ${nx&&nx.id===s.id?'next':''}" data-s="${s.id}" aria-label="${esc(s.t)} ${st.passed?'통과':op?'열림':'잠김'}"><i>${st.passed?'✓':i+1}</i><span style="flex:1">${s.t}${!st.passed&&needsReview(s.id)?'<span class="rvtag">전시학습</span>':!st.passed&&wantBack(s.id)?'<span class="rvtag">앞 학년으로</span>':''}</span>${op?(st.best!==null?`<small class="muted">${st.best}/5</small>`:''):LOCK}</button>`}).join('')}</div></div>`}).join('')}</div></section>`).join('')}
+    <div class="meter"><i style="width:${dn/list.length*100}%"></i></div><div class="chips">${list.map((s,i)=>{const st=ss(s.id),op=stageOpen(s.id),cls=st.passed?'pass':op?'open':'locked';return `<button class="chip ${cls} ${nx&&nx.id===s.id?'next':''}" data-s="${s.id}" aria-label="${esc(s.t)} ${st.passed?'통과':op?'열림':'잠김'}"><i>${st.passed?'✓':i+1}</i><span style="flex:1">${s.t}${!st.passed&&needsReview(s.id)?'<span class="rvtag">전시학습</span>':!st.passed&&wantBack(s.id)?'<span class="rvtag">앞 학년으로</span>':''}</span>${op?(st.best!==null?`<small class="muted">${st.best}/5</small>`:''):LOCK}</button>`}).join('')}</div></div></div>`}).join('')}</div></section>`).join('')}
   ${examSec(sem)}
   <div class="row" style="margin-top:22px"><button class="ghost" id="notes">오답노트 (${wOpen().length})</button>${PREVIEW?'':'<button class="ghost" id="myq">내 질문 기록</button>'}<button class="ghost" id="tch">선생님 잠금 설정</button></div>
   <p class="muted">단원·차시 구성은 아이스크림 1~6학년 수학 차시 목록을 따랐고, 개념 설명과 문제는 이 프로그램이 새로 만든 것이에요.</p>`;
   syncBadge();
   app.querySelectorAll('[data-sem]').forEach(b=>b.onclick=()=>{S.sem=b.dataset.sem;save();render()});
+  app.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.goto);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
   document.getElementById('out').onclick=()=>{if(PREVIEW){location.href='dashboard.html';return}V={view:'login',sem:S.sem};render()};
   document.getElementById('gchg').onclick=()=>{V={view:'gradePick'};render()};
   {const b6=document.getElementById('bk6');if(b6)b6.onclick=()=>{V={view:'backi',from:nx.id};render()}}
@@ -427,10 +433,10 @@ function rresult(){
 }
 function examSec(sem){const L=examsOf(sem);if(!L.length)return'';
   return `<section class="tier"><header><b>종합 시험</b><span>계열 마지막 단원과 학기를 마무리해요 · 80% 이상 통과</span></header><div class="units">${L.map(x=>{const st=xs(x.id),op=examOpen(x);
-    return `<div class="unit xcard ${op?'':'lock'} ${st.passed?'done':''}">${st.passed?'<span class="stamp">통과</span>':''}<h3><span class="tag ${x.kind==='학기'?'blue':'amber'}">${x.kind}</span> ${esc(x.t)}</h3>
+    return `<div class="unit xcard ig-post ${op?'':'lock'} ${st.passed?'done':''}"><div class="ig-post-head g1"><span class="ig-ring sm on-dark"><span class="ig-ring-in">${st.passed?'✓':'★'}</span></span><div class="ig-post-tt"><h3>${esc(x.t)}</h3><span>${x.kind} 종합 시험</span></div>${st.passed?'<span class="ig-stamp">통과</span>':''}</div><div class="ig-post-body">
     <div class="need ${op?'okk':''}">${x.units.map(u=>`${unitDone(u)?'✓ ':''}${UID[u].t}`).join(' · ')}</div>
     <p class="muted" style="margin:6px 0">${x.n}문제 · ${x.pass}개 이상 통과${st.tries?` · ${st.tries}번 봄 · 최고 ${st.best}/${x.n}`:''}</p>
-    <button class="${op?'':'ghost'}" data-x="${x.id}">${!op?LOCK+' 잠김':st.needPr?'약한 부분 연습하기':st.passed?'다시 보기':'시험 보기'}</button></div>`}).join('')}</div></section>`}
+    <button class="${op?'':'ghost'}" data-x="${x.id}">${!op?LOCK+' 잠김':st.needPr?'약한 부분 연습하기':st.passed?'다시 보기':'시험 보기'}</button></div></div>`}).join('')}</div></section>`}
 function xintro(){const x=XID[V.xid],st=xs(x.id);
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><p class="muted" style="margin:0">${x.sem} · ${x.kind} 종합 시험</p><h2>${esc(x.t)}</h2>
   <p>범위: ${x.units.map(u=>esc(UID[u].t)).join(', ')}</p>
