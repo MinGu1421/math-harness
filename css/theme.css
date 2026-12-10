@@ -1,39 +1,44 @@
-/* 수학 하네스 파스텔 테마
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
+/* 수학 하네스 테마: 우리반 마을과 같은 부드러운 인스타그램 방향
+   따뜻한 크림 바탕, 파스텔 그라데이션, 둥근 카드와 알약 버튼.
    디자인(색·모양)만 담당해요. 단원·문제 같은 내용은 건드리지 않아요.
-   index.html, dashboard.html 이 인라인 <style> 뒤에 불러와서 덮어써요. */
+   색을 바꾸려면 아래 변수 값만 고치면 돼요. */
 
 /* 1. 색 (밝은 모드: 파스텔 / 어두운 모드: 차분한 파스텔) */
-:root{
---bg:light-dark(#FFF8F0,#1b1a24);
---paper:light-dark(#ffffff,#25232f);
---ink:light-dark(#4A4063,#ece8f7);
---soft:light-dark(#6B6285,#b6afcc);
---line:light-dark(#E4DDF2,#3b3750);
---grid:light-dark(#F3EBE0,#24222e);
---pen:light-dark(#BE2F5E,#ff8fb0);--penbg:light-dark(#FFE3EA,#3c2430);
---ok:light-dark(#237F5E,#7fdcb5);--okbg:light-dark(#DDF4EA,#1c3329);
---blue:light-dark(#5B45CC,#b7a9ff);--bluebg:light-dark(#ECE7FF,#2b2845);
---hi:light-dark(#FFF1B8,#6e5f1c);
---try:light-dark(#9A6B00,#e6c25a);--trybg:light-dark(#FFF1B8,#3d3516);
---btn:light-dark(#6A55D8,#8b78e6);--btnsh:light-dark(#4A38A8,#4a3d96);--btntx:#ffffff;
---pk:light-dark(#FFD6E0,#4a2c3a);--pksh:light-dark(#F2A9BF,#2f1b25);
---mt:light-dark(#CFF1E3,#1f3a30);--mtsh:light-dark(#9DD8C0,#122219);
---lv:light-dark(#E0D8FF,#332f52);--lvsh:light-dark(#BDB0F2,#1e1b33);
---bu:light-dark(#FFF1B8,#4a4018);--bush:light-dark(#EBD27A,#2c260c);
---sk:light-dark(#CDE8FF,#223548);--sksh:light-dark(#9CCBF0,#142230);
---lk:light-dark(#EFEAF5,#2c2a3a);--lkln:light-dark(#BDB5D1,#4c4863)}
+":root{
+--bg:light-dark(#FFF9F2,#241E2B);
+--paper:light-dark(#ffffff,#2E2738);
+--ink:light-dark(#3D3042,#F3EDF7);
+--soft:light-dark(#94879B,#B9ABC2);
+--line:light-dark(#F0E4EC,#453A52);
+--grid:light-dark(#F7EAF2,#2A2333);
+--pen:light-dark(#D94F7E,#FF9FBC);--penbg:light-dark(#FCE7F1,#402636);
+--ok:light-dark(#2E9E6B,#7FDCB5);--okbg:light-dark(#DFF5E9,#1C3329);
+--blue:light-dark(#8B7CF6,#B7A9FF);--bluebg:light-dark(#EFEAFF,#332C52);
+--hi:light-dark(#FFE29A,#6E5F1C);
+--try:light-dark(#B97F0E,#F2C94C);--trybg:light-dark(#FFF0DE,#3D3516);
+--btn:linear-gradient(135deg,#FF7BAC,#8B7CF6);--btnsh:light-dark(#E3A8C8,#4A3D96);--btntx:#ffffff;
+--pk:light-dark(#FCE7F1,#4A2C3A);--pksh:light-dark(#F3B8D2,#2F1B25);
+--mt:light-dark(#DFF5E9,#1F3A30);--mtsh:light-dark(#A9DCC2,#122219);
+--lv:light-dark(#EFEAFF,#332F52);--lvsh:light-dark(#C9BDF7,#1E1B33);
+--bu:light-dark(#FFF0DE,#4A4018);--bush:light-dark(#F2C894,#2C260C);
+--sk:light-dark(#E3ECFF,#223548);--sksh:light-dark(#A8C8F8,#142230);
+--lk:light-dark(#F3EAF3,#2C2A3A);--lkln:light-dark(#D8C6DA,#4C4863);
+--gradient:linear-gradient(45deg,#FFD166,#FF8FA3,#C77DFF,#7FB2F0);
+--shadow-soft:0 14px 34px rgba(139,92,140,.12)}
 
 /* 2. 바탕: 모눈 대신 부드러운 동그라미 */
-body{background-color:var(--bg);
-background-image:radial-gradient(circle at 92% 4%,var(--pk) 0 90px,transparent 91px),radial-gradient(circle at 4% 96%,var(--mt) 0 110px,transparent 111px);
+body{background-color:var(--bg);font-family:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;letter-spacing:-.01em;
+background-image:radial-gradient(circle at 10% 0%,var(--pk) 0,transparent 34%),radial-gradient(circle at 94% 6%,var(--sk) 0,transparent 32%);
 background-attachment:fixed;background-repeat:no-repeat}
-h1,h2,h3{letter-spacing:-.01em}
+h1,h2,h3{font-family:Jua,'Gowun Dodum',sans-serif;font-weight:400;letter-spacing:.01em}
+button,input,textarea,select,.chip,.pcard{font-family:inherit}
 
 /* 3. 카드 */
-.sheet,.card{border:3px solid var(--line);border-radius:28px;box-shadow:0 6px 0 var(--line)}
-.unit{border:3px solid var(--line);border-radius:28px;box-shadow:0 6px 0 var(--line);padding:20px}
-.unit.done{background:var(--mt);border-color:var(--mt);box-shadow:0 6px 0 var(--mtsh)}
-.unit.lock{opacity:1;background:var(--lk);border:3px dashed var(--lkln);box-shadow:0 6px 0 var(--lk)}
+.sheet,.card{border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-soft)}
+.unit{border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-soft);padding:20px}
+.unit.done{background:var(--mt);border-color:var(--mt);box-shadow:var(--shadow-soft)}
+.unit.lock{opacity:1;background:var(--lk);border:2px dashed var(--lkln);box-shadow:none}
 .stamp{border-radius:50%;background:var(--paper);box-shadow:0 3px 0 var(--pksh)}
 .tier header b{font-size:26px}
 .need{color:var(--soft)}.need.okk{color:var(--ok)}
@@ -52,7 +57,7 @@ button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--
 button.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:500}
 button.pill{background:var(--paper)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-input,textarea{border:2px solid var(--line);border-radius:18px}
+input,textarea{border:1.5px solid var(--line);border-radius:16px}
 input:focus,textarea:focus{border-color:var(--blue)}
 .steps span{border-width:2px}.steps span.on{background:var(--btn);border-color:var(--btn);color:var(--btntx)}
 .semtabs button{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
@@ -96,7 +101,7 @@ pre{border-radius:18px}
 .tag.warn{background:var(--paper);color:var(--try)}
 
 /* 7. 질문하기 팝업 */
-#askpan{border:3px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line),0 14px 30px rgba(74,64,99,.18)}
+#askpan{border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-soft)}
 .bub{border-radius:20px}.bub.ai{background:var(--bluebg)}.bub.me{background:var(--btn);color:var(--btntx)}
 
 /* 8. 교사 대시보드 */
@@ -125,12 +130,11 @@ pre{border-radius:18px}
 
 /* 5. 아기자기 개편(학생 앱만): 따뜻한 크림 바탕 + 코랄 버튼, 민지·준호 캐릭터 */
 html:has(link[href^="css/student.css"]){
---bg:light-dark(#FDF5EC,#1d1a1f);
---ink:light-dark(#4A4544,#efe9e6);--soft:light-dark(#6E6663,#bdb3af);
---line:light-dark(#EFE2D3,#3d3538);
---btn:light-dark(#E86A6A,#f08a8a);--btnsh:light-dark(#C94F4F,#8a3b3b);
---pk:light-dark(#FBE3E3,#4a2c33);--pksh:light-dark(#F2B8B8,#2f1b20);
---mt:light-dark(#DDF1EA,#1f3a30);--mtsh:light-dark(#B8E0D1,#122219)}
+--bg:light-dark(#FFF9F2,#241E2B);
+--ink:light-dark(#3D3042,#F3EDF7);--soft:light-dark(#94879B,#B9ABC2);
+--line:light-dark(#F0E4EC,#453A52);
+--pk:light-dark(#FCE7F1,#4A2C3A);--pksh:light-dark(#F3B8D2,#2F1B25);
+--mt:light-dark(#DFF5E9,#1F3A30);--mtsh:light-dark(#A9DCC2,#122219)}
 .says{display:flex;align-items:flex-end;gap:10px;margin:12px 0}
 .says.rev{flex-direction:row-reverse}
 .says>div{flex:1;margin:0;border-radius:22px 22px 22px 6px}
