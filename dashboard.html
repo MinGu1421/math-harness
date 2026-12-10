@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p35">
-<link rel="stylesheet" href="css/theme.css?v=20261210p35">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p36">
+<link rel="stylesheet" href="css/theme.css?v=20261210p36">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -54,7 +54,8 @@
 .chk-tbl input[data-chk-memo]{width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:inherit;padding:8px}
 .chk-tbl input[data-chk-memo]:hover{border-color:var(--line)}
 .chk-tbl input[data-chk-memo]:focus{border-color:var(--blue);background:var(--paper);outline:none}
-.chk-status-btn{border:0;border-radius:999px;padding:7px 13px;min-height:40px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;background:var(--lv);color:var(--blue);white-space:nowrap}
+.chk-status-btn{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:7px 13px;min-height:44px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;background:var(--lv);color:var(--blue);white-space:nowrap}
+.chk-status-arrow{font-size:20px;line-height:1;font-weight:900}
 .chk-dirty{color:var(--pen);font-size:12px;font-weight:700;white-space:nowrap}
 .chk-editor-row td{background:var(--bg,#FFF9F2);padding:12px}
 .chk-tbl.math{min-width:760px}
@@ -85,13 +86,13 @@ main:has(.plan-tblwrap){max-width:min(1720px,98vw);padding-left:14px;padding-rig
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p35"></script>
-<script src="js/lib/dg.js?v=20261210p35"></script><script src="js/lib/dg2.js?v=20261210p35"></script><script src="js/content/c1.js?v=20261210p35"></script><script src="js/content/c2.js?v=20261210p35"></script><script src="js/content/c3.js?v=20261210p35"></script><script src="js/content/c4.js?v=20261210p35"></script><script src="js/content/c5.js?v=20261210p35"></script><script src="js/content/c6.js?v=20261210p35"></script><script src="js/content/c7.js?v=20261210p35"></script><script src="js/content/c8.js?v=20261210p35"></script><script src="js/content/c9.js?v=20261210p35"></script><script src="js/content/c10.js?v=20261210p35"></script><script src="js/content/c11.js?v=20261210p35"></script><script src="js/content/c12.js?v=20261210p35"></script><script src="js/content/c13.js?v=20261210p35"></script><script src="js/content/c14.js?v=20261210p35"></script><script src="js/content/c15.js?v=20261210p35"></script><script src="js/content/c16.js?v=20261210p35"></script><script src="js/content/c17.js?v=20261210p35"></script><script src="js/content/c18.js?v=20261210p35"></script><script src="js/content/c19.js?v=20261210p35"></script><script src="js/content/c20.js?v=20261210p35"></script><script src="js/content/c21.js?v=20261210p35"></script><script src="js/content/c22.js?v=20261210p35"></script>
-<script src="js/content/c23.js?v=20261210p35"></script>
-<script src="js/content/c24.js?v=20261210p35"></script>
-<script src="js/content/c25.js?v=20261210p35"></script>
-<script src="js/content/c26.js?v=20261210p35"></script>
-<script src="js/content/c27.js?v=20261210p35"></script>
+<script src="js/lib/config.js?v=20261210p36"></script>
+<script src="js/lib/dg.js?v=20261210p36"></script><script src="js/lib/dg2.js?v=20261210p36"></script><script src="js/content/c1.js?v=20261210p36"></script><script src="js/content/c2.js?v=20261210p36"></script><script src="js/content/c3.js?v=20261210p36"></script><script src="js/content/c4.js?v=20261210p36"></script><script src="js/content/c5.js?v=20261210p36"></script><script src="js/content/c6.js?v=20261210p36"></script><script src="js/content/c7.js?v=20261210p36"></script><script src="js/content/c8.js?v=20261210p36"></script><script src="js/content/c9.js?v=20261210p36"></script><script src="js/content/c10.js?v=20261210p36"></script><script src="js/content/c11.js?v=20261210p36"></script><script src="js/content/c12.js?v=20261210p36"></script><script src="js/content/c13.js?v=20261210p36"></script><script src="js/content/c14.js?v=20261210p36"></script><script src="js/content/c15.js?v=20261210p36"></script><script src="js/content/c16.js?v=20261210p36"></script><script src="js/content/c17.js?v=20261210p36"></script><script src="js/content/c18.js?v=20261210p36"></script><script src="js/content/c19.js?v=20261210p36"></script><script src="js/content/c20.js?v=20261210p36"></script><script src="js/content/c21.js?v=20261210p36"></script><script src="js/content/c22.js?v=20261210p36"></script>
+<script src="js/content/c23.js?v=20261210p36"></script>
+<script src="js/content/c24.js?v=20261210p36"></script>
+<script src="js/content/c25.js?v=20261210p36"></script>
+<script src="js/content/c26.js?v=20261210p36"></script>
+<script src="js/content/c27.js?v=20261210p36"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -1945,7 +1946,7 @@ function resultSec(inp){
       <b>${ev.no}번 ${h(ev.name)}</b>
       <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <span class="tag" style="margin:0;padding:3px 10px;background:${lack?'var(--penbg)':'var(--lv)'};color:${lack?'var(--pen)':'var(--blue)'};border:0">${lack?(ev.checklist?'체크리스트 없음':'근거 부족'):'수준 '+ev.level+(ev.checklist?'':' · '+ev.score+'점')}</span>
-      <button type="button" class="ghost" data-res-open="${ev.no}" aria-expanded="true" style="min-height:36px;padding:4px 12px">문장 편집 닫기 ▴</button></span></div>
+      </span></div>
     ${ev.checklist?'':`<div class="muted">종합 점수 <b>${ev.score}점</b> · 통과 ${ev.passed}/${ev.total}차시(${pct(ev.passRatio)}) · 첫 시도 ${pct(ev.firstAvg)} · 최고 ${pct(ev.bestAvg)} · 설명 도움 없이 ${ev.exSolo}/${ev.exTry}차시${ev.exHelped?' · 도움 받아 '+ev.exHelped+'차시':''}${ev.examBest!==null?' · 시험 단원 '+pct(ev.examBest):''}</div>
     <div class="muted">특징: ${ev.bestTitle?'잘한 차시 '+h(ev.bestTitle):'잘한 차시 없음'}${ev.hardTitle&&ev.hardTitle!==ev.bestTitle?' · 어려워한 차시 '+h(ev.hardTitle)+'('+ev.hardTries+'번 도전'+(ev.hardPassed?', 통과':', 진행 중')+')':''}${ev.retryPass?' · 재도전 통과 '+ev.retryPass+'차시':''}${ev.growth>=0.05?' · 성장 +'+Math.round(ev.growth*100)+'%p':''}${ev.topMiss?' · 설명에서 자주 빠진 것: '+h(ev.topMiss.text)+'('+ev.topMiss.count+'회)':''}</div>
 `}
@@ -1998,7 +1999,7 @@ function resultSec(inp){
       return `<tr data-res-row="${ev.no}"${lack?' class="lack"':''}>
         <td class="c">${ev.no}</td><td>${h(ev.name)}</td>
         ${midCell}
-        <td class="c"><button type="button" class="chk-status-btn" data-res-open="${ev.no}" aria-expanded="${open}">${state} ${open?'▴':'▾'}</button>
+        <td class="c"><button type="button" class="chk-status-btn" data-res-open="${ev.no}" aria-expanded="${open}" aria-label="${ev.no}번 문장 편집 ${open?'닫기':'열기'}">${state}<span class="chk-status-arrow" aria-hidden="true">${open?'▴':'▾'}</span></button>
         ${!math?`<span class="chk-dirty" data-chk-dirty="${ev.no}" ${dirty?'':'hidden'}>저장 안 됨</span>`:''}</td></tr>
       ${open?`<tr class="chk-editor-row"><td colspan="5">${rowHtml(ev)}</td></tr>`:''}`;
     }).join(''):`<tr><td colspan="5"><div class="empty">${R.onlyTodo?'남은 학생이 없어요. 모두 확정·저장했어요.':'학생이 없어요.'}</div></td></tr>`}</tbody>
