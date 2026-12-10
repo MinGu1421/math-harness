@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p22">
-<link rel="stylesheet" href="css/theme.css?v=20261210p22">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p23">
+<link rel="stylesheet" href="css/theme.css?v=20261210p23">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -23,13 +23,13 @@
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p22"></script>
-<script src="js/lib/dg.js?v=20261210p22"></script><script src="js/lib/dg2.js?v=20261210p22"></script><script src="js/content/c1.js?v=20261210p22"></script><script src="js/content/c2.js?v=20261210p22"></script><script src="js/content/c3.js?v=20261210p22"></script><script src="js/content/c4.js?v=20261210p22"></script><script src="js/content/c5.js?v=20261210p22"></script><script src="js/content/c6.js?v=20261210p22"></script><script src="js/content/c7.js?v=20261210p22"></script><script src="js/content/c8.js?v=20261210p22"></script><script src="js/content/c9.js?v=20261210p22"></script><script src="js/content/c10.js?v=20261210p22"></script><script src="js/content/c11.js?v=20261210p22"></script><script src="js/content/c12.js?v=20261210p22"></script><script src="js/content/c13.js?v=20261210p22"></script><script src="js/content/c14.js?v=20261210p22"></script><script src="js/content/c15.js?v=20261210p22"></script><script src="js/content/c16.js?v=20261210p22"></script><script src="js/content/c17.js?v=20261210p22"></script><script src="js/content/c18.js?v=20261210p22"></script><script src="js/content/c19.js?v=20261210p22"></script><script src="js/content/c20.js?v=20261210p22"></script><script src="js/content/c21.js?v=20261210p22"></script><script src="js/content/c22.js?v=20261210p22"></script>
-<script src="js/content/c23.js?v=20261210p22"></script>
-<script src="js/content/c24.js?v=20261210p22"></script>
-<script src="js/content/c25.js?v=20261210p22"></script>
-<script src="js/content/c26.js?v=20261210p22"></script>
-<script src="js/content/c27.js?v=20261210p22"></script>
+<script src="js/lib/config.js?v=20261210p23"></script>
+<script src="js/lib/dg.js?v=20261210p23"></script><script src="js/lib/dg2.js?v=20261210p23"></script><script src="js/content/c1.js?v=20261210p23"></script><script src="js/content/c2.js?v=20261210p23"></script><script src="js/content/c3.js?v=20261210p23"></script><script src="js/content/c4.js?v=20261210p23"></script><script src="js/content/c5.js?v=20261210p23"></script><script src="js/content/c6.js?v=20261210p23"></script><script src="js/content/c7.js?v=20261210p23"></script><script src="js/content/c8.js?v=20261210p23"></script><script src="js/content/c9.js?v=20261210p23"></script><script src="js/content/c10.js?v=20261210p23"></script><script src="js/content/c11.js?v=20261210p23"></script><script src="js/content/c12.js?v=20261210p23"></script><script src="js/content/c13.js?v=20261210p23"></script><script src="js/content/c14.js?v=20261210p23"></script><script src="js/content/c15.js?v=20261210p23"></script><script src="js/content/c16.js?v=20261210p23"></script><script src="js/content/c17.js?v=20261210p23"></script><script src="js/content/c18.js?v=20261210p23"></script><script src="js/content/c19.js?v=20261210p23"></script><script src="js/content/c20.js?v=20261210p23"></script><script src="js/content/c21.js?v=20261210p23"></script><script src="js/content/c22.js?v=20261210p23"></script>
+<script src="js/content/c23.js?v=20261210p23"></script>
+<script src="js/content/c24.js?v=20261210p23"></script>
+<script src="js/content/c25.js?v=20261210p23"></script>
+<script src="js/content/c26.js?v=20261210p23"></script>
+<script src="js/content/c27.js?v=20261210p23"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -359,7 +359,7 @@ function pdfPageText(items,state){
   const headers=lines.map(l=>pdfHeaderCols(l));
   lines.forEach((line,idx)=>{
     const subj=pdfSubjectTitle(line.text);
-    if(subj){state.cols=null;out.push(`## 과목: ${subj}`);out.push(line.text);return}
+    if(subj){state.cols=null;state.subject=subj;out.push(`## 과목: ${subj}`);out.push(line.text);return}
     if(headers[idx]){
       /* 경계 다듬기는 이 표 구간(다음 과목 제목·헤더 전까지)의 본문 글자로 한다. */
       const seg=[];
@@ -381,7 +381,9 @@ function pdfPageText(items,state){
         .map(c=>`[${c.col}] ${pdfMergeItems(c.items)}`).join(' ');
       if(tagged)out.push(tagged);
       for(const c of cells)if(c.items.length){
-        (state.verify.cols[c.col]=state.verify.cols[c.col]||[]).push(pdfMergeItems(c.items));
+        /* 검증 코퍼스는 과목 구간별로 나눠 보관한다. 전 과목을 한 줄로 이으면
+           제안 구간이 다른 과목 단원명까지 넘어가 섞여 나온다. */
+        (state.verify.cols[c.col]=state.verify.cols[c.col]||[]).push({subject:state.subject||'',text:pdfMergeItems(c.items)});
       }
     }else out.push(line.text);
   });
@@ -390,7 +392,7 @@ function pdfPageText(items,state){
 async function pdfText(file){
   const lib=await loadPdfJs();
   const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;
-  const state={cols:null,verify:{cols:{}}};let text='';
+  const state={cols:null,subject:'',verify:{cols:{}}};let text='';
   for(let n=1;n<=doc.numPages;n++){
     const tc=await (await doc.getPage(n)).getTextContent();
     if(text.length<PDF_MAX_CHARS)text+=pdfPageText(tc.items,state)+'\n';
@@ -398,27 +400,36 @@ async function pdfText(file){
   /* 검증 코퍼스는 열 이름별로 보관한다. 칸 값이 줄바꿈으로 끊겨도 같은 열
      코퍼스에서는 이어지므로 부분 문자열로 찾을 수 있다. 열 표시는 넣지 않는다. */
   const corpora={};
-  for(const [col,parts] of Object.entries(state.verify.cols))
-    corpora[col]=parts.join('\n').slice(0,200000);
+  for(const [col,parts] of Object.entries(state.verify.cols)){
+    let total=0;corpora[col]=parts.filter(part=>{total+=part.text.length;return total<=200000});
+  }
   return{text:text.slice(0,PDF_MAX_CHARS).trim(),corpora};
 }
 /* 원문 대조 검증: 공백 모두 제거 + 가운뎃점 통일 후 부분 문자열인지 본다.
    없으면 원문에서 가장 비슷한 구간을 제안한다. 비교 규칙은 normCmp에서 바꾼다. */
-const normCmp=s=>String(s||'').replace(/[·ㆍ･‧․・]/g,'·').replace(/[\s\[\]]+/g,'');
+const normCmp=s=>String(s||'').replace(/[\s\[\]·ㆍ･‧․・.,;:!?·'"“”‘’()<>~\-–—/\\|]+/g,'');
 function pdfCorpusIndex(col){
   const P=ASMT.pdf;
   if(!P.corpora)return[];
   if(!P.corpusIndex){
     P.corpusIndex={};
-    for(const [name,raw] of Object.entries(P.corpora)){
-      let norm='';const map=[];
-      [...raw].forEach((ch,i)=>{const c=normCmp(ch);if(c){norm+=c;map.push(i)}});
-      P.corpusIndex[name]={raw,norm,map};
+    for(const [name,parts] of Object.entries(P.corpora)){
+      /* 같은 과목 구간끼리만 이어 붙인 구간(segment) 단위로 인덱싱한다.
+         구간을 넘나드는 제안은 다른 과목 문구가 섞이므로 만들지 않는다. */
+      const segs=[];let cur=null;
+      for(const part of (Array.isArray(parts)?parts:[{subject:'',text:String(parts||'')}]))
+        if(cur&&cur.subject===part.subject)cur.texts.push(part.text);
+        else{cur={subject:part.subject||'',texts:[part.text]};segs.push(cur)}
+      P.corpusIndex[name]=segs.map(seg=>{
+        const raw=seg.texts.join('\n');let norm='';const map=[];
+        [...raw].forEach((ch,i)=>{const c=normCmp(ch);if(c){norm+=c;map.push(i)}});
+        return{raw,norm,map,subject:seg.subject};
+      });
     }
   }
-  /* 칸 대조는 같은 열 코퍼스 안에서만 한다. 열을 모르면 전체를 본다. */
-  if(col)return P.corpusIndex[col]?[P.corpusIndex[col]]:[];
-  return Object.values(P.corpusIndex);
+  /* 칸 대조는 같은 열·같은 과목 구간 안에서만 한다. 열을 모르면 전체를 본다. */
+  if(col)return P.corpusIndex[col]||[];
+  return Object.values(P.corpusIndex).flat();
 }
 function pdfSuggest(nv,col){
   const indexes=pdfCorpusIndex(col);if(!indexes.length||!nv)return'';
@@ -438,10 +449,10 @@ function pdfSuggest(nv,col){
     let at=corpus.indexOf(preProbe),tries=0;
     while(at>=0&&tries<50){
       tries++;
-      let end=at+nv.length+6;
+      let end=at+nv.length+2;
       if(sufProbe){
         const sAt=corpus.indexOf(sufProbe,at+preProbe.length);
-        if(sAt>=0&&sAt-at<=nv.length+40)end=sAt+sufProbe.length;
+        if(sAt>=0&&sAt-at<=nv.length+8)end=sAt+sufProbe.length;
       }
       const score=preLen+sufLen-Math.abs((end-at)-nv.length)/4+order*0.3;
       if(!best||score>best.score)best={idx,from:at,to:Math.min(corpus.length,end),score};
@@ -456,8 +467,20 @@ function pdfSuggest(nv,col){
   const {idx,from,to}=best;
   const oFrom=idx.map[from]??0;
   const oTo=(idx.map[Math.min(idx.norm.length-1,to-1)]??oFrom)+1;
-  /* 제안 구간 끝의 다음 단원 번호와, 줄바꿈으로 생긴 한 글자 토막 공백을 정리한다. */
-  return idx.raw.slice(oFrom,oTo).replace(/\s+/g,' ').trim().replace(/\s+\d+\.$/,'');
+  let sug=idx.raw.slice(oFrom,oTo).replace(/\s+/g,' ').trim();
+  /* 다음 단원 번호(예: " 7. ")가 나오면 그 앞까지만 제안한다. 이웃 단원 문구가
+     섞인 제안을 "제안으로 바꾸기"로 넣는 사고를 막는다. */
+  const nextUnit=sug.slice(4).search(/\s\d{1,2}\.(?=\s|$)/);
+  if(nextUnit>=0)sug=sug.slice(0,nextUnit+4).trim();
+  sug=sug.replace(/\s+\d+\.$/,'').trim();
+  /* 제안이 값과 충분히 비슷할 때만 돌려준다. 비슷하지 않으면 경고만 띄우고
+     바꾸기 버튼은 보여주지 않는다(pdfWarnHtml이 빈 제안을 처리한다). */
+  const ns=normCmp(sug);if(!ns)return'';
+  const dp=Array.from({length:nv.length+1},()=>new Array(ns.length+1).fill(0));
+  for(let i=1;i<=nv.length;i++)for(let j=1;j<=ns.length;j++)
+    dp[i][j]=nv[i-1]===ns[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  const sim=2*dp[nv.length][ns.length]/(nv.length+ns.length);
+  return sim>=0.72?sug:'';
 }
 /* 값이 어느 코퍼스에든 있으면 '', 없으면 제안 구간(없으면 null)을 돌려준다. */
 /* 칸 경계에서 글자 한두 개가 이웃 열로 밀리거나 기호가 끼어도, 원문 구간과
