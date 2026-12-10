@@ -53,7 +53,10 @@
   }
 
   function setFieldValue(el, text) {
-    el.focus();
+    /* el.focus()를 부르지 않는다. 배너 버튼을 눌러 포커스가 페이지 밖으로
+       나간 뒤 다시 focus()하면 NEIS 표가 행 활성화를 다시 하면서 편집 칸이
+       다음 행으로 이동해, 첫 문장이 한 행 밀려 들어갈 수 있다.
+       값 설정과 input/change 이벤트만으로 NEIS가 인식하게 한다. */
     if (el.isContentEditable) {
       el.textContent = text;
     } else {
@@ -158,10 +161,10 @@
 
   /* ---------- 시작 칸 고르기 ---------- */
   function pickCandidate(target) {
-    const active = document.activeElement;
-    if (isTextField(active) && isVisible(active)) return active;
+    /* 클릭한 칸을 최우선으로 쓴다. document.activeElement를 먼저 쓰면
+       이전에 활성화돼 있던 다른 행의 편집 칸이 시작 칸으로 잡혀
+       첫 문장이 한 행 밀려 들어간다. */
     if (isTextField(target) && isVisible(target)) return target;
-    /* 클릭한 요소(SPAN 등) 안에 입력 칸이 생겼으면 그것을 쓴다. */
     if (target && target.querySelectorAll) {
       const inner0 = Array.from(target.querySelectorAll('textarea, input, [contenteditable]'))
         .filter((el) => isTextField(el) && isVisible(el));
@@ -172,6 +175,13 @@
       const inner = Array.from(cell.querySelectorAll('textarea, input, [contenteditable]'))
         .filter((el) => isTextField(el) && isVisible(el));
       if (inner.length) return inner[0];
+    }
+    /* activeElement는 클릭한 칸과 같은 행일 때만 인정한다. */
+    const active = document.activeElement;
+    if (isTextField(active) && isVisible(active)) {
+      const targetRow = target && target.closest ? target.closest('tr, [role="row"]') : null;
+      const activeRow = active.closest ? active.closest('tr, [role="row"]') : null;
+      if (!targetRow || (activeRow && activeRow === targetRow)) return active;
     }
     return null;
   }
@@ -300,17 +310,56 @@
     return Array.from(row.parentElement.children).indexOf(row);
   }
 
-  /* 행 안 번호 셀에서 학생 번호를 읽는다. "1" 또는 "1번" 형태만 인정한다. */
+  /* 헤더에서 열 위치를 찾는다. NEIS 표는 반/번호·성명 열이 고정돼 있어
+     헤더 기준으로 읽는 편이 셀 텍스트를 훑는 것보다 안정적이다. */
+  function headerColIndex(row, keywords) {
+    const table = row && row.closest ? row.closest('table') : null;
+    if (!table) return -1;
+    const heads = Array.from(table.querySelectorAll('thead th, thead td'));
+    for (let i = 0; i < heads.length; i++) {
+      const t = (heads[i].textContent || '').replace(/\s+/g, '');
+      if (keywords.some((k) => t.indexOf(k) !== -1)) return i;
+    }
+    return -1;
+  }
+
+  function cellNumber(cell) {
+    if (!cell) return null;
+    /* 체크박스·선택 칸이 섞인 셀은 번호 셀이 아니다. */
+    if (cell.querySelector && cell.querySelector('select, textarea')) return null;
+    const text = (cell.textContent || '').trim();
+    let m = text.match(/^(\d{1,3})$/);
+    if (m) return Number(m[1]);
+    m = text.match(/(?:^|\s)(\d{1,3})번(?:\s|$)/);
+    if (m) return Number(m[1]);
+    /* "5-1"처럼 반-번호로 적힌 경우 뒤 숫자가 번호다. */
+    m = text.match(/^(\d{1,2})\s*[-/]\s*(\d{1,3})$/);
+    if (m) return Number(m[2]);
+    return null;
+  }
+
+  /* 행 안 번호 셀에서 학생 번호를 읽는다. */
   function rowNumber(row) {
     if (!row || !row.children) return null;
-    for (const cell of Array.from(row.children)) {
-      const text = (cell.textContent || '').trim();
-      let m = text.match(/^(\d{1,3})$/);
-      if (m) return Number(m[1]);
-      m = text.match(/(?:^|\s)(\d{1,3})번(?:\s|$)/);
-      if (m) return Number(m[1]);
+    const cells = Array.from(row.children);
+    const idx = headerColIndex(row, ['반/번호', '번호']);
+    if (idx >= 0 && cells[idx]) {
+      const n = cellNumber(cells[idx]);
+      if (n !== null) return n;
+    }
+    for (const cell of cells) {
+      const n = cellNumber(cell);
+      if (n !== null) return n;
     }
     return null;
+  }
+
+  function rowName(row) {
+    if (!row || !row.children) return '';
+    const cells = Array.from(row.children);
+    const idx = headerColIndex(row, ['성명', '이름']);
+    if (idx >= 0 && cells[idx]) return (cells[idx].textContent || '').trim();
+    return '';
   }
 
   /* 목표 행이 목표 학생의 행인지 대조한다. 번호나 이름을 읽을 수 있고
@@ -322,8 +371,12 @@
       return { ok: false, reason: '목표 행 번호가 ' + num + '번이라 ' + student.no + '번 학생과 달라요' };
     }
     const name = (student.name || '').trim();
+    const cellName = rowName(row);
+    if (name.length >= 2 && cellName && cellName !== name) {
+      return { ok: false, reason: '목표 행 이름이 ' + cellName + '이라 ' + name + ' 학생과 달라요' };
+    }
     const rowText = (row.textContent || '').replace(/\s+/g, ' ').trim();
-    if (name.length >= 2 && rowText && rowText.indexOf(name) === -1) {
+    if (name.length >= 2 && !cellName && rowText && rowText.indexOf(name) === -1) {
       return { ok: false, reason: '목표 행에서 ' + name + ' 학생 이름을 찾지 못했어요' };
     }
     return { ok: true };
@@ -378,9 +431,18 @@
       if (target.scrollIntoView) target.scrollIntoView({ block: 'center' });
     } catch (e) { /* 무시 */ }
     await sleep(60);
-    fireMouse(target, 'mousedown');
-    fireMouse(target, 'mouseup');
-    if (target.click) target.click();
+    /* 실제 사용자 클릭처럼 셀 안쪽 요소(SPAN 등)를 한 번만 클릭한다.
+       NEIS는 셀(td)이 아니라 안쪽 요소의 클릭을 듣는 경우가 있다. */
+    let hit = target;
+    const r = rectOf(target);
+    if (r && document.elementFromPoint) {
+      const at = document.elementFromPoint(
+        Math.round((r.left + r.right) / 2), Math.round((r.top + r.bottom) / 2));
+      if (at && target.contains && target.contains(at) && !isOurUi(at)) hit = at;
+    }
+    fireMouse(hit, 'mousedown');
+    fireMouse(hit, 'mouseup');
+    if (hit.click) hit.click();
   }
 
   /* 행 구조가 없을 때만 쓰는 위치 기반 후보. 가장 가까운 아래쪽
@@ -497,7 +559,11 @@
   function diagSummary(refInfo, diag) {
     const active = document.activeElement;
     const { row } = refInfo && refInfo.el ? findRowCell(refInfo.el) : { row: null };
-    return '진단: 입력칸 ' + collectFields().length + '개 · 현재칸 ' +
+    const curNum = row ? rowNumber(row) : null;
+    return '진단: 시작행 ' + (diag.startRowNum != null ? diag.startRowNum + '번' : '모름') +
+      ' · 현재행 ' + (curNum != null ? curNum + '번' : '모름') +
+      ' · 목표학생 ' + (diag.targetNo != null ? diag.targetNo + '번' : '모름') +
+      ' · 입력칸 ' + collectFields().length + '개 · 현재칸 ' +
       ((refInfo && refInfo.el && refInfo.el.tagName) || '없음') +
       ' · 행구조 ' + (row ? '있음' : '없음') +
       ' · 시도 ' + (diag.tried.length ? diag.tried.join(',') : '없음') +
@@ -517,6 +583,7 @@
       showOverlay(msg); hideOverlay(20000);
       return { ok: true };
     }
+    const startRowNum = rowNumber(rowOf(el));
     let refInfo = { el, rect: rectOf(el), row: rowOf(el), rowIdx: rowIndex(rowOf(el)) };
     state.running = true;
     state.stop = false;
@@ -525,7 +592,7 @@
       for (let i = 0; i < students.length; i++) {
         if (state.stop) break;
         if (i > 0) {
-          const diag = { tried: [] };
+          const diag = { tried: [], startRowNum, targetNo: students[i] && students[i].no };
           el = await openNextField(refInfo, used, diag, students[i]);
           if (!el) {
             const msg = '다음 학생 칸을 안전하게 찾지 못해 ' + filled + '명까지만 입력했어요. ' +
@@ -545,8 +612,18 @@
           }
           refInfo = { el, rect: rectOf(el) || refInfo.rect, row: elRow, rowIdx: rowIndex(elRow) };
         }
-        used.add(el);
         const s = students[i];
+        /* 채우기 직전 마지막 대조: 칸이 속한 행이 이 학생 행이 아니면
+           채우지 않고 멈춘다. 한 행 밀려 들어가는 것을 여기서 막는다. */
+        const preCheck = verifyRow(rowOf(el), s);
+        if (!preCheck.ok) {
+          const diag = { tried: [], startRowNum, targetNo: s && s.no };
+          const msg = '채우려는 칸의 행이 학생과 달라 멈췄어요. ' + preCheck.reason +
+            '. ' + filled + '명까지만 입력했어요. ' + diagSummary(refInfo, diag);
+          showOverlay(msg); hideOverlay(20000);
+          return { ok: true };
+        }
+        used.add(el);
         const label = (s.no ? s.no + '번 ' : '') + (s.name || '');
         if (fieldValue(el).trim() && fieldValue(el).trim() !== s.text.trim()) {
           if (overwrite === 'skip') {
@@ -562,7 +639,17 @@
             continue;
           }
         }
+        const rowBefore = rowOf(el);
         setFieldValue(el, s.text);
+        if (rowBefore && rowOf(el) && rowOf(el) !== rowBefore) {
+          /* 값이 다른 행으로 옮겨 갔으면 비워 되돌리고 멈춘다. */
+          try { setFieldValue(el, ''); } catch (e) { /* 무시 */ }
+          const diag = { tried: [], startRowNum, targetNo: s && s.no };
+          const msg = '입력 중 행이 바뀌어 되돌리고 멈췄어요. ' + filled +
+            '명까지만 입력했어요. ' + diagSummary(refInfo, diag);
+          showOverlay(msg); hideOverlay(20000);
+          return { ok: true };
+        }
         /* 채운 뒤 현재 행 위치를 기록해 다음 목표 행 계산에 쓴다.
            채우면서 칸/행이 다시 그려졌을 수 있어 다시 찾는다. */
         refInfo = {
