@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p24">
-<link rel="stylesheet" href="css/theme.css?v=20261210p24">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p25">
+<link rel="stylesheet" href="css/theme.css?v=20261210p25">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -23,13 +23,13 @@
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p24"></script>
-<script src="js/lib/dg.js?v=20261210p24"></script><script src="js/lib/dg2.js?v=20261210p24"></script><script src="js/content/c1.js?v=20261210p24"></script><script src="js/content/c2.js?v=20261210p24"></script><script src="js/content/c3.js?v=20261210p24"></script><script src="js/content/c4.js?v=20261210p24"></script><script src="js/content/c5.js?v=20261210p24"></script><script src="js/content/c6.js?v=20261210p24"></script><script src="js/content/c7.js?v=20261210p24"></script><script src="js/content/c8.js?v=20261210p24"></script><script src="js/content/c9.js?v=20261210p24"></script><script src="js/content/c10.js?v=20261210p24"></script><script src="js/content/c11.js?v=20261210p24"></script><script src="js/content/c12.js?v=20261210p24"></script><script src="js/content/c13.js?v=20261210p24"></script><script src="js/content/c14.js?v=20261210p24"></script><script src="js/content/c15.js?v=20261210p24"></script><script src="js/content/c16.js?v=20261210p24"></script><script src="js/content/c17.js?v=20261210p24"></script><script src="js/content/c18.js?v=20261210p24"></script><script src="js/content/c19.js?v=20261210p24"></script><script src="js/content/c20.js?v=20261210p24"></script><script src="js/content/c21.js?v=20261210p24"></script><script src="js/content/c22.js?v=20261210p24"></script>
-<script src="js/content/c23.js?v=20261210p24"></script>
-<script src="js/content/c24.js?v=20261210p24"></script>
-<script src="js/content/c25.js?v=20261210p24"></script>
-<script src="js/content/c26.js?v=20261210p24"></script>
-<script src="js/content/c27.js?v=20261210p24"></script>
+<script src="js/lib/config.js?v=20261210p25"></script>
+<script src="js/lib/dg.js?v=20261210p25"></script><script src="js/lib/dg2.js?v=20261210p25"></script><script src="js/content/c1.js?v=20261210p25"></script><script src="js/content/c2.js?v=20261210p25"></script><script src="js/content/c3.js?v=20261210p25"></script><script src="js/content/c4.js?v=20261210p25"></script><script src="js/content/c5.js?v=20261210p25"></script><script src="js/content/c6.js?v=20261210p25"></script><script src="js/content/c7.js?v=20261210p25"></script><script src="js/content/c8.js?v=20261210p25"></script><script src="js/content/c9.js?v=20261210p25"></script><script src="js/content/c10.js?v=20261210p25"></script><script src="js/content/c11.js?v=20261210p25"></script><script src="js/content/c12.js?v=20261210p25"></script><script src="js/content/c13.js?v=20261210p25"></script><script src="js/content/c14.js?v=20261210p25"></script><script src="js/content/c15.js?v=20261210p25"></script><script src="js/content/c16.js?v=20261210p25"></script><script src="js/content/c17.js?v=20261210p25"></script><script src="js/content/c18.js?v=20261210p25"></script><script src="js/content/c19.js?v=20261210p25"></script><script src="js/content/c20.js?v=20261210p25"></script><script src="js/content/c21.js?v=20261210p25"></script><script src="js/content/c22.js?v=20261210p25"></script>
+<script src="js/content/c23.js?v=20261210p25"></script>
+<script src="js/content/c24.js?v=20261210p25"></script>
+<script src="js/content/c25.js?v=20261210p25"></script>
+<script src="js/content/c26.js?v=20261210p25"></script>
+<script src="js/content/c27.js?v=20261210p25"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -168,6 +168,7 @@ const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:nul
   pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',corpora:null,corpusIndex:null},
   scan:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:''},
   plan:{list:null,loading:false,busy:false,msg:'',err:'',openKey:null,edits:{},armDel:null},
+  catalog:{list:null,loading:false,err:''},
   res:{stdId:null,roster:null,saved:{},checks:{},chkEdits:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null,folded:{},onlyTodo:false,neis:{open:false,idx:0,done:{},skipped:{},msg:''}}};
 /* 인식 로딩 표시: 시작 시각을 상태에 보관해 1분 자동 새로고침으로 화면이 다시 그려져도 경과 시간이 이어진다.
    1초 타이머는 경과 시간 글자만 바꾸고 화면 전체를 다시 그리지 않아 입력 포커스를 건드리지 않는다. */
@@ -191,7 +192,9 @@ const asmtErr=e=>/checklist/.test(e.message)?'체크리스트 저장 기능이 �
 async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
   try{ASMT.list=await call('cv_assessment_list',{p_class:A.cls,p_pw:A.pw});ASMT.err='';
     try{ASMT.plan.list=await call('cv_assessment_plan_list',{p_class:A.cls,p_pw:A.pw});ASMT.plan.err=''}
-    catch(e){ASMT.plan.list=[];ASMT.plan.err=/cv_assessment_plan|function|schema cache|404/.test(e.message)?'계획 편집은 마이그레이션 0019 적용 뒤 사용할 수 있어요.':asmtErr(e)}}
+    catch(e){ASMT.plan.list=[];ASMT.plan.err=/cv_assessment_plan|function|schema cache|404/.test(e.message)?'계획 편집은 마이그레이션 0019 적용 뒤 사용할 수 있어요.':asmtErr(e)}
+    try{ASMT.catalog.list=await call('cv_standard_catalog_list',{p_class:A.cls,p_pw:A.pw,p_subject:''});ASMT.catalog.err=''}
+    catch(e){ASMT.catalog.list=[];ASMT.catalog.err=/cv_standard_catalog|function|schema cache|404/.test(e.message)?'성취기준 목록은 마이그레이션 0020 적용 뒤 사용할 수 있어요. 직접 입력은 그대로 돼요.':asmtErr(e)}}
   catch(e){ASMT.list=[];ASMT.err=asmtErr(e)}
   ASMT.loading=false;if(PAGE==='assess')view()}
 const unitName=id=>UID[id]?`${UID[id].sem||'5-1'} · ${UID[id].no} ${UID[id].t}`:id;
@@ -214,6 +217,7 @@ function assessSec(){
   <div style="display:flex;flex-wrap:wrap;gap:6px">${subjPills}</div></section>`+planSec(inp)+pdfSec(inp)+`<section class="card"><h2>${h(ASMT.subject)} 수행평가 성취기준</h2>
   <p class="muted">${ASMT.subject==='수학'?'성취기준과 평가요소를 입력하고 관련 단원을 연결해 두면, 아래에서 학생별 근거와 문장 초안을 만들 수 있어요.':'성취기준과 평가요소를 입력해 두면, 아래에서 학생별 체크리스트를 기록하고 문장 초안을 만들 수 있어요. 단원 연결은 필요 없어요.'}</p>
   <form id="asmtf" style="display:grid;gap:4px">
+    ${catPickerHtml(inp,f.subject,'form')}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
       <span><label for="as-subject">과목</label><select id="as-subject" style="${inp}">${[...new Set([...ASMT_SUBJECTS,f.subject])].map(s=>`<option value="${h(s)}" ${s===f.subject?'selected':''}>${h(s)}</option>`).join('')}</select></span>
       <span><label for="as-code">성취기준 코드 (선택)</label><input id="as-code" maxlength="30" placeholder="예: 6수01-01" value="${h(f.code)}" style="${inp}"></span></div>
@@ -235,6 +239,40 @@ function assessSec(){
   ${ASMT.list===null?'<div class="empty">불러오는 중…</div>':list?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;align-items:stretch">${list}</div>`:'<div class="empty">아직 저장한 성취기준이 없어요. 위에서 첫 성취기준을 입력해 보세요.</div>'}</section>`+resultSec(inp);
 }
 
+
+
+/* 성취기준 카탈로그(0020): 서버에 저장된 과목별 성취기준 목록에서 검색해 골라 넣는다.
+   검색 규칙은 catSearch, 목록 표시는 catPickerHtml에서 바꾼다. 직접 입력도 그대로 된다. */
+const catNorm=s=>String(s||'').replace(/[\s\[\]]+/g,'').toLowerCase();
+function catSearch(subject,q){
+  const nq=catNorm(q);
+  return (ASMT.catalog.list||[]).filter(c=>c.subject===subject)
+    .filter(c=>!nq||catNorm(c.code).includes(nq)||catNorm(c.text).includes(nq)||catNorm(c.area).includes(nq))
+    .slice(0,8);
+}
+function catResultsHtml(subject,q){
+  const hits=catSearch(subject,q);
+  if(!(ASMT.catalog.list||[]).some(c=>c.subject===subject))
+    return `<div class="muted" style="font-size:13px">${h(ASMT.catalog.err||'이 과목 성취기준 목록이 아직 없어요. 직접 입력해 주세요.')}</div>`;
+  if(!hits.length)return '<div class="muted" style="font-size:13px">찾는 성취기준이 없어요. 직접 입력해 주세요.</div>';
+  return hits.map(c=>`<button type="button" class="ghost" data-cat-pick="${c.id}" style="display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;margin-top:4px"><b>${h(normCode(c.code))}</b> ${h(c.text)}${c.area?` <span class="muted">· ${h(c.area)}</span>`:''}</button>`).join('');
+}
+function catPickerHtml(inp,subject,target){
+  return `<div style="display:grid;gap:4px">
+    <label>성취기준 목록에서 골라 넣기 <span class="muted">(코드나 문장 일부로 검색)</span></label>
+    <input data-cat-q="${target}" data-cat-subject="${h(subject)}" placeholder="예: 6수01 또는 분수" autocomplete="off" style="${inp}">
+    <div data-cat-results="${target}"></div></div>`;
+}
+function bindCatPickers(onPick){
+  document.querySelectorAll('[data-cat-q]').forEach(el=>{
+    const box=document.querySelector(`[data-cat-results="${el.dataset.catQ}"]`);
+    const draw=()=>{box.innerHTML=catResultsHtml(el.dataset.catSubject,el.value);
+      box.querySelectorAll('[data-cat-pick]').forEach(b=>b.onclick=()=>{
+        const c=(ASMT.catalog.list||[]).find(x=>x.id===+b.dataset.catPick);
+        if(c)onPick(el.dataset.catQ,c)});};
+    el.oninput=draw;draw();
+  });
+}
 
 /* 수행평가 계획 편집: 앱에서 계획을 정하는 것이 원본이고, 다음 단계에서 hwpx로 내보낸다.
    평가 1건 = 계획 카드 1장(시기·단원명·평가 영역·평가 요소·수업·평가 방법·평가 기준 상·중·하
@@ -311,6 +349,7 @@ function planSec(inp){
         return `<button type="button" data-plan-unit="${card.key}:${u.id}" aria-pressed="${on}" style="border-radius:999px;padding:6px 12px;min-height:40px;border:2px solid ${on?'var(--blue)':'var(--line)'};background:${on?'var(--lv)':'var(--paper)'};color:var(--ink);font-weight:${on?'700':'500'}">${on?'✓ ':''}${h(u.no)} ${h(u.t)}</button>`}).join(' ')}</div></details>`:'';
     return `<div style="border:2px solid var(--blue);border-radius:18px;padding:12px 14px;background:var(--paper);display:grid;gap:8px">${head}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">${fields}</div>
+      ${catPickerHtml(inp,e.subject,'plan:'+card.key)}
       ${stdRows}
       <span><button type="button" class="ghost" data-plan-std-add="${card.key}">성취기준 추가</button></span>
       ${unitPills}
@@ -1733,6 +1772,14 @@ function bindResults(){
 
 function bindAssess(){
   bindPlan();bindPdf();bindResults();
+  bindCatPickers((target,c)=>{
+    if(target==='form'){ASMT.f.code=normCode(c.code);ASMT.f.standard=c.text;ASMT.f.subject=c.subject;ASMT.subject=c.subject;view();return}
+    const key=target.slice(5),e=ASMT.plan.edits[key];if(!e)return;
+    const empty=e.standards.find(s=>!s.text.trim()&&!s.code.trim());
+    if(empty){empty.code=normCode(c.code);empty.text=c.text}
+    else e.standards.push({id:null,code:normCode(c.code),text:c.text,units:e.standards[0]?[...e.standards[0].units]:[]});
+    if(!e.area&&c.area)e.area=c.area;
+    view()});
   document.querySelectorAll('[data-asmt-subject]').forEach(b=>b.onclick=()=>{
     ASMT.subject=b.dataset.asmtSubject;
     if(!ASMT.f.id)ASMT.f={id:null,subject:ASMT.subject,code:'',standard:'',element:'',units:[]};
