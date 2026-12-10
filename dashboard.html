@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p6">
-<link rel="stylesheet" href="css/theme.css?v=20261210p6">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p7">
+<link rel="stylesheet" href="css/theme.css?v=20261210p7">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p6"></script>
-<script src="js/lib/dg.js?v=20261210p6"></script><script src="js/lib/dg2.js?v=20261210p6"></script><script src="js/content/c1.js?v=20261210p6"></script><script src="js/content/c2.js?v=20261210p6"></script><script src="js/content/c3.js?v=20261210p6"></script><script src="js/content/c4.js?v=20261210p6"></script><script src="js/content/c5.js?v=20261210p6"></script><script src="js/content/c6.js?v=20261210p6"></script><script src="js/content/c7.js?v=20261210p6"></script><script src="js/content/c8.js?v=20261210p6"></script><script src="js/content/c9.js?v=20261210p6"></script><script src="js/content/c10.js?v=20261210p6"></script><script src="js/content/c11.js?v=20261210p6"></script><script src="js/content/c12.js?v=20261210p6"></script><script src="js/content/c13.js?v=20261210p6"></script><script src="js/content/c14.js?v=20261210p6"></script><script src="js/content/c15.js?v=20261210p6"></script><script src="js/content/c16.js?v=20261210p6"></script><script src="js/content/c17.js?v=20261210p6"></script><script src="js/content/c18.js?v=20261210p6"></script><script src="js/content/c19.js?v=20261210p6"></script><script src="js/content/c20.js?v=20261210p6"></script><script src="js/content/c21.js?v=20261210p6"></script><script src="js/content/c22.js?v=20261210p6"></script>
-<script src="js/content/c23.js?v=20261210p6"></script>
-<script src="js/content/c24.js?v=20261210p6"></script>
-<script src="js/content/c25.js?v=20261210p6"></script>
-<script src="js/content/c26.js?v=20261210p6"></script>
-<script src="js/content/c27.js?v=20261210p6"></script>
+<script src="js/lib/config.js?v=20261210p7"></script>
+<script src="js/lib/dg.js?v=20261210p7"></script><script src="js/lib/dg2.js?v=20261210p7"></script><script src="js/content/c1.js?v=20261210p7"></script><script src="js/content/c2.js?v=20261210p7"></script><script src="js/content/c3.js?v=20261210p7"></script><script src="js/content/c4.js?v=20261210p7"></script><script src="js/content/c5.js?v=20261210p7"></script><script src="js/content/c6.js?v=20261210p7"></script><script src="js/content/c7.js?v=20261210p7"></script><script src="js/content/c8.js?v=20261210p7"></script><script src="js/content/c9.js?v=20261210p7"></script><script src="js/content/c10.js?v=20261210p7"></script><script src="js/content/c11.js?v=20261210p7"></script><script src="js/content/c12.js?v=20261210p7"></script><script src="js/content/c13.js?v=20261210p7"></script><script src="js/content/c14.js?v=20261210p7"></script><script src="js/content/c15.js?v=20261210p7"></script><script src="js/content/c16.js?v=20261210p7"></script><script src="js/content/c17.js?v=20261210p7"></script><script src="js/content/c18.js?v=20261210p7"></script><script src="js/content/c19.js?v=20261210p7"></script><script src="js/content/c20.js?v=20261210p7"></script><script src="js/content/c21.js?v=20261210p7"></script><script src="js/content/c22.js?v=20261210p7"></script>
+<script src="js/content/c23.js?v=20261210p7"></script>
+<script src="js/content/c24.js?v=20261210p7"></script>
+<script src="js/content/c25.js?v=20261210p7"></script>
+<script src="js/content/c26.js?v=20261210p7"></script>
+<script src="js/content/c27.js?v=20261210p7"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -322,69 +322,91 @@ function bindPdf(){
   };
 }
 
-/* 수행평가 2단계: 학생별 근거 표, 규칙 기반 문장 초안, 교사 확정, 내보내기.
+/* 수행평가 2단계: 학생별 근거 표, 특징 조합 문장 초안, 교사 확정, 내보내기.
    근거는 대시보드가 이미 불러온 DATA(mh_events)에서 계산한다. 이름은 표시용으로만 쓴다.
-   수준 판정 기준은 RES_LEVEL, 문장 틀은 RES_TPL에서 바꾼다. */
-const RES_LEVEL={lackTry:0.3,highPass:0.9,midPass:0.6,highScore:0.9,exam:0.8};
-const RES_TPL={
-'상':[
- '{unit}에서 {element}를 정확히 수행하며, 풀이 과정을 근거를 들어 설명할 수 있음.',
- '{element}를 스스로 해결하고, {best} 차시에서는 흔들림 없이 정답을 찾아냄.',
- '{unit}의 핵심 개념을 잘 이해하여 {element}를 능숙하게 수행함.',
- '{best} 차시를 비롯한 여러 차시에서 높은 성취를 보이며 {element}를 자신 있게 수행함.'],
-'중':[
- '{unit}에서 {element}를 대체로 수행할 수 있으며, 익숙한 문제에서는 풀이 과정을 설명할 수 있음.',
- '{element}의 기본 방법을 이해하고 있으며, {best} 차시에서는 스스로 문제를 해결함.',
- '{unit} 학습에 꾸준히 참여하여 {element}를 수행할 수 있게 되었음.',
- '{element}를 수행하는 데 필요한 개념을 이해하고, 연습을 통해 정확도가 높아지고 있음.'],
-'하':[
- '{unit}에서 {element}의 기본 개념을 이해하는 중이며, 안내가 있으면 문제를 해결할 수 있음.',
- '{element}를 수행하기 위해 노력하고 있으며, 기초 개념을 다지는 연습이 더 필요함.',
- '{best} 차시에서는 도움을 받아 문제를 해결하였고, {element}의 기본 방법을 익혀 가는 중임.',
- '{unit}의 기초 내용을 학습 중이며, 단계별 안내와 반복 연습을 통해 성취가 기대됨.']};
-const RES_SECOND={
- explain:'자신의 풀이를 말로 설명하는 활동에서도 개념을 연결해 표현함.',
- growth:'처음보다 점수가 오르는 등 연습을 통해 성장하는 모습이 보임.',
- steady:'어려운 차시도 포기하지 않고 다시 도전하여 통과함.',
- exam:'단원 평가에서도 학습 내용을 잘 적용함.',
- plain:'수업 활동에 성실히 참여함.'};
+   종합 점수 가중치는 RES_SCORE, 수준 기준은 RES_LEVEL에서 바꾼다.
+   재도전 통과는 감점하지 않고 성장 근거로만 쓴다. 학급 내 강제 비율 배분은 하지 않는다. */
+const RES_SCORE={pass:30,first:25,best:15,explain:20,exam:10};
+const RES_LEVEL={lackTry:0.3,high:85,mid:60,highPass:0.9,highFirst:0.75,highExplain:0.5};
 function resStd(){return (ASMT.list||[]).find(a=>a.id===ASMT.res.stdId)||null}
 function resEvidence(std){
   const stages=ST.filter(t=>(std.units||[]).includes(t.u)),ids=new Set(stages.map(t=>t.id));
+  const title={};stages.forEach(t=>title[t.id]=t.t);
   const roster=ASMT.res.roster&&ASMT.res.roster.length?ASMT.res.roster
     :analyze().map(s=>({no:s.no,name:s.name||''}));
   return roster.map(stu=>{
     const ev=DATA.filter(e=>e.student_no===stu.no);
-    const quiz={},expl={};let tries=0,examBest=null;
+    const quiz={},expl={};let tries=0,examBest=null,examFirst=null;
     for(const e of ev){
       if(e.kind==='quiz'&&ids.has(e.stage)){tries++;
-        const q=quiz[e.stage]||(quiz[e.stage]={tries:0,passed:false,first:null,best:0,total:e.total||0});
-        q.tries++;if(e.passed)q.passed=true;
-        const r=e.total?(e.score||0)/e.total:0;if(q.first===null)q.first=r;q.best=Math.max(q.best,r);q.total=e.total||q.total}
+        const q=quiz[e.stage]||(quiz[e.stage]={tries:0,passed:false,first:null,best:0,firstPass:false});
+        q.tries++;const r=e.total?(e.score||0)/e.total:0;
+        if(q.first===null){q.first=r;q.firstPass=!!e.passed}
+        if(e.passed)q.passed=true;q.best=Math.max(q.best,r)}
       if(e.kind==='explain'&&ids.has(e.stage)){
-        const x=expl[e.stage]||(expl[e.stage]={tries:0,passed:false,helped:false});
-        x.tries++;if(e.passed){x.passed=true;if(e.detail?.helped)x.helped=true}}
-      if(e.kind==='exam'&&e.detail?.per){for(const u of (std.units||[])){
-        const p=e.detail.per[u];if(Array.isArray(p)&&p[1]>0){
-          const r=p[0]/p[1];examBest=examBest===null?r:Math.max(examBest,r)}}}
+        const x=expl[e.stage]||(expl[e.stage]={events:0,passed:false,helped:false,chkBest:0,miss:{}});
+        x.events++;
+        const chk=Array.isArray(e.detail?.chk)?e.detail.chk:null;
+        if(chk&&chk.length){
+          x.chkBest=Math.max(x.chkBest,chk.filter(Boolean).length/chk.length);
+          const rub=SID[e.stage]?.rub||[];
+          chk.forEach((ok,i)=>{if(!ok&&rub[i]&&typeof rub[i][1]==='string'){
+            const key=rub[i][1].replace(/\?$/,'');x.miss[key]=(x.miss[key]||0)+1}})}
+        if(e.passed){x.passed=true;if(e.detail?.helped)x.helped=true}}
+      if(e.kind==='exam'&&e.detail?.per){let got=0,tot=0;
+        for(const u of (std.units||[])){const pp=e.detail.per[u];
+          if(Array.isArray(pp)&&pp[1]>0){got+=pp[0];tot+=pp[1]}}
+        if(tot>0){const r=got/tot;if(examFirst===null)examFirst=r;
+          examBest=examBest===null?r:Math.max(examBest,r)}}
     }
-    const attempted=Object.keys(quiz).length,passed=Object.values(quiz).filter(q=>q.passed).length;
-    const qs=Object.values(quiz);
+    const total=stages.length;
+    const qIds=Object.keys(quiz),attempted=qIds.length;
+    const passed=qIds.filter(id=>quiz[id].passed).length;
     const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-    const firstAvg=avg(qs.map(q=>q.first??0)),bestAvg=avg(qs.map(q=>q.best));
-    const exPass=Object.values(expl).filter(x=>x.passed).length;
-    const exTry=Object.keys(expl).length;
-    const bestStage=stages.filter(t=>quiz[t.id]?.passed)
-      .sort((a,b)=>(quiz[b.id].best-quiz[a.id].best))[0]
-      ||stages.filter(t=>quiz[t.id]).sort((a,b)=>(quiz[b.id].best-quiz[a.id].best))[0]||null;
-    const total=stages.length,passRatio=total?passed/total:0,tryRatio=total?attempted/total:0;
+    const firstAvg=avg(qIds.map(id=>quiz[id].first??0));
+    const bestAvg=avg(qIds.map(id=>quiz[id].best));
+    const firstPass=qIds.filter(id=>quiz[id].firstPass).length;
+    const retryPass=qIds.filter(id=>quiz[id].passed&&!quiz[id].firstPass).length;
+    const passRatio=total?passed/total:0,tryRatio=total?attempted/total:0;
+    const exIds=Object.keys(expl),exTry=exIds.length;
+    const exPass=exIds.filter(id=>expl[id].passed).length;
+    const exSolo=exIds.filter(id=>expl[id].passed&&!expl[id].helped).length;
+    const exHelped=exIds.filter(id=>expl[id].passed&&expl[id].helped).length;
+    const exScore=exTry?avg(exIds.map(id=>{
+      const x=expl[id];return x.passed?(x.helped?0.6:1):x.chkBest*0.5})):null;
+    const exSoloRatio=exTry?exSolo/exTry:0;
+    // 종합 점수: 있는 구성 요소만으로 가중 평균해 0~100으로 환산한다.
+    const parts=[[RES_SCORE.pass,passRatio]];
+    if(firstAvg!==null)parts.push([RES_SCORE.first,firstAvg]);
+    if(bestAvg!==null)parts.push([RES_SCORE.best,bestAvg]);
+    if(exScore!==null)parts.push([RES_SCORE.explain,exScore]);
+    if(examBest!==null)parts.push([RES_SCORE.exam,examBest]);
+    const wSum=parts.reduce((s,p)=>s+p[0],0);
+    const score=Math.round(parts.reduce((s,p)=>s+p[0]*p[1],0)/wSum*100);
     let level;
     if(!total||tryRatio<RES_LEVEL.lackTry)level='부족';
-    else if(passRatio>=RES_LEVEL.highPass&&(exPass>0||(examBest!==null&&examBest>=RES_LEVEL.exam)||(bestAvg!==null&&bestAvg>=RES_LEVEL.highScore)))level='상';
-    else if(passRatio>=RES_LEVEL.midPass)level='중';
+    else if(score>=RES_LEVEL.high&&passRatio>=RES_LEVEL.highPass
+      &&(firstAvg??0)>=RES_LEVEL.highFirst&&exSoloRatio>=RES_LEVEL.highExplain)level='상';
+    else if(score>=RES_LEVEL.mid)level='중';
     else level='하';
+    const bestId=qIds.slice().sort((a,b)=>
+      ((quiz[b].first??0)+quiz[b].best-quiz[b].tries*0.05)
+      -((quiz[a].first??0)+quiz[a].best-quiz[a].tries*0.05))[0]||null;
+    const hardId=qIds.slice().sort((a,b)=>
+      (quiz[b].tries*2+(1-(quiz[b].first??0))+(quiz[b].passed?0:1))
+      -(quiz[a].tries*2+(1-(quiz[a].first??0))+(quiz[a].passed?0:1)))[0]||null;
+    const missCount={};
+    exIds.forEach(id=>Object.entries(expl[id].miss)
+      .forEach(([k,v])=>missCount[k]=(missCount[k]||0)+v));
+    const topMiss=Object.entries(missCount).sort((a,b)=>b[1]-a[1])[0]||null;
     return{no:stu.no,name:stu.name||'',total,attempted,passed,tries,passRatio,tryRatio,
-      firstAvg,bestAvg,exPass,exTry,examBest,bestTitle:bestStage?bestStage.t:'',level,
+      firstAvg,bestAvg,firstPass,retryPass,exPass,exTry,exSolo,exHelped,exScore,exSoloRatio,
+      examBest,examFirst,score,level,
+      bestTitle:bestId?title[bestId]:'',bestFirst:bestId?quiz[bestId].first:null,
+      hardTitle:hardId?title[hardId]:'',hardTries:hardId?quiz[hardId].tries:0,
+      hardPassed:hardId?quiz[hardId].passed:false,
+      hardFirst:hardId?quiz[hardId].first:null,
+      topMiss:topMiss?{text:topMiss[0],count:topMiss[1]}:null,
       growth:(firstAvg!==null&&bestAvg!==null)?bestAvg-firstAvg:0};
   }).sort((a,b)=>a.no-b.no);
 }
@@ -394,14 +416,40 @@ function resDraft(std,ev,level){
   const unit=units.length?units.join('·')+' 단원':'해당 단원';
   const element=(std.element||'').trim().split('\n')[0]
     ||(std.standard||'').trim().replace(/[.。]$/,'');
-  const tpl=RES_TPL[lv][Math.abs(ev.no*7+(std.id||0))%RES_TPL[lv].length];
-  let s=tpl.replace('{unit}',unit).replace('{element}',element)
-    .replace('{best}',ev.bestTitle||unit);
-  const second=ev.exPass>0?RES_SECOND.explain
-    :ev.growth>=0.2?RES_SECOND.growth
-    :(ev.examBest!==null&&ev.examBest>=RES_LEVEL.exam)?RES_SECOND.exam
-    :ev.tries>ev.passed&&ev.passRatio>=0.5?RES_SECOND.steady:RES_SECOND.plain;
-  return s+' '+second;
+  const pct=v=>Math.round((v??0)*100);
+  // 학생마다 다른 근거를 강도 순으로 골라 문장을 조합한다.
+  const feats=[];
+  if(ev.bestTitle&&ev.bestFirst!==null&&ev.bestFirst>=0.8)
+    feats.push({w:3,s:`특히 '${ev.bestTitle}' 차시는 처음부터 ${pct(ev.bestFirst)}%의 정확도로 해결함`});
+  else if(ev.bestTitle)
+    feats.push({w:1,s:`'${ev.bestTitle}' 차시에서 학습 내용을 적용하는 모습이 돋보임`});
+  if(ev.exSolo>0&&ev.exSoloRatio>=0.5)
+    feats.push({w:3,s:`자신의 풀이를 말로 설명하는 활동 ${ev.exTry}개 중 ${ev.exSolo}개를 도움 없이 통과해 개념을 연결해 표현함`});
+  else if(ev.exHelped>0)
+    feats.push({w:2,s:`모범 설명을 참고한 뒤 자신의 말로 다시 설명하며 개념을 정리함`});
+  else if(ev.topMiss&&ev.topMiss.count>=2)
+    feats.push({w:2,s:`설명할 때 '${ev.topMiss.text}' 부분을 보완하면 풀이가 더 탄탄해질 것으로 기대됨`});
+  if(ev.hardTitle&&ev.hardTitle!==ev.bestTitle&&ev.hardTries>=2)
+    feats.push({w:2,s:ev.hardPassed
+      ?`'${ev.hardTitle}' 차시는 ${ev.hardTries}번의 도전 끝에 통과하며 끝까지 해결하려는 태도를 보임`
+      :`'${ev.hardTitle}' 차시에서는 단계별 안내와 반복 연습을 통해 이해를 넓혀 가는 중임`});
+  if(ev.growth>=0.15)
+    feats.push({w:2,s:`처음 시도 평균 ${pct(ev.firstAvg)}%에서 최고 평균 ${pct(ev.bestAvg)}%로 오르며 연습을 통해 성장함`});
+  if(ev.examBest!==null&&ev.examBest>=0.8)
+    feats.push({w:2,s:`단원 평가에서도 ${pct(ev.examBest)}%의 성취를 보이며 학습 내용을 잘 적용함`});
+  if(ev.retryPass>=2)
+    feats.push({w:1,s:`다시 도전해 통과한 차시가 ${ev.retryPass}개로, 어려운 문제도 포기하지 않음`});
+  feats.sort((a,b)=>b.w-a.w);
+  const lead={
+    '상':`${unit}에서 ${element}를 정확히 수행하며 풀이 과정의 근거를 설명할 수 있음`,
+    '중':`${unit}에서 ${element}를 대체로 수행할 수 있으며 익숙한 문제에서는 스스로 해결함`,
+    '하':`${unit}에서 ${element}의 기본 개념을 이해해 가는 중이며 안내와 연습을 통해 해결할 수 있음`}[lv];
+  const picked=feats.slice(0,2).map(f=>f.s);
+  const next=lv==='상'?'새로운 유형의 문제에도 배운 개념을 적용해 보려는 태도가 기대됨'
+    :ev.topMiss?'설명할 때 근거를 한 가지 더 덧붙이는 연습을 하면 좋겠음'
+    :ev.hardTitle&&!ev.hardPassed?`'${ev.hardTitle}' 차시를 다시 연습하면 성취가 더 높아질 것으로 기대됨`
+    :'꾸준히 연습하면 정확도가 더 높아질 것으로 기대됨';
+  return [lead,...picked,next].join('. ')+'.';
 }
 async function resLoad(stdId){
   const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';view();
@@ -476,8 +524,9 @@ function resultSec(inp){
     return `<div style="border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--paper);display:grid;gap:8px;${lack?'opacity:.85':''}">
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
       <b>${ev.no}번 ${h(ev.name)}</b>
-      <span class="tag" style="margin:0;padding:3px 10px;background:${lack?'var(--penbg)':'var(--lv)'};color:${lack?'var(--pen)':'var(--blue)'};border:0">${lack?'근거 부족':'수준 '+ev.level}</span></div>
-    <div class="muted">근거: 통과 ${ev.passed}/${ev.total}차시 · 시도한 차시 ${ev.attempted}개 · 제출 ${ev.tries}번 · 점수 비율 ${pct(ev.bestAvg)} · 설명 통과 ${ev.exPass}/${ev.exTry}차시${ev.examBest!==null?' · 시험 단원 '+pct(ev.examBest):''}${ev.bestTitle?' · 잘한 차시 '+h(ev.bestTitle):''}</div>
+      <span class="tag" style="margin:0;padding:3px 10px;background:${lack?'var(--penbg)':'var(--lv)'};color:${lack?'var(--pen)':'var(--blue)'};border:0">${lack?'근거 부족':'수준 '+ev.level+' · '+ev.score+'점'}</span></div>
+    <div class="muted">종합 점수 <b>${ev.score}점</b> · 통과 ${ev.passed}/${ev.total}차시(${pct(ev.passRatio)}) · 첫 시도 ${pct(ev.firstAvg)} · 최고 ${pct(ev.bestAvg)} · 설명 도움 없이 ${ev.exSolo}/${ev.exTry}차시${ev.exHelped?' · 도움 받아 '+ev.exHelped+'차시':''}${ev.examBest!==null?' · 시험 단원 '+pct(ev.examBest):''}</div>
+    <div class="muted">특징: ${ev.bestTitle?'잘한 차시 '+h(ev.bestTitle):'잘한 차시 없음'}${ev.hardTitle&&ev.hardTitle!==ev.bestTitle?' · 어려워한 차시 '+h(ev.hardTitle)+'('+ev.hardTries+'번 도전'+(ev.hardPassed?', 통과':', 진행 중')+')':''}${ev.retryPass?' · 재도전 통과 '+ev.retryPass+'차시':''}${ev.growth>=0.05?' · 성장 +'+Math.round(ev.growth*100)+'%p':''}${ev.topMiss?' · 설명에서 자주 빠진 것: '+h(ev.topMiss.text)+'('+ev.topMiss.count+'회)':''}</div>
     ${lack?`<div class="muted">기록이 적어 문장을 만들지 않았어요. 관찰 내용을 직접 쓰거나 수준을 골라 문장을 만들 수 있어요.</div>`:''}
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
       <label>수준 <select data-res-level="${ev.no}" style="${inp};width:auto;padding:6px 10px">
