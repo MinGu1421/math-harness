@@ -385,20 +385,85 @@
   /* 범위(목표 행/셀) 안에서만 입력 칸을 찾는다. 포커스가 SPAN 같은
      비입력 요소에 가 있으면 그 요소 안도 살펴본다. 범위 밖 칸은
      아무리 가까워도 쓰지 않는다. */
+  /* 입력 칸이 화면에 1개만 있고 행을 클릭할 때마다 그 칸이 해당 행으로
+     옮겨 다니는 NEIS 구조에서는, 이미 쓴 칸(used)이라도 목표 행으로
+     옮겨 왔으면 다음 학생 칸으로 다시 인정해야 한다. used 제외를
+     그대로 적용하면 포커스는 TEXTAREA인데도 칸을 못 찾는다. */
   function fieldInScope(scope, used) {
     if (!scope) return null;
     const active = document.activeElement;
     if (active && scope.contains && scope.contains(active)) {
-      if (isTextField(active) && isVisible(active) && !used.has(active)) return active;
+      if (isTextField(active) && isVisible(active)) return active;
       if (active.querySelectorAll) {
-        const inner = collectFields(active).filter((el) => !used.has(el));
+        const inner = collectFields(active);
         if (inner.length) return inner[0];
       }
     }
-    if (isTextField(scope) && isVisible(scope) && !used.has(scope)) return scope;
+    if (isTextField(scope) && isVisible(scope)) return scope;
     if (scope.querySelectorAll) {
-      const fields = collectFields(scope).filter((el) => !used.has(el));
+      const fields = collectFields(scope);
+      const fresh = fields.filter((el) => !used.has(el));
+      if (fresh.length) return fresh[0];
+      /* 목표 행 안에 있는 칸뿐이라면 재사용된 단일 편집 칸이다. */
       if (fields.length) return fields[0];
+    }
+    return null;
+  }
+
+  /* 칸의 중심 y좌표가 들어 있는 행을 찾는다. 행이 다시 그려져
+     rowOf()가 낡은 행을 가리키거나 null이 될 때 위치로 판정한다. */
+  function rowByRect(el) {
+    const r = rectOf(el);
+    if (!r) return null;
+    const cy = (r.top + r.bottom) / 2;
+    const rows = Array.from(document.querySelectorAll('tr, [role="row"]'));
+    for (const row of rows) {
+      const rr = rectOf(row);
+      if (rr && cy >= rr.top - 2 && cy <= rr.bottom + 2) return row;
+    }
+    return null;
+  }
+
+  function effectiveRow(el) {
+    const row = rowOf(el);
+    if (row && row.isConnected !== false) return row;
+    return rowByRect(el) || row;
+  }
+
+  /* 클릭 뒤 표가 다시 그려져 목표 행 참조가 낡았을 수 있으므로,
+     학생 번호·이름이 맞는 행을 현재 DOM에서 다시 찾는다. */
+  function freshRowForStudent(student, refRect) {
+    const rows = Array.from(document.querySelectorAll('tr, [role="row"]'));
+    for (const row of rows) {
+      const rr = rectOf(row);
+      if (refRect && rr && rr.bottom <= refRect.top + 4) continue;
+      if (verifyRow(row, student).ok &&
+          (rowNumber(row) !== null || rowName(row))) return row;
+    }
+    return null;
+  }
+
+  /* 포커스된 칸이 목표 행 범위(위치) 안에 있으면 목표 칸으로 인정한다.
+     행 번호 대조는 보조 수단일 뿐, 포커스+위치가 맞으면 채운다. */
+  function focusedFieldInRow(targetRow, student, refRect) {
+    const active = document.activeElement;
+    if (!isTextField(active) || !isVisible(active)) return null;
+    const row = effectiveRow(active);
+    if (row && targetRow && row === targetRow) return active;
+    const ar = rectOf(active);
+    const tr = rectOf(targetRow);
+    if (ar && tr) {
+      const cy = (ar.top + ar.bottom) / 2;
+      if (cy >= tr.top - 4 && cy <= tr.bottom + 4) return active;
+    }
+    if (row && verifyRow(row, student).ok && (rowNumber(row) !== null || rowName(row))) {
+      return active;
+    }
+    /* 단일 편집 칸이 목표 행 아래쪽 위치로 옮겨 온 경우 */
+    if (ar && refRect && ar.top > refRect.top + 8 &&
+        xOverlap(ar, refRect) > Math.min(120, refRect.width * 0.5)) {
+      const byRect = rowByRect(active);
+      if (!byRect || verifyRow(byRect, student).ok) return active;
     }
     return null;
   }
@@ -466,11 +531,115 @@
     return hits[0] || null;
   }
 
+  /* NEIS에서는 평가결과 칸에서 Tab을 3번 눌러야 다음 학생 평가결과
+     칸으로 이동한다(단계 선택 등 중간 요소를 거친다). 확장은 실제 Tab
+     키를 합성할 수 없으므로, 포커스 가능한 요소들을 DOM 순서대로
+     3단계 focus() 이동하는 것을 다음 칸 이동의 주 경로로 쓴다.
+     중간 요소에 실제로 포커스를 줘야 NEIS 행 활성화가 따라온다. */
+  const TAB_STEPS = 3;
+  function focusableElements() {
+    return Array.from(document.querySelectorAll(
+      'textarea, input, select, button, a[href], [contenteditable], [tabindex]'))
+      .filter((el) => {
+        if (isOurUi(el) || el.disabled || !isVisible(el)) return false;
+        const ti = el.getAttribute && el.getAttribute('tabindex');
+        if (ti !== null && ti !== undefined && Number(ti) < 0) return false;
+        const tag = (el.tagName || '').toLowerCase();
+        if (tag === 'input') {
+          const type = (el.getAttribute('type') || el.type || 'text').toLowerCase();
+          if (type === 'hidden') return false;
+        }
+        return true;
+      });
+  }
+
+  async function focusStepPath(refInfo, diag, student) {
+    /* 단일 편집 칸이 이미 목표 행으로 옮겨 와 있으면 그대로 쓴다.
+       여기서 3단계를 더 이동하면 한 행을 건너뛴다. */
+    const cur = document.activeElement;
+    const candidates = [cur, refInfo.el];
+    for (const c of candidates) {
+      if (isTextField(c) && isVisible(c)) {
+        const row = effectiveRow(c);
+        if (row && rowNumber(row) !== null && student.no &&
+            rowNumber(row) === Number(student.no)) {
+          diag.tried.push('목표행편집칸인정');
+          return c;
+        }
+      }
+    }
+    const list = focusableElements();
+    let idx = list.indexOf(refInfo.el);
+    if (idx < 0 && document.activeElement) idx = list.indexOf(document.activeElement);
+    if (idx < 0) {
+      /* 단일 편집 칸이 다시 그려져 참조가 낡았으면 위치로 현재 칸을 찾는다. */
+      const r = refInfo.rect;
+      if (r) {
+        idx = list.findIndex((el) => {
+          const er = rectOf(el);
+          const tag = (el.tagName || '').toLowerCase();
+          const refTag = (refInfo.el && refInfo.el.tagName || '').toLowerCase();
+          return er && tag === refTag &&
+            Math.abs(er.top - r.top) < 6 && xOverlap(er, r) > 20 &&
+            Math.abs(er.width - r.width) < Math.max(40, r.width * 0.3);
+        });
+      }
+    }
+    if (idx < 0 || idx + TAB_STEPS >= list.length + 1) return null;
+    diag.tried.push('포커스3단계이동');
+    let current = list[idx];
+    for (let step = 0; step < TAB_STEPS; step++) {
+      const next = list[idx + step + 1];
+      if (!next) return null;
+      try {
+        current.dispatchEvent(new KeyboardEvent('keydown',
+          { key: 'Tab', code: 'Tab', bubbles: true, cancelable: true }));
+      } catch (e) { /* 무시 */ }
+      if (next.focus) next.focus();
+      await sleep(140);
+      current = document.activeElement && document.activeElement !== document.body
+        ? document.activeElement : next;
+      /* 포커스 이동으로 표가 다시 그려져 목록이 바뀌었을 수 있어,
+         남은 단계는 현재 포커스 위치 기준으로 다시 계산한다. */
+      if (step < TAB_STEPS - 1) {
+        const fresh = focusableElements();
+        const curIdx = fresh.indexOf(current);
+        if (curIdx >= 0) {
+          list.length = 0;
+          list.push(...fresh);
+          idx = curIdx - step - 1;
+        }
+      }
+    }
+    const landed = document.activeElement;
+    if (isTextField(landed) && isVisible(landed)) {
+      const row = effectiveRow(landed);
+      if (!row || verifyRow(row, student).ok) return landed;
+      diag.stopReason = verifyRow(row, student).reason;
+      return null;
+    }
+    /* 3단계 뒤에도 입력 칸이 아니면, 포커스 요소 안을 살펴본다. */
+    if (landed && landed.querySelectorAll) {
+      const inner = collectFields(landed);
+      if (inner.length) return inner[0];
+    }
+    return null;
+  }
+
   /* 다음 학생 칸 열기. 목표 행 하나만 정해 한 번 클릭하고,
      열린 칸이 그 행 안인지·행 번호가 맞는지를 확인한 뒤에만 돌려준다.
      실패하면 diag.stopReason에 이유를 남기고 null을 돌려준다. */
   async function openNextField(refInfo, used, diag, student) {
-    const { row, colIdx } = findRowCell(refInfo.el);
+    /* 주 경로: Tab 3번에 해당하는 포커스 3단계 이동. */
+    const viaFocus = await focusStepPath(refInfo, diag, student);
+    if (viaFocus) return viaFocus;
+    if (diag.stopReason) return null; /* 엉뚱한 행에 도착했으면 클릭을 누적하지 않는다 */
+    const found = findRowCell(refInfo.el);
+    /* 채운 뒤 단일 편집 칸이 이미 다음 행으로 옮겨 갔을 수 있어,
+       기준 행은 채우기 전에 기록한 refInfo.row를 우선한다. */
+    const row = (refInfo.row && refInfo.row.isConnected !== false)
+      ? refInfo.row : found.row;
+    const colIdx = found.colIdx;
 
     if (row) {
       const targetRow = row.nextElementSibling;
@@ -504,20 +673,39 @@
       }
       diag.tried.push('목표행셀한번클릭');
       await clickOnce(cell);
-      const el = await waitForFieldInScope(targetRow, used, 900);
+      /* 클릭 뒤 표가 다시 그려지면 targetRow 참조가 낡을 수 있다.
+         포커스된 칸이 목표 행 위치에 있으면 그 칸을 인정하고,
+         아니면 현재 DOM에서 목표 학생 행을 다시 찾아 그 안에서 찾는다. */
+      let el = await waitForFieldInScope(targetRow, used, 500);
+      if (!el) el = focusedFieldInRow(targetRow, student, refInfo.rect);
+      if (!el) {
+        const fresh = freshRowForStudent(student, refInfo.rect);
+        if (fresh) {
+          el = await waitForFieldInScope(fresh, used, 500) ||
+            focusedFieldInRow(fresh, student, refInfo.rect);
+        }
+      }
+      if (!el) {
+        /* 마지막으로 포커스 칸 자체를 위치로 판정한다. */
+        el = focusedFieldInRow(null, student, refInfo.rect);
+      }
       if (!el) {
         diag.stopReason = '목표 행 셀을 클릭했지만 입력 칸이 열리지 않았어요';
         return null;
       }
-      /* 열린 칸이 정말 목표 행 안인지, 행 번호가 맞는지 다시 확인한다. */
-      if (rowOf(el) && rowOf(el) !== targetRow) {
-        diag.stopReason = '열린 칸이 목표 행 밖에 있어요';
-        return null;
-      }
-      const after = verifyRow(targetRow, student);
-      if (!after.ok) {
-        diag.stopReason = after.reason;
-        return null;
+      /* 행 번호 대조는 보조다. 포커스 칸 위치가 목표 행 범위 안이면
+         행 참조가 낡았어도 채운다. 명백히 다른 학생 행일 때만 멈춘다. */
+      const elRow = effectiveRow(el);
+      if (elRow && elRow !== targetRow) {
+        const check = verifyRow(elRow, student);
+        const ar = rectOf(el), tr = rectOf(targetRow);
+        const inTargetRect = ar && tr &&
+          ((ar.top + ar.bottom) / 2) >= tr.top - 4 &&
+          ((ar.top + ar.bottom) / 2) <= tr.bottom + 4;
+        if (!check.ok && !inTargetRect) {
+          diag.stopReason = check.reason;
+          return null;
+        }
       }
       return el;
     }
@@ -534,7 +722,7 @@
     await clickOnce(candidate);
     const el = await waitForFieldInScope(candidate, used, 900) ||
       collectFields().find((f) => {
-        if (used.has(f) || !isVisible(f)) return false;
+        if (!isVisible(f)) return false;
         const r = rectOf(f);
         if (!r || !candRect) return false;
         const cy = (r.top + r.bottom) / 2;
@@ -572,6 +760,7 @@
 
   async function fill(students, interval, overwrite, startEl) {
     const used = new Set();
+    const lastTextByEl = new Map();
     let el = startEl || document.activeElement;
     if (!isTextField(el) || !isVisible(el)) {
       return { ok: false, error: '시작 칸을 찾지 못했어요. 입력 칸 고르기부터 다시 해 주세요.' };
@@ -602,9 +791,14 @@
             showOverlay(msg); hideOverlay(20000);
             return { ok: true };
           }
-          /* 목표 행이 정확히 한 행 아래인지 마지막으로 확인한다. */
-          const elRow = rowOf(el);
-          if (elRow && refInfo.rowIdx >= 0 && rowIndex(elRow) !== refInfo.rowIdx + 1) {
+          /* 목표 행이 정확히 한 행 아래인지 확인하되, 행 번호·이름이
+             목표 학생과 맞으면 행 순서 계산이 어긋나도 진행한다.
+             (표가 다시 그려지면 행 순서가 달라 보일 수 있다.) */
+          const elRow = effectiveRow(el);
+          const rowMatchesStudent = elRow && verifyRow(elRow, students[i]).ok &&
+            (rowNumber(elRow) !== null || rowName(elRow));
+          if (elRow && refInfo.rowIdx >= 0 && rowIndex(elRow) !== refInfo.rowIdx + 1 &&
+              !rowMatchesStudent) {
             const msg = '열린 칸이 바로 다음 행이 아니라서 채우지 않고 멈췄어요. ' +
               filled + '명까지만 입력했어요. ' + diagSummary(refInfo, diag);
             showOverlay(msg); hideOverlay(20000);
@@ -615,7 +809,7 @@
         const s = students[i];
         /* 채우기 직전 마지막 대조: 칸이 속한 행이 이 학생 행이 아니면
            채우지 않고 멈춘다. 한 행 밀려 들어가는 것을 여기서 막는다. */
-        const preCheck = verifyRow(rowOf(el), s);
+        const preCheck = verifyRow(effectiveRow(el), s);
         if (!preCheck.ok) {
           const diag = { tried: [], startRowNum, targetNo: s && s.no };
           const msg = '채우려는 칸의 행이 학생과 달라 멈췄어요. ' + preCheck.reason +
@@ -625,7 +819,11 @@
         }
         used.add(el);
         const label = (s.no ? s.no + '번 ' : '') + (s.name || '');
-        if (fieldValue(el).trim() && fieldValue(el).trim() !== s.text.trim()) {
+        /* 단일 편집 칸이 재사용돼 이전 학생 문장이 그대로 보이면
+           기존 내용이 아니라 방금 입력한 값으로 보고 확인 없이 교체한다.
+           이전 값은 change 이벤트로 이미 NEIS 표에 반영된 뒤다. */
+        const reusable = lastTextByEl.get(el) === fieldValue(el);
+        if (!reusable && fieldValue(el).trim() && fieldValue(el).trim() !== s.text.trim()) {
           if (overwrite === 'skip') {
             skipped++;
             showOverlay((i + 1) + '/' + students.length + '명 · ' + label + ' 칸에 내용이 있어 건너뛰었어요.');
@@ -639,24 +837,19 @@
             continue;
           }
         }
-        const rowBefore = rowOf(el);
+        const rowBefore = effectiveRow(el);
+        const rectBefore = rectOf(el) || refInfo.rect;
         setFieldValue(el, s.text);
-        if (rowBefore && rowOf(el) && rowOf(el) !== rowBefore) {
-          /* 값이 다른 행으로 옮겨 갔으면 비워 되돌리고 멈춘다. */
-          try { setFieldValue(el, ''); } catch (e) { /* 무시 */ }
-          const diag = { tried: [], startRowNum, targetNo: s && s.no };
-          const msg = '입력 중 행이 바뀌어 되돌리고 멈췄어요. ' + filled +
-            '명까지만 입력했어요. ' + diagSummary(refInfo, diag);
-          showOverlay(msg); hideOverlay(20000);
-          return { ok: true };
-        }
-        /* 채운 뒤 현재 행 위치를 기록해 다음 목표 행 계산에 쓴다.
-           채우면서 칸/행이 다시 그려졌을 수 있어 다시 찾는다. */
-        refInfo = {
-          el, rect: rectOf(el) || refInfo.rect,
-          row: rowOf(el) || refInfo.row, rowIdx: rowIndex(rowOf(el) || refInfo.row),
-        };
+        lastTextByEl.set(el, s.text);
         filled++;
+        /* 채운 뒤 NEIS가 행을 다시 그리거나 단일 편집 칸이 옮겨 가도
+           이미 들어간 값은 절대 지우지 않는다. 다음 목표 행 계산에는
+           채우기 전 행 위치를 기준으로 쓴다. */
+        refInfo = {
+          el, rect: rectBefore,
+          row: rowBefore || refInfo.row,
+          rowIdx: rowIndex(rowBefore || refInfo.row),
+        };
         showOverlay((i + 1) + '/' + students.length + '명 입력 중 · ' + label);
         if (interval && i < students.length - 1) await sleep(interval);
       }
