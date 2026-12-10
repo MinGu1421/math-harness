@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p33">
-<link rel="stylesheet" href="css/theme.css?v=20261210p33">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p35">
+<link rel="stylesheet" href="css/theme.css?v=20261210p35">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -41,7 +41,8 @@
 .asmt-fold-btn{min-height:44px;min-width:92px;padding:8px 16px;border-radius:999px;flex:none}
 .asmt-box-body{margin-top:10px}
 .asmt-box-body[hidden]{display:none}
-/* 비수학 체크리스트 학생 표: 한 명이 한 행, 수준은 세그먼트 버튼, 문장 편집은 행 아래에서 열린다 */
+/* 학생 표(수학·비수학 공통): 한 명이 한 행, 수준은 세그먼트 버튼, 문장 편집은 행 아래에서 열린다.
+   수학은 종합 점수 칸, 비수학은 관찰 메모 칸이 들어간다. 근거 부족 행은 분홍 배경으로 구분한다. */
 .chk-tblwrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:10px}
 .chk-tbl{border-collapse:collapse;min-width:900px;width:100%;font-size:14px;background:var(--paper)}
 .chk-tbl th{background:var(--lv);color:var(--ink);padding:10px;border:1px solid var(--line);text-align:center;white-space:nowrap}
@@ -56,6 +57,12 @@
 .chk-status-btn{border:0;border-radius:999px;padding:7px 13px;min-height:40px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;background:var(--lv);color:var(--blue);white-space:nowrap}
 .chk-dirty{color:var(--pen);font-size:12px;font-weight:700;white-space:nowrap}
 .chk-editor-row td{background:var(--bg,#FFF9F2);padding:12px}
+.chk-tbl.math{min-width:760px}
+.chk-tbl tr.lack td{background:var(--penbg)}
+.chk-tbl tr[data-res-row]{cursor:pointer}
+.chk-tbl tr[data-res-row]:hover td{background:var(--lv)}
+.res-score{font-weight:800;white-space:nowrap}.res-score.lack{color:var(--pen)}
+.res-auto{display:block;color:var(--soft);font-size:12px;margin-top:3px;white-space:nowrap}
 /* PC 넓은 화면: 계획 표가 가로 스크롤 없이 한눈에 보이게 본문을 넓히고 열 너비를 비율로 고정 */
 @media(min-width:1024px){
 main:has(.plan-tblwrap){max-width:min(1720px,98vw);padding-left:14px;padding-right:14px}
@@ -78,13 +85,13 @@ main:has(.plan-tblwrap){max-width:min(1720px,98vw);padding-left:14px;padding-rig
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p33"></script>
-<script src="js/lib/dg.js?v=20261210p33"></script><script src="js/lib/dg2.js?v=20261210p33"></script><script src="js/content/c1.js?v=20261210p33"></script><script src="js/content/c2.js?v=20261210p33"></script><script src="js/content/c3.js?v=20261210p33"></script><script src="js/content/c4.js?v=20261210p33"></script><script src="js/content/c5.js?v=20261210p33"></script><script src="js/content/c6.js?v=20261210p33"></script><script src="js/content/c7.js?v=20261210p33"></script><script src="js/content/c8.js?v=20261210p33"></script><script src="js/content/c9.js?v=20261210p33"></script><script src="js/content/c10.js?v=20261210p33"></script><script src="js/content/c11.js?v=20261210p33"></script><script src="js/content/c12.js?v=20261210p33"></script><script src="js/content/c13.js?v=20261210p33"></script><script src="js/content/c14.js?v=20261210p33"></script><script src="js/content/c15.js?v=20261210p33"></script><script src="js/content/c16.js?v=20261210p33"></script><script src="js/content/c17.js?v=20261210p33"></script><script src="js/content/c18.js?v=20261210p33"></script><script src="js/content/c19.js?v=20261210p33"></script><script src="js/content/c20.js?v=20261210p33"></script><script src="js/content/c21.js?v=20261210p33"></script><script src="js/content/c22.js?v=20261210p33"></script>
-<script src="js/content/c23.js?v=20261210p33"></script>
-<script src="js/content/c24.js?v=20261210p33"></script>
-<script src="js/content/c25.js?v=20261210p33"></script>
-<script src="js/content/c26.js?v=20261210p33"></script>
-<script src="js/content/c27.js?v=20261210p33"></script>
+<script src="js/lib/config.js?v=20261210p35"></script>
+<script src="js/lib/dg.js?v=20261210p35"></script><script src="js/lib/dg2.js?v=20261210p35"></script><script src="js/content/c1.js?v=20261210p35"></script><script src="js/content/c2.js?v=20261210p35"></script><script src="js/content/c3.js?v=20261210p35"></script><script src="js/content/c4.js?v=20261210p35"></script><script src="js/content/c5.js?v=20261210p35"></script><script src="js/content/c6.js?v=20261210p35"></script><script src="js/content/c7.js?v=20261210p35"></script><script src="js/content/c8.js?v=20261210p35"></script><script src="js/content/c9.js?v=20261210p35"></script><script src="js/content/c10.js?v=20261210p35"></script><script src="js/content/c11.js?v=20261210p35"></script><script src="js/content/c12.js?v=20261210p35"></script><script src="js/content/c13.js?v=20261210p35"></script><script src="js/content/c14.js?v=20261210p35"></script><script src="js/content/c15.js?v=20261210p35"></script><script src="js/content/c16.js?v=20261210p35"></script><script src="js/content/c17.js?v=20261210p35"></script><script src="js/content/c18.js?v=20261210p35"></script><script src="js/content/c19.js?v=20261210p35"></script><script src="js/content/c20.js?v=20261210p35"></script><script src="js/content/c21.js?v=20261210p35"></script><script src="js/content/c22.js?v=20261210p35"></script>
+<script src="js/content/c23.js?v=20261210p35"></script>
+<script src="js/content/c24.js?v=20261210p35"></script>
+<script src="js/content/c25.js?v=20261210p35"></script>
+<script src="js/content/c26.js?v=20261210p35"></script>
+<script src="js/content/c27.js?v=20261210p35"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -224,7 +231,7 @@ const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:nul
   scan:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',open:false},
   plan:{list:null,loading:false,busy:false,msg:'',err:'',openKey:null,searchKey:null,edits:{},armDel:null},
   catalog:{list:null,loading:false,err:''},units:{list:null,err:''},publishers:{map:{},err:'',msg:'',busy:false},
-  res:{stdId:null,roster:null,saved:{},checks:{},chkEdits:{},chkOpenNo:null,edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null,folded:{},onlyTodo:false,neis:{open:false,idx:0,done:{},skipped:{},msg:''}}};
+  res:{stdId:null,roster:null,saved:{},checks:{},chkEdits:{},openNo:null,edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null,onlyTodo:false,neis:{open:false,idx:0,done:{},skipped:{},msg:''}}};
 /* 인식 로딩 표시: 시작 시각을 상태에 보관해 1분 자동 새로고침으로 화면이 다시 그려져도 경과 시간이 이어진다.
    1초 타이머는 경과 시간 글자만 바꾸고 화면 전체를 다시 그리지 않아 입력 포커스를 건드리지 않는다. */
 const asmtElapsed=s=>s&&s.startedAt?Math.max(0,Math.floor((Date.now()-s.startedAt)/1000)):0;
@@ -453,15 +460,17 @@ const planUnitLabel=u=>`${u.unit_no?u.unit_no+'. ':''}${u.unit_name}`;
 const planUnitMeta=u=>[u.publisher||'',u.grade?u.grade+'학년':'',u.semester?u.semester+'학기':''].filter(Boolean).join(' ');
 /* 과목별 교과서 출판사 후보: 국정 과목은 '국정' 하나로 고정하고, 검정 과목은 주요 출판사를 고르게 한다.
    후보 목록은 PLAN_PUBLISHERS에서 바꾸고, 실제 설정은 학급별로 서버(0023)에 저장된다. */
+/* 2022 개정 검정도서 출판사 목록(교육부공고 제2025-298호 등, 2026-12-10 조사).
+   같은 출판사가 한 과목에 2종을 낸 경우가 많아 '출판사(대표저자)'로 구분한다. 수학 '국정'은 1~2학년용. */
 const PLAN_PUBLISHERS={'국어':['국정'],'도덕':['국정'],'바른 생활':['국정'],'슬기로운 생활':['국정'],'즐거운 생활':['국정'],
- '수학':['아이스크림미디어','동아출판','미래엔','천재교과서','비상교육','YBM','금성출판사'],
- '사회':['아이스크림미디어','미래엔','천재교과서','비상교육','동아출판','지학사','금성출판사'],
- '과학':['아이스크림미디어','지학사','비상교육','천재교과서','미래엔','동아출판'],
- '영어':['천재교과서','YBM','동아출판','대교'],
- '음악':['아이스크림미디어','미래엔','동아출판','비상교육','천재교과서'],
- '미술':['아이스크림미디어','동아출판','미래엔','비상교육','지학사'],
- '체육':['아이스크림미디어','비상교육','미래엔','동아출판','YBM'],
- '실과':['아이스크림미디어','비상교육','미래엔','동아출판','지학사','천재교과서']};
+ '수학':['국정','미래엔(장혜원)','와이비엠(류희찬)','디딤돌교육(최수일)','비상교육(방정숙)','아이스크림미디어(김성여)','지학사(강문봉)','천재교과서(박만구)','동아출판(나귀수)','천재교과서(한대희)'],
+ '사회':['비상교육(설규주)','동아출판(박영석)','와이비엠(남상준)','지학사(이간용)','미래엔(전종한)','아이스크림미디어(한춘희)','천재교과서(김정인)','천재교과서(박기범)'],
+ '과학':['비상교육(강석진)','미래엔(양일호)','아이스크림미디어(박일우)','지학사(권치순)','천재교과서(정용재)','천재교과서(이상원)','동아출판(장신호)'],
+ '영어':['비상교육(우길주)','와이비엠(김혜리)','와이비엠(최희경)','미래엔(강정진)','아이스크림미디어(박유미)','동아출판(정은숙)','천재교과서(김태은)','천재교육(이동환)','천재교과서(함순애)'],
+ '실과':['아이스크림미디어(정영식)','교학사(최지연)','비상교육(송현순)','동아출판(서우석)','지학사(김차명)','금성출판사(류청산)','미래엔(이철현)','와이비엠(이상원)','천재교과서(이춘식)'],
+ '체육':['교학사(김방출)','비상교육(송지환)','아이스크림미디어(김명숙)','지학사(신기철)','미래엔(안양옥)','와이비엠(이기청)','금성출판사(이제행)','동아출판(최의창)','체육과건강(김택천)','천재교과서(고문수)'],
+ '음악':['비상교육(주대창)','동아출판(최미영)','아이스크림미디어(조순이)','미래엔(조성기)','아침나라(승윤희)','금성출판사(김용희)','와이비엠(양소영)','음악과생활(박진홍)','지학사(허정미)','천재교과서(최은아)'],
+ '미술':['아이스크림미디어(손지현)','동아출판(김정희)','비상교육(이재영)','아트앤컬처(정선화)','아침나라(정원일)','지학사(송미영)','금성출판사(김정선)','미래엔(류재만)','교학도서(김해경)','천재교과서(안금희)']};
 const publisherOf=subject=>(ASMT.publishers.map||{})[subject]||'';
 const publisherOptions=subject=>[...new Set([...(PLAN_PUBLISHERS[subject]||[]),
   ...(ASMT.units.list||[]).filter(u=>u.subject===subject).map(u=>u.publisher).filter(Boolean),
@@ -1593,15 +1602,15 @@ async function resAiOne(std,ev){
     return false;
   }finally{R.aiBusy[ev.no]=false;view()}
 }
-/* 체크리스트 표: 저장 안 된 행과 문장 상태를 한곳에서 판단한다.
-   문장 상태는 없음/초안/저장/확정 네 가지로만 보여준다. */
+/* 학생 표: 저장 안 된 체크리스트 행과 문장 상태를 한곳에서 판단한다.
+   문장 상태는 없음/초안/저장/확정 네 가지로만 보여준다(수학·비수학 공통). */
 function chkDirtyNos(){
   const R=ASMT.res;
   return Object.keys(R.chkEdits).map(Number).filter(no=>{
     const c=R.chkEdits[no]||{level:'',memo:''},sv=R.checks[no]||{level:'',memo:''};
     return (c.level||'')!==(sv.level||'')||(c.memo||'').trim()!==(sv.memo||'').trim()});
 }
-function chkSentenceState(no){
+function resSentenceState(no){
   const R=ASMT.res,e=R.edits[no]||{text:'',confirmed:false};
   if(R.saved[no]&&!resDirty(no))return e.confirmed?'확정':'저장';
   return e.text.trim()?'초안':'없음';
@@ -1621,7 +1630,7 @@ async function chkSaveOne(no){
   }
 }
 async function resLoad(stdId){
-  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';R.aiOpts={};R.aiBusy={};R.aiAll=null;R.folded={};R.checks={};R.chkEdits={};R.chkOpenNo=null;R.neis={open:false,idx:0,done:{},skipped:{},msg:''};ASMT.scan={busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',open:false};view();
+  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';R.aiOpts={};R.aiBusy={};R.aiAll=null;R.checks={};R.chkEdits={};R.openNo=null;R.neis={open:false,idx:0,done:{},skipped:{},msg:''};ASMT.scan={busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',open:false};view();
   const std0=resStd();
   try{
     const [roster,results,checks]=await Promise.all([
@@ -1640,15 +1649,12 @@ async function resLoad(stdId){
       const sv=R.saved[ev.no];
       R.edits[ev.no]=sv?{level:sv.level,text:sv.sentence||'',confirmed:!!sv.confirmed,status:'저장됨'}
         :{level:ev.level,text:resDraft(std,ev),confirmed:false,status:''};
-      // 이미 저장된 학생은 접힌 상태로 시작하고, 저장 안 된 학생은 펼쳐 둔다.
-      R.folded[ev.no]=!!sv;
     }
   }catch(e){
     R.roster=R.roster||[];R.saved={};R.edits={};
     const std=resStd();
     if(std)for(const ev of resEvidence(std)){
-      R.edits[ev.no]={level:ev.level,text:resDraft(std,ev),confirmed:false,status:''};
-      R.folded[ev.no]=false}
+      R.edits[ev.no]={level:ev.level,text:resDraft(std,ev),confirmed:false,status:''}}
     R.err=/cv_assessment|function|schema cache|404/.test(e.message)
       ?'문장 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0016 적용 뒤 저장할 수 있어요) 근거와 초안은 볼 수 있어요.'
       :asmtErr(e);
@@ -1668,7 +1674,7 @@ async function resSaveRow(no){
     const r=await call('cv_assessment_result_save',{p_class:A.cls,p_pw:A.pw,
       p_standard_id:R.stdId,p_no:no,p_level:e.level,p_sentence:e.text.trim(),
       p_confirmed:e.confirmed});
-    R.saved[no]=r;e.status='저장했어요';R.folded[no]=true;if(R.chkOpenNo===no)R.chkOpenNo=null;return true;
+    R.saved[no]=r;e.status='저장했어요';if(R.openNo===no)R.openNo=null;return true;
   }catch(err){e.status='저장 실패: '+asmtErr(err);return false}
 }
 const resCopy=async text=>{
@@ -1864,7 +1870,7 @@ function bindScan(std){
         if(e&&!(R.saved[row.no]&&e.confirmed&&!resDirty(row.no))){
           e.level=row.level||'부족';e.confirmed=false;delete R.aiOpts[row.no];
           e.text=row.level?resDraft(std,{...chkEvidence(std).find(x=>x.no===row.no),level:row.level,memo:row.memo.trim()},row.level):e.text;
-          e.status='스캔 결과를 체크리스트에 저장했어요';R.chkOpenNo=row.no}
+          e.status='스캔 결과를 체크리스트에 저장했어요';R.openNo=row.no}
         row.status='저장했어요';ok++;
       }catch(err){row.status='저장 실패: '+asmtErr(err)}
       view();
@@ -1922,29 +1928,10 @@ function resultSec(inp){
   </div>`:'';
   const counts={상:0,중:0,하:0,부족:0};evs.forEach(ev=>counts[ev.level]++);
   const pct=v=>v===null||v===undefined?'—':Math.round(v*100)+'%';
-  const rowHtml=(ev,tableEditor=false)=>{
+  /* 행 아래 편집: 근거 지표·특징·문장 예시·AI·확정 편집은 이 한곳에서만 그린다(수학·비수학 공통). */
+  const rowHtml=ev=>{
     const e=R.edits[ev.no]||{level:ev.level,text:'',confirmed:false,status:''};
     const lack=ev.level==='부족';
-    if(!tableEditor&&R.folded[ev.no]){
-      const preview=(e.text||'').trim();
-      return `<button type="button" data-res-unfold="${ev.no}" aria-expanded="false" title="눌러서 펼치기"
-        style="width:100%;box-sizing:border-box;text-align:left;white-space:normal;cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--paper);color:inherit;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-height:48px">
-        <b style="flex:0 1 auto">${ev.no}번 ${h(ev.name)}</b>
-        <span class="tag" style="margin:0;padding:2px 8px;background:${lack?'var(--penbg)':'var(--lv)'};color:${lack?'var(--pen)':'var(--blue)'};border:0">${lack?(ev.checklist?'체크리스트 없음':'근거 부족'):'수준 '+h(e.level)+(ev.checklist?'':' · '+ev.score+'점')}</span>
-        <span class="muted">${e.confirmed?'확정':'미확정'} · ${resDirty(ev.no)?'저장 안 됨':'저장됨'}</span>
-        <span style="margin-left:auto;font-weight:700">펼치기 ▾</span>
-        ${preview?`<span class="muted" style="flex:1 1 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h(preview.slice(0,60))}${preview.length>60?'…':''}</span>`:''}
-      </button>`;
-    }
-    const chk=R.chkEdits[ev.no]||{level:'',memo:''};
-    const chkDirty=ev.checklist&&((R.checks[ev.no]?.level||'')!==chk.level||(R.checks[ev.no]?.memo||'')!==chk.memo);
-    const chkHtml=ev.checklist&&!tableEditor?`<div style="display:grid;gap:8px;border:1px dashed var(--line);border-radius:14px;padding:10px 12px">
-      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><b>체크리스트</b>
-      ${['상','중','하'].map(l=>`<button type="button" data-chk-level="${ev.no}:${l}" aria-pressed="${chk.level===l}" style="border-radius:999px;min-width:52px;min-height:44px;padding:8px 16px;border:2px solid ${chk.level===l?'var(--blue)':'var(--line)'};background:${chk.level===l?'var(--lv)':'var(--paper)'};color:var(--ink);font-weight:700">${l}</button>`).join('')}
-      <button type="button" class="ghost" data-chk-save="${ev.no}" ${R.busy?'disabled':''} style="min-height:44px">체크리스트 저장${chkDirty?' *':''}</button>
-      <span class="muted">${chkDirty?'저장 안 됨':(R.checks[ev.no]?'저장됨':'아직 기록 없음')}</span></div>
-      <input data-chk-memo="${ev.no}" maxlength="300" placeholder="관찰 메모 (예: 모둠 활동에서 역할을 맡아 끝까지 해내는)" value="${h(chk.memo)}" style="${inp}">
-    </div>`:'';
     const options=resOptionsFor(std,ev,e.level);
     const optionsHtml=options.length?`<details data-res-options="${ev.no}" ${R.openOpts[ev.no]===false?'':'open'} style="border:1px solid var(--line);border-radius:14px;padding:10px 12px">
       <summary style="cursor:pointer;font-weight:700;min-height:32px">문장 예시 고르기 · ${options.map(o=>h(o.label)).join(' / ')} <span class="muted" style="font-weight:400">· 누르면 편집 칸에 들어가요</span></summary>
@@ -1958,9 +1945,7 @@ function resultSec(inp){
       <b>${ev.no}번 ${h(ev.name)}</b>
       <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <span class="tag" style="margin:0;padding:3px 10px;background:${lack?'var(--penbg)':'var(--lv)'};color:${lack?'var(--pen)':'var(--blue)'};border:0">${lack?(ev.checklist?'체크리스트 없음':'근거 부족'):'수준 '+ev.level+(ev.checklist?'':' · '+ev.score+'점')}</span>
-      ${tableEditor?`<button type="button" class="ghost" data-chk-open="${ev.no}" aria-expanded="true" style="min-height:36px;padding:4px 12px">문장 편집 닫기 ▴</button>`
-        :`<button type="button" class="ghost" data-res-fold="${ev.no}" aria-expanded="true" style="min-height:36px;padding:4px 12px">접기 ▴</button>`}</span></div>
-    ${ev.checklist?chkHtml:``}
+      <button type="button" class="ghost" data-res-open="${ev.no}" aria-expanded="true" style="min-height:36px;padding:4px 12px">문장 편집 닫기 ▴</button></span></div>
     ${ev.checklist?'':`<div class="muted">종합 점수 <b>${ev.score}점</b> · 통과 ${ev.passed}/${ev.total}차시(${pct(ev.passRatio)}) · 첫 시도 ${pct(ev.firstAvg)} · 최고 ${pct(ev.bestAvg)} · 설명 도움 없이 ${ev.exSolo}/${ev.exTry}차시${ev.exHelped?' · 도움 받아 '+ev.exHelped+'차시':''}${ev.examBest!==null?' · 시험 단원 '+pct(ev.examBest):''}</div>
     <div class="muted">특징: ${ev.bestTitle?'잘한 차시 '+h(ev.bestTitle):'잘한 차시 없음'}${ev.hardTitle&&ev.hardTitle!==ev.bestTitle?' · 어려워한 차시 '+h(ev.hardTitle)+'('+ev.hardTries+'번 도전'+(ev.hardPassed?', 통과':', 진행 중')+')':''}${ev.retryPass?' · 재도전 통과 '+ev.retryPass+'차시':''}${ev.growth>=0.05?' · 성장 +'+Math.round(ev.growth*100)+'%p':''}${ev.topMiss?' · 설명에서 자주 빠진 것: '+h(ev.topMiss.text)+'('+ev.topMiss.count+'회)':''}</div>
 `}
@@ -1984,33 +1969,40 @@ function resultSec(inp){
   const savedCount=evs.filter(ev=>R.saved[ev.no]&&!resDirty(ev.no)).length;
   const isTodo=ev=>!(R.saved[ev.no]&&!resDirty(ev.no)&&R.edits[ev.no]?.confirmed);
   const shown=R.onlyTodo?evs.filter(isTodo):evs;
-  const main=shown.filter(ev=>ev.level!=='부족'),lack=shown.filter(ev=>ev.level==='부족');
   const chkDirty=chkDirtyNos();
-  const chkTableHtml=isMathStd(std)?'':`
-  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px">
+  const math=isMathStd(std);
+  /* 학생 표: 한 명이 한 행(번호|이름|종합 점수 또는 관찰 메모|수준|문장 상태).
+     행이나 문장 상태를 누르면 아래에 rowHtml 편집이 열린다. 수준 세그먼트는 표에서 바로 바꾼다.
+     수학 근거 부족 학생은 종합 점수 자리에 '근거 부족'을 보이고, 수준은 수동으로 고를 수 있다. */
+  const segHtml=(ev,cur,attr)=>`<span class="chk-seg" role="group" aria-label="${ev.no}번 수준">${['상','중','하'].map(l=>`<button type="button" class="${cur===l?'on ':''}${l==='상'?'s':l==='중'?'m':'h'}" data-${attr}="${ev.no}:${l}" aria-pressed="${cur===l}">${l}</button>`).join('')}</span>`;
+  const studentTableHtml=`
+  ${math?`<p class="muted" style="margin:14px 0 0">행이나 문장 상태를 누르면 근거와 문장 편집이 아래에 열려요. 수준은 표에서 바로 바꿀 수 있고, 고른 수준을 한 번 더 누르면 부족으로 돌아가요.</p>`
+    :`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px">
     <button type="button" id="as-chk-saveall" ${R.busy?'disabled':''}>체크리스트 모두 저장${chkDirty.length?' ('+chkDirty.length+'명)':''}</button>
     <span class="muted" id="as-chk-dirty-count">${chkDirty.length?'저장 안 된 체크리스트 '+chkDirty.length+'명':'체크리스트가 모두 저장돼 있어요'}</span>
-    <span class="muted">수준을 누르고 메모를 적은 뒤 한 번에 저장해요. 문장 상태를 누르면 편집이 아래에 열려요.</span>
-  </div>
-  <div class="chk-tblwrap"><table class="chk-tbl">
-    <thead><tr><th>번호</th><th>이름</th><th>수준</th><th>관찰 메모</th><th>문장</th></tr></thead>
+    <span class="muted">수준을 누르고 메모를 적은 뒤 한 번에 저장해요. 행이나 문장 상태를 누르면 편집이 아래에 열려요.</span>
+  </div>`}
+  <div class="chk-tblwrap"><table class="chk-tbl${math?' math':''}">
+    <thead><tr><th>번호</th><th>이름</th>${math?'<th>종합 점수</th><th>수준</th>':'<th>수준</th><th>관찰 메모</th>'}<th>문장</th></tr></thead>
     <tbody>${shown.length?shown.map(ev=>{
+      const e=R.edits[ev.no]||{level:ev.level,text:'',confirmed:false};
       const chk=R.chkEdits[ev.no]||{level:'',memo:''};
-      const dirty=chkDirty.includes(ev.no),state=chkSentenceState(ev.no);
-      const open=R.chkOpenNo===ev.no;
-      return `<tr>
+      const dirty=chkDirty.includes(ev.no),state=resSentenceState(ev.no);
+      const open=R.openNo===ev.no,lack=ev.level==='부족';
+      const levelCell=math
+        ?`<td class="c">${segHtml(ev,e.level,'math-level')}${e.level!==ev.level?`<span class="res-auto">자동 ${h(ev.level)}</span>`:''}</td>`
+        :`<td class="c">${segHtml(ev,chk.level,'chk-level')}</td>`;
+      const midCell=math
+        ?`<td class="c"><span class="res-score${lack?' lack':''}">${lack?'근거 부족':ev.score+'점'}</span></td>${levelCell}`
+        :`${levelCell}<td><input data-chk-memo="${ev.no}" maxlength="300" placeholder="관찰 메모 입력" value="${h(chk.memo)}" aria-label="${ev.no}번 관찰 메모"></td>`;
+      return `<tr data-res-row="${ev.no}"${lack?' class="lack"':''}>
         <td class="c">${ev.no}</td><td>${h(ev.name)}</td>
-        <td class="c"><span class="chk-seg" role="group" aria-label="${ev.no}번 수준">${['상','중','하'].map(l=>`<button type="button" class="${chk.level===l?'on ':''}${l==='상'?'s':l==='중'?'m':'h'}" data-chk-level="${ev.no}:${l}" aria-pressed="${chk.level===l}">${l}</button>`).join('')}</span></td>
-        <td><input data-chk-memo="${ev.no}" maxlength="300" placeholder="관찰 메모 입력" value="${h(chk.memo)}" aria-label="${ev.no}번 관찰 메모"></td>
-        <td class="c"><button type="button" class="chk-status-btn" data-chk-open="${ev.no}" aria-expanded="${open}">${state} ${open?'▴':'▾'}</button>
-        <span class="chk-dirty" data-chk-dirty="${ev.no}" ${dirty?'':'hidden'}>저장 안 됨</span></td></tr>
-      ${open?`<tr class="chk-editor-row"><td colspan="5">${rowHtml(ev,true)}</td></tr>`:''}`;
+        ${midCell}
+        <td class="c"><button type="button" class="chk-status-btn" data-res-open="${ev.no}" aria-expanded="${open}">${state} ${open?'▴':'▾'}</button>
+        ${!math?`<span class="chk-dirty" data-chk-dirty="${ev.no}" ${dirty?'':'hidden'}>저장 안 됨</span>`:''}</td></tr>
+      ${open?`<tr class="chk-editor-row"><td colspan="5">${rowHtml(ev)}</td></tr>`:''}`;
     }).join(''):`<tr><td colspan="5"><div class="empty">${R.onlyTodo?'남은 학생이 없어요. 모두 확정·저장했어요.':'학생이 없어요.'}</div></td></tr>`}</tbody>
   </table></div>`;
-  const mathLists=isMathStd(std)?`
-  <div style="display:grid;gap:12px;margin-top:12px">${main.map(ev=>rowHtml(ev)).join('')||`<div class="empty">${R.onlyTodo?'남은 학생이 없어요. 모두 확정·저장했어요.':'근거가 있는 학생이 없어요.'}</div>`}</div>
-  ${lack.length?`<h3 style="margin:16px 0 8px">근거 부족 학생 ${lack.length}명</h3>
-  <div style="display:grid;gap:12px">${lack.map(ev=>rowHtml(ev)).join('')}</div>`:''}`:'';
   return asmtBox('result',`${h(ASMT.subject)} 학생별 ${ASMT.subject==='수학'?'근거':'체크리스트'}와 문장 초안`,headBody+`
   <p class="muted" style="margin:10px 0 0">${h(std.subject)}${std.standard_code?' '+h(std.standard_code):''} · ${h(std.standard)}<br>
   ${isMathStd(std)?'연결 단원: '+(std.units||[]).map(id=>h(unitName(id))).join(', ')+' · ':''}상 ${counts.상}명 · 중 ${counts.중}명 · 하 ${counts.하}명 · ${isMathStd(std)?'근거 부족':'체크리스트 없음'} ${counts.부족}명</p>
@@ -2031,7 +2023,7 @@ function resultSec(inp){
   </div>
   <p class="muted" style="margin:8px 0 0">NEIS 자동 입력: 확정 문장 파일을 내려받아 크롬 확장(<code>tools/neis-extension</code>)에서 불러오거나 전용 매크로(<code>tools/neis-macro</code>)에서 열고, NEIS 첫 학생 평가결과 칸을 클릭한 뒤 시작하면 순서대로 채워져요. 설치와 사용법은 각 폴더의 README를 봐 주세요.${evs.length>confirmed.length?` <b>아직 확정·저장되지 않은 학생이 ${evs.length-confirmed.length}명 있어 매크로 파일에는 확정된 ${confirmed.length}명만 들어가요.</b>`:''}</p>
   ${neisPanel}
-  ${isMathStd(std)?mathLists:scanSec(inp,std)+chkTableHtml}
+  ${isMathStd(std)?studentTableHtml:scanSec(inp,std)+studentTableHtml}
   `);
 }
 function bindResults(){
@@ -2044,14 +2036,22 @@ function bindResults(){
   const evMap={};resEvidence(std).forEach(ev=>evMap[ev.no]=ev);
   document.querySelectorAll('[data-res-text]').forEach(el=>{el.oninput=()=>{
     const e=R.edits[+el.dataset.resText];if(e)e.text=el.value}});
-  document.querySelectorAll('[data-res-level]').forEach(el=>{el.onchange=()=>{
-    const no=+el.dataset.resLevel,e=R.edits[no];if(!e)return;
-    e.level=el.value;delete R.aiOpts[no];
+  /* 수준 변경은 편집 칸 선택과 표 세그먼트가 같은 규칙을 쓴다:
+     부족이면 확정 해제, 문장이 비어 있으면 그 수준 초안을 채운다. */
+  const setResLevel=(no,level)=>{
+    const e=R.edits[no];if(!e)return;
+    e.level=level;delete R.aiOpts[no];
     if(evMap[no]?.checklist){const c=R.chkEdits[no]||(R.chkEdits[no]={level:'',memo:''});
       c.level=['상','중','하'].includes(e.level)?e.level:''}
     if(e.level==='부족')e.confirmed=false;
     else if(!e.text.trim())e.text=resDraft(std,evMap[no],e.level);
-    view()}});
+    view()};
+  document.querySelectorAll('[data-res-level]').forEach(el=>{el.onchange=()=>
+    setResLevel(+el.dataset.resLevel,el.value)});
+  /* 수학 표 세그먼트: 고른 수준을 한 번 더 누르면 부족으로 돌아간다(근거 부족 학생 수동 선택 포함). */
+  document.querySelectorAll('[data-math-level]').forEach(b=>b.onclick=()=>{
+    const [noS,lv]=b.dataset.mathLevel.split(':');const no=+noS;
+    setResLevel(no,R.edits[no]?.level===lv?'부족':lv)});
   document.querySelectorAll('[data-chk-level]').forEach(b=>b.onclick=()=>{
     const [noS,lv]=b.dataset.chkLevel.split(':');const no=+noS;
     const c=R.chkEdits[no]||(R.chkEdits[no]={level:'',memo:''});
@@ -2062,8 +2062,12 @@ function bindResults(){
       else if(!e.text.trim())e.text=resDraft(std,{...evMap[no],level:c.level,memo:c.memo},e.level);
       e.status='체크리스트를 바꿨어요. 모두 저장 버튼을 눌러 기록해 주세요'}
     view()});
-  document.querySelectorAll('[data-chk-open]').forEach(b=>b.onclick=()=>{
-    const no=+b.dataset.chkOpen;R.chkOpenNo=R.chkOpenNo===no?null:no;view()});
+  document.querySelectorAll('[data-res-open]').forEach(b=>b.onclick=()=>{
+    const no=+b.dataset.resOpen;R.openNo=R.openNo===no?null:no;view()});
+  /* 행을 눌러도 편집이 열린다. 버튼·입력 칸을 누른 경우는 그 동작만 한다. */
+  document.querySelectorAll('[data-res-row]').forEach(tr=>tr.onclick=ev=>{
+    if(ev.target.closest('button,input,select,textarea,a,label,summary'))return;
+    const no=+tr.dataset.resRow;R.openNo=R.openNo===no?null:no;view()});
   const updateChkDirtyUi=no=>{
     const dirty=chkDirtyNos();
     const marker=document.querySelector(`[data-chk-dirty="${no}"]`);
@@ -2085,8 +2089,6 @@ function bindResults(){
     R.busy=false;
     R.msg=ok?`체크리스트 ${ok}명을 저장했어요.${ok<targets.length?' 실패한 학생은 표에 저장 안 됨으로 남아 있어요.':''}`:'';
     view()};
-  document.querySelectorAll('[data-chk-save]').forEach(b=>b.onclick=async()=>{
-    R.busy=true;view();await chkSaveOne(+b.dataset.chkSave);R.busy=false;view()});
   document.querySelectorAll('[data-res-conf]').forEach(el=>{el.onchange=()=>{
     const e=R.edits[+el.dataset.resConf];if(e)e.confirmed=el.checked;view()}});
   document.querySelectorAll('[data-res-options]').forEach(d=>{d.ontoggle=()=>{
@@ -2099,10 +2101,6 @@ function bindResults(){
     // 예시 선택은 편집 칸만 바꾼다. 저장된 문장은 저장 버튼을 눌러야 바뀐다.
     e.text=opt.text;e.confirmed=false;
     e.status=opt.label+' 예시를 골랐어요. 수정한 뒤 확정해 주세요';view()});
-  document.querySelectorAll('[data-res-fold]').forEach(b=>b.onclick=()=>{
-    R.folded[+b.dataset.resFold]=true;view()});
-  document.querySelectorAll('[data-res-unfold]').forEach(b=>b.onclick=()=>{
-    R.folded[+b.dataset.resUnfold]=false;view()});
   const todo=document.getElementById('as-res-todo');
   if(todo)todo.onchange=()=>{R.onlyTodo=todo.checked;view()};
   document.querySelectorAll('[data-res-save]').forEach(b=>b.onclick=async()=>{
@@ -2138,7 +2136,7 @@ function bindResults(){
     if(R.armDel!==no){R.armDel=no;view();return}
     R.armDel=null;R.busy=true;view();
     try{await call('cv_assessment_result_delete',{p_class:A.cls,p_pw:A.pw,p_standard_id:R.stdId,p_no:no});
-      delete R.saved[no];R.folded[no]=false;if(evMap[no]?.checklist)R.chkOpenNo=no;const ev=evMap[no];
+      delete R.saved[no];R.openNo=no;const ev=evMap[no];
       R.edits[no]={level:ev.level,text:resDraft(std,ev),confirmed:false,status:'저장을 지웠어요'}}
     catch(err){R.err=asmtErr(err)}
     R.busy=false;view()});
@@ -2243,7 +2241,7 @@ function bindAssess(){
     ASMT.subject=b.dataset.asmtSubject;
     if(!ASMT.f.id)ASMT.f={id:null,subject:ASMT.subject,code:'',standard:'',element:'',units:[]};
     const std=resStd();
-    if(std&&(std.subject||'수학')!==ASMT.subject){ASMT.res.stdId=null;ASMT.res.edits={};ASMT.res.saved={};ASMT.res.checks={};ASMT.res.chkEdits={};ASMT.res.chkOpenNo=null}
+    if(std&&(std.subject||'수학')!==ASMT.subject){ASMT.res.stdId=null;ASMT.res.edits={};ASMT.res.saved={};ASMT.res.checks={};ASMT.res.chkEdits={};ASMT.res.openNo=null}
     ASMT.msg='';ASMT.err='';ASMT.plan.openKey=null;ASMT.plan.searchKey=null;ASMT.plan.edits={};ASMT.plan.msg='';view()});
   const $=id=>document.getElementById(id),f=ASMT.f;
   const keep=()=>{f.subject=$('as-subject').value;f.code=$('as-code').value;f.standard=$('as-standard').value;f.element=$('as-element').value};
