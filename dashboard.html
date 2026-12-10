@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p9">
-<link rel="stylesheet" href="css/theme.css?v=20261210p9">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p10">
+<link rel="stylesheet" href="css/theme.css?v=20261210p10">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p9"></script>
-<script src="js/lib/dg.js?v=20261210p9"></script><script src="js/lib/dg2.js?v=20261210p9"></script><script src="js/content/c1.js?v=20261210p9"></script><script src="js/content/c2.js?v=20261210p9"></script><script src="js/content/c3.js?v=20261210p9"></script><script src="js/content/c4.js?v=20261210p9"></script><script src="js/content/c5.js?v=20261210p9"></script><script src="js/content/c6.js?v=20261210p9"></script><script src="js/content/c7.js?v=20261210p9"></script><script src="js/content/c8.js?v=20261210p9"></script><script src="js/content/c9.js?v=20261210p9"></script><script src="js/content/c10.js?v=20261210p9"></script><script src="js/content/c11.js?v=20261210p9"></script><script src="js/content/c12.js?v=20261210p9"></script><script src="js/content/c13.js?v=20261210p9"></script><script src="js/content/c14.js?v=20261210p9"></script><script src="js/content/c15.js?v=20261210p9"></script><script src="js/content/c16.js?v=20261210p9"></script><script src="js/content/c17.js?v=20261210p9"></script><script src="js/content/c18.js?v=20261210p9"></script><script src="js/content/c19.js?v=20261210p9"></script><script src="js/content/c20.js?v=20261210p9"></script><script src="js/content/c21.js?v=20261210p9"></script><script src="js/content/c22.js?v=20261210p9"></script>
-<script src="js/content/c23.js?v=20261210p9"></script>
-<script src="js/content/c24.js?v=20261210p9"></script>
-<script src="js/content/c25.js?v=20261210p9"></script>
-<script src="js/content/c26.js?v=20261210p9"></script>
-<script src="js/content/c27.js?v=20261210p9"></script>
+<script src="js/lib/config.js?v=20261210p10"></script>
+<script src="js/lib/dg.js?v=20261210p10"></script><script src="js/lib/dg2.js?v=20261210p10"></script><script src="js/content/c1.js?v=20261210p10"></script><script src="js/content/c2.js?v=20261210p10"></script><script src="js/content/c3.js?v=20261210p10"></script><script src="js/content/c4.js?v=20261210p10"></script><script src="js/content/c5.js?v=20261210p10"></script><script src="js/content/c6.js?v=20261210p10"></script><script src="js/content/c7.js?v=20261210p10"></script><script src="js/content/c8.js?v=20261210p10"></script><script src="js/content/c9.js?v=20261210p10"></script><script src="js/content/c10.js?v=20261210p10"></script><script src="js/content/c11.js?v=20261210p10"></script><script src="js/content/c12.js?v=20261210p10"></script><script src="js/content/c13.js?v=20261210p10"></script><script src="js/content/c14.js?v=20261210p10"></script><script src="js/content/c15.js?v=20261210p10"></script><script src="js/content/c16.js?v=20261210p10"></script><script src="js/content/c17.js?v=20261210p10"></script><script src="js/content/c18.js?v=20261210p10"></script><script src="js/content/c19.js?v=20261210p10"></script><script src="js/content/c20.js?v=20261210p10"></script><script src="js/content/c21.js?v=20261210p10"></script><script src="js/content/c22.js?v=20261210p10"></script>
+<script src="js/content/c23.js?v=20261210p10"></script>
+<script src="js/content/c24.js?v=20261210p10"></script>
+<script src="js/content/c25.js?v=20261210p10"></script>
+<script src="js/content/c26.js?v=20261210p10"></script>
+<script src="js/content/c27.js?v=20261210p10"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -154,7 +154,7 @@ let SSORT='no';
 const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:null,
   f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]},
   pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:''},
-  res:{stdId:null,roster:null,saved:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{}}};
+  res:{stdId:null,roster:null,saved:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null}};
 const asmtErr=e=>/cv_assessment|function|schema cache|404/.test(e.message)?'수행평가 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0013 적용 뒤 사용할 수 있어요)':/wrong/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.':/bad assessment units/.test(e.message)?'연결할 단원을 하나 이상 골라 주세요.':/bad assessment/.test(e.message)?'입력 길이를 확인해 주세요. 성취기준은 500자까지예요.':/unknown assessment/.test(e.message)?'이미 지워진 항목이에요. 목록을 새로 불러왔어요.':'서버에 연결할 수 없어요.';
 async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
   try{ASMT.list=await call('cv_assessment_list',{p_class:A.cls,p_pw:A.pw});ASMT.err=''}
@@ -525,8 +525,61 @@ function resDraft(std,ev,level){
   const opts=resDraftOptions(std,ev,level);
   return opts.length?opts[0].text:'';
 }
+/* AI 문장: 근거 집계만 cv-assess-write Edge Function으로 보내 Haiku가 분석해 쓴다.
+   학생 이름·번호는 보내지 않는다. AI 예시는 화면 상태에만 두고,
+   저장 버튼을 눌러야 DB에 반영된다. 실패하면 규칙 예시가 그대로 남는다. */
+function resOptionsFor(std,ev,level){
+  const ai=ASMT.res.aiOpts[ev.no];
+  if(ai&&ai.length)return ai;
+  return level==='부족'?[]:resDraftOptions(std,ev,level);
+}
+function resAiPayload(std,ev,level){
+  const r3=v=>v===null||v===undefined?null:Math.round(v*1000)/1000;
+  return{
+    standard:{subject:std.subject||'수학',standard_code:std.standard_code||'',
+      standard:std.standard||'',element:std.element||'',
+      units:(std.units||[]).map(id=>UID[id]?.t).filter(Boolean)},
+    evidence:{level,score:ev.score,
+      pass_ratio:r3(ev.passRatio),try_ratio:r3(ev.tryRatio),
+      first_score_ratio:r3(ev.firstAvg),best_score_ratio:r3(ev.bestAvg),
+      growth_ratio:r3(ev.growth),retry_passed_stages:ev.retryPass,
+      best_stage:ev.bestTitle||null,best_stage_first_ratio:r3(ev.bestFirst),
+      hard_stage:ev.hardTitle||null,hard_stage_tries:ev.hardTries,
+      hard_stage_passed:ev.hardPassed,hard_stage_first_ratio:r3(ev.hardFirst),
+      explain_tried_stages:ev.exTry,explain_passed_stages:ev.exPass,
+      explain_solo_stages:ev.exSolo,explain_helped_stages:ev.exHelped,
+      explain_quality:r3(ev.exScore),
+      explain_often_missing:ev.topMiss?ev.topMiss.text:null,
+      exam_unit_ratio:r3(ev.examBest),exam_first_ratio:r3(ev.examFirst)}};
+}
+async function resAiOne(std,ev){
+  const R=ASMT.res,e=R.edits[ev.no];
+  if(!e||e.level==='부족'||R.aiBusy[ev.no])return false;
+  R.aiBusy[ev.no]=true;e.status='AI가 근거를 분석해 문장을 쓰는 중이에요…';view();
+  try{
+    const payload=resAiPayload(std,ev,e.level);
+    const r=await fetch(`${MH_CFG.url}/functions/v1/cv-assess-write`,{method:'POST',
+      headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},
+      body:JSON.stringify({class:A.cls,pw:A.pw,...payload})});
+    const data=await r.json().catch(()=>null);
+    if(!r.ok||!data||!data.ok||!Array.isArray(data.options)||!data.options.length)
+      throw new Error((data&&data.error)||('HTTP '+r.status));
+    R.aiOpts[ev.no]=data.options.map(o=>({key:'ai-'+o.emphasis,
+      label:'AI · '+o.emphasis+' 강조',text:String(o.text||'').trim()}))
+      .filter(o=>o.text);
+    if(!R.aiOpts[ev.no].length)throw new Error('empty options');
+    e.status='AI 예시를 만들었어요. 골라서 수정한 뒤 확정해 주세요';
+    return true;
+  }catch(err){
+    delete R.aiOpts[ev.no];
+    e.status=/wrong password/.test(err.message)
+      ?'비밀번호가 맞지 않아요. 다시 로그인해 주세요'
+      :'AI 문장 만들기에 실패했어요. 아래 규칙 예시를 그대로 쓸 수 있어요';
+    return false;
+  }finally{R.aiBusy[ev.no]=false;view()}
+}
 async function resLoad(stdId){
-  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';view();
+  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';R.aiOpts={};R.aiBusy={};R.aiAll=null;view();
   try{
     const [roster,results]=await Promise.all([
       call('cv_assessment_roster',{p_class:A.cls,p_pw:A.pw}),
@@ -595,7 +648,7 @@ function resultSec(inp){
   const rowHtml=ev=>{
     const e=R.edits[ev.no]||{level:ev.level,text:'',confirmed:false,status:''};
     const lack=ev.level==='부족';
-    const options=e.level==='부족'?[]:resDraftOptions(std,ev,e.level);
+    const options=resOptionsFor(std,ev,e.level);
     const optionsHtml=options.length?`<details data-res-options="${ev.no}" ${R.openOpts[ev.no]===false?'':'open'} style="border:1px solid var(--line);border-radius:14px;padding:10px 12px">
       <summary style="cursor:pointer;font-weight:700;min-height:32px">문장 예시 고르기 · ${options.map(o=>h(o.label)).join(' / ')} <span class="muted" style="font-weight:400">· 누르면 편집 칸에 들어가요</span></summary>
       <div style="margin-top:8px">
@@ -621,6 +674,7 @@ function resultSec(inp){
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       <button type="button" data-res-save="${ev.no}" ${R.busy?'disabled':''}>저장</button>
       <button type="button" class="ghost" data-res-regen="${ev.no}">초안 다시 만들기</button>
+      <button type="button" class="ghost" data-res-ai="${ev.no}" ${e.level==='부족'||R.aiBusy[ev.no]||R.aiAll?'disabled':''}>${R.aiBusy[ev.no]?'AI가 쓰는 중…':(R.aiOpts[ev.no]?'AI로 다시 만들기':'AI로 문장 만들기')}</button>
       <button type="button" class="ghost" data-res-copy="${ev.no}" ${e.confirmed&&!resDirty(ev.no)?'':'disabled'}>문장 복사</button>
       ${R.saved[ev.no]?`<button type="button" class="ghost" data-res-del="${ev.no}">${R.armDel===ev.no?'정말 지울까요? 한 번 더 누르기':'저장 지우기'}</button>`:''}
     </div></div>`;
@@ -631,6 +685,7 @@ function resultSec(inp){
   연결 단원: ${(std.units||[]).map(id=>h(unitName(id))).join(', ')} · 상 ${counts.상}명 · 중 ${counts.중}명 · 하 ${counts.하}명 · 근거 부족 ${counts.부족}명 · 확정 ${confirmed.length}명</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
     <button type="button" id="as-res-saveall" ${R.busy?'disabled':''}>바뀐 항목 모두 저장</button>
+    <button type="button" class="ghost" id="as-res-aiall" ${R.aiAll?'disabled':''}>${R.aiAll?'AI 문장 만드는 중 '+R.aiAll.done+'/'+R.aiAll.total+'명…':'AI로 전체 문장 만들기'}</button>
     <button type="button" class="ghost" id="as-res-copyall" ${confirmed.length?'':'disabled'}>확정 문장 전체 복사</button>
     <button type="button" class="ghost" id="as-res-neis" ${confirmed.length?'':'disabled'}>NEIS용 줄 복사</button>
     <button type="button" class="ghost" id="as-res-csv" ${confirmed.length?'':'disabled'}>CSV 내려받기</button>
@@ -651,7 +706,7 @@ function bindResults(){
     const e=R.edits[+el.dataset.resText];if(e)e.text=el.value}});
   document.querySelectorAll('[data-res-level]').forEach(el=>{el.onchange=()=>{
     const no=+el.dataset.resLevel,e=R.edits[no];if(!e)return;
-    e.level=el.value;
+    e.level=el.value;delete R.aiOpts[no];
     if(e.level==='부족')e.confirmed=false;
     else if(!e.text.trim())e.text=resDraft(std,evMap[no],e.level);
     view()}});
@@ -662,7 +717,7 @@ function bindResults(){
   document.querySelectorAll('[data-res-option]').forEach(b=>b.onclick=()=>{
     const [no,idx]=b.dataset.resOption.split(':').map(Number);
     const e=R.edits[no];if(!e)return;
-    const opt=resDraftOptions(std,evMap[no],e.level==='부족'?evMap[no].level:e.level)[idx];
+    const opt=resOptionsFor(std,evMap[no],e.level==='부족'?evMap[no].level:e.level)[idx];
     if(!opt)return;
     // 예시 선택은 편집 칸만 바꾼다. 저장된 문장은 저장 버튼을 눌러야 바뀐다.
     e.text=opt.text;e.confirmed=false;
@@ -674,6 +729,23 @@ function bindResults(){
     e.text=resDraft(std,evMap[no],e.level==='부족'?evMap[no].level:e.level);
     if(evMap[no].level!=='부족'&&e.level==='부족')e.level=evMap[no].level;
     e.confirmed=false;e.status='초안을 다시 만들었어요';view()});
+  document.querySelectorAll('[data-res-ai]').forEach(b=>b.onclick=()=>{
+    resAiOne(std,evMap[+b.dataset.resAi])});
+  const aiAll=document.getElementById('as-res-aiall');
+  if(aiAll)aiAll.onclick=async()=>{
+    // 이미 AI 예시를 받은 학생과 근거 부족 학생은 건너뛰고, 한 명씩 순차 호출한다.
+    const targets=resEvidence(std).filter(ev=>R.edits[ev.no]
+      &&R.edits[ev.no].level!=='부족'&&!R.aiOpts[ev.no]);
+    if(!targets.length){R.msg='AI 예시를 만들 학생이 없어요. 이미 만든 학생은 건너뛰었어요.';view();return}
+    R.aiAll={done:0,total:targets.length};R.msg='';R.err='';view();
+    let ok=0;
+    for(const ev of targets){
+      if(await resAiOne(std,ev))ok++;
+      R.aiAll.done++;view();
+    }
+    R.aiAll=null;
+    R.msg=`AI 예시를 ${ok}명 만들었어요${ok<targets.length?' · 실패한 학생은 규칙 예시가 그대로 남아 있어요':''}. 골라서 확정·저장해 주세요.`;
+    view()};
   document.querySelectorAll('[data-res-copy]').forEach(b=>b.onclick=async()=>{
     const e=R.edits[+b.dataset.resCopy];
     R.msg=await resCopy(e.text)?'문장을 복사했어요.':'복사하지 못했어요.';view()});
