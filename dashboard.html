@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p28">
-<link rel="stylesheet" href="css/theme.css?v=20261210p28">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p29">
+<link rel="stylesheet" href="css/theme.css?v=20261210p29">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -33,18 +33,35 @@
 .plan-lv.s{background:#E5F5EC}.plan-lv.m{background:#FFF0DE}.plan-lv.h{background:#FCE7F1}
 .plan-manage{white-space:nowrap;text-align:center}
 .plan-manage button{display:block;width:100%;margin:3px 0;min-height:36px;padding:5px 8px}
+/* PC 넓은 화면: 계획 표가 가로 스크롤 없이 한눈에 보이게 본문을 넓히고 열 너비를 비율로 고정 */
+@media(min-width:1024px){
+main:has(.plan-tblwrap){max-width:min(1720px,98vw);padding-left:14px;padding-right:14px}
+.plan-tblwrap{overflow:visible}
+.plan-tbl{min-width:0;table-layout:fixed}
+.plan-tbl th{white-space:normal;word-break:keep-all}
+.plan-tbl td{word-break:keep-all;overflow-wrap:anywhere}
+.plan-tbl tr:first-child th:nth-child(1){width:5%}
+.plan-tbl tr:first-child th:nth-child(2){width:17%}
+.plan-tbl tr:first-child th:nth-child(3){width:10%}
+.plan-tbl tr:first-child th:nth-child(4){width:8%}
+.plan-tbl tr:first-child th:nth-child(5){width:15%}
+.plan-tbl tr:first-child th:nth-child(6){width:13%}
+.plan-tbl tr:first-child th:nth-child(7){width:20%}
+.plan-tbl tr:first-child th:nth-child(8){width:7%}
+.plan-lv{width:38px}
+}
 
 </style>
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p28"></script>
-<script src="js/lib/dg.js?v=20261210p28"></script><script src="js/lib/dg2.js?v=20261210p28"></script><script src="js/content/c1.js?v=20261210p28"></script><script src="js/content/c2.js?v=20261210p28"></script><script src="js/content/c3.js?v=20261210p28"></script><script src="js/content/c4.js?v=20261210p28"></script><script src="js/content/c5.js?v=20261210p28"></script><script src="js/content/c6.js?v=20261210p28"></script><script src="js/content/c7.js?v=20261210p28"></script><script src="js/content/c8.js?v=20261210p28"></script><script src="js/content/c9.js?v=20261210p28"></script><script src="js/content/c10.js?v=20261210p28"></script><script src="js/content/c11.js?v=20261210p28"></script><script src="js/content/c12.js?v=20261210p28"></script><script src="js/content/c13.js?v=20261210p28"></script><script src="js/content/c14.js?v=20261210p28"></script><script src="js/content/c15.js?v=20261210p28"></script><script src="js/content/c16.js?v=20261210p28"></script><script src="js/content/c17.js?v=20261210p28"></script><script src="js/content/c18.js?v=20261210p28"></script><script src="js/content/c19.js?v=20261210p28"></script><script src="js/content/c20.js?v=20261210p28"></script><script src="js/content/c21.js?v=20261210p28"></script><script src="js/content/c22.js?v=20261210p28"></script>
-<script src="js/content/c23.js?v=20261210p28"></script>
-<script src="js/content/c24.js?v=20261210p28"></script>
-<script src="js/content/c25.js?v=20261210p28"></script>
-<script src="js/content/c26.js?v=20261210p28"></script>
-<script src="js/content/c27.js?v=20261210p28"></script>
+<script src="js/lib/config.js?v=20261210p29"></script>
+<script src="js/lib/dg.js?v=20261210p29"></script><script src="js/lib/dg2.js?v=20261210p29"></script><script src="js/content/c1.js?v=20261210p29"></script><script src="js/content/c2.js?v=20261210p29"></script><script src="js/content/c3.js?v=20261210p29"></script><script src="js/content/c4.js?v=20261210p29"></script><script src="js/content/c5.js?v=20261210p29"></script><script src="js/content/c6.js?v=20261210p29"></script><script src="js/content/c7.js?v=20261210p29"></script><script src="js/content/c8.js?v=20261210p29"></script><script src="js/content/c9.js?v=20261210p29"></script><script src="js/content/c10.js?v=20261210p29"></script><script src="js/content/c11.js?v=20261210p29"></script><script src="js/content/c12.js?v=20261210p29"></script><script src="js/content/c13.js?v=20261210p29"></script><script src="js/content/c14.js?v=20261210p29"></script><script src="js/content/c15.js?v=20261210p29"></script><script src="js/content/c16.js?v=20261210p29"></script><script src="js/content/c17.js?v=20261210p29"></script><script src="js/content/c18.js?v=20261210p29"></script><script src="js/content/c19.js?v=20261210p29"></script><script src="js/content/c20.js?v=20261210p29"></script><script src="js/content/c21.js?v=20261210p29"></script><script src="js/content/c22.js?v=20261210p29"></script>
+<script src="js/content/c23.js?v=20261210p29"></script>
+<script src="js/content/c24.js?v=20261210p29"></script>
+<script src="js/content/c25.js?v=20261210p29"></script>
+<script src="js/content/c26.js?v=20261210p29"></script>
+<script src="js/content/c27.js?v=20261210p29"></script>
 <script>
 {
 const app=document.getElementById('app');
