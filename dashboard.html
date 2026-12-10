@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p13">
-<link rel="stylesheet" href="css/theme.css?v=20261210p13">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p14">
+<link rel="stylesheet" href="css/theme.css?v=20261210p14">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p13"></script>
-<script src="js/lib/dg.js?v=20261210p13"></script><script src="js/lib/dg2.js?v=20261210p13"></script><script src="js/content/c1.js?v=20261210p13"></script><script src="js/content/c2.js?v=20261210p13"></script><script src="js/content/c3.js?v=20261210p13"></script><script src="js/content/c4.js?v=20261210p13"></script><script src="js/content/c5.js?v=20261210p13"></script><script src="js/content/c6.js?v=20261210p13"></script><script src="js/content/c7.js?v=20261210p13"></script><script src="js/content/c8.js?v=20261210p13"></script><script src="js/content/c9.js?v=20261210p13"></script><script src="js/content/c10.js?v=20261210p13"></script><script src="js/content/c11.js?v=20261210p13"></script><script src="js/content/c12.js?v=20261210p13"></script><script src="js/content/c13.js?v=20261210p13"></script><script src="js/content/c14.js?v=20261210p13"></script><script src="js/content/c15.js?v=20261210p13"></script><script src="js/content/c16.js?v=20261210p13"></script><script src="js/content/c17.js?v=20261210p13"></script><script src="js/content/c18.js?v=20261210p13"></script><script src="js/content/c19.js?v=20261210p13"></script><script src="js/content/c20.js?v=20261210p13"></script><script src="js/content/c21.js?v=20261210p13"></script><script src="js/content/c22.js?v=20261210p13"></script>
-<script src="js/content/c23.js?v=20261210p13"></script>
-<script src="js/content/c24.js?v=20261210p13"></script>
-<script src="js/content/c25.js?v=20261210p13"></script>
-<script src="js/content/c26.js?v=20261210p13"></script>
-<script src="js/content/c27.js?v=20261210p13"></script>
+<script src="js/lib/config.js?v=20261210p14"></script>
+<script src="js/lib/dg.js?v=20261210p14"></script><script src="js/lib/dg2.js?v=20261210p14"></script><script src="js/content/c1.js?v=20261210p14"></script><script src="js/content/c2.js?v=20261210p14"></script><script src="js/content/c3.js?v=20261210p14"></script><script src="js/content/c4.js?v=20261210p14"></script><script src="js/content/c5.js?v=20261210p14"></script><script src="js/content/c6.js?v=20261210p14"></script><script src="js/content/c7.js?v=20261210p14"></script><script src="js/content/c8.js?v=20261210p14"></script><script src="js/content/c9.js?v=20261210p14"></script><script src="js/content/c10.js?v=20261210p14"></script><script src="js/content/c11.js?v=20261210p14"></script><script src="js/content/c12.js?v=20261210p14"></script><script src="js/content/c13.js?v=20261210p14"></script><script src="js/content/c14.js?v=20261210p14"></script><script src="js/content/c15.js?v=20261210p14"></script><script src="js/content/c16.js?v=20261210p14"></script><script src="js/content/c17.js?v=20261210p14"></script><script src="js/content/c18.js?v=20261210p14"></script><script src="js/content/c19.js?v=20261210p14"></script><script src="js/content/c20.js?v=20261210p14"></script><script src="js/content/c21.js?v=20261210p14"></script><script src="js/content/c22.js?v=20261210p14"></script>
+<script src="js/content/c23.js?v=20261210p14"></script>
+<script src="js/content/c24.js?v=20261210p14"></script>
+<script src="js/content/c25.js?v=20261210p14"></script>
+<script src="js/content/c26.js?v=20261210p14"></script>
+<script src="js/content/c27.js?v=20261210p14"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -776,8 +776,10 @@ function resultSec(inp){
     <button type="button" class="ghost" id="as-res-copyall" ${confirmed.length?'':'disabled'}>확정 문장 전체 복사</button>
     <button type="button" class="ghost" id="as-res-neis" ${confirmed.length?'':'disabled'}>NEIS용 줄 복사</button>
     <button type="button" id="as-neis-open" ${confirmed.length?'':'disabled'}>${R.neis.open?'NEIS 도우미 닫기':'NEIS 붙여넣기 도우미'}</button>
+    <button type="button" class="ghost" id="as-res-macro" ${confirmed.length?'':'disabled'}>매크로용 파일 내려받기</button>
     <button type="button" class="ghost" id="as-res-csv" ${confirmed.length?'':'disabled'}>CSV 내려받기</button>
   </div>
+  <p class="muted" style="margin:8px 0 0">NEIS 자동 입력 매크로: 확정 문장 파일을 내려받아 전용 매크로에서 열고, NEIS 첫 학생 평가결과 칸을 클릭한 뒤 F9를 누르면 붙여넣기와 Tab 이동을 반복해요. 설치와 사용법은 저장소의 <code>tools/neis-macro/README.md</code>를 봐 주세요.${evs.length>confirmed.length?` <b>아직 확정·저장되지 않은 학생이 ${evs.length-confirmed.length}명 있어 매크로 파일에는 확정된 ${confirmed.length}명만 들어가요.</b>`:''}</p>
   ${neisPanel}
   <div style="display:grid;gap:12px;margin-top:12px">${main.map(rowHtml).join('')||`<div class="empty">${R.onlyTodo?'남은 학생이 없어요. 모두 확정·저장했어요.':'근거가 있는 학생이 없어요.'}</div>`}</div>
   ${lack.length?`<h3 style="margin:16px 0 8px">근거 부족 학생 ${lack.length}명</h3>
@@ -897,6 +899,28 @@ function bindResults(){
   if(neisReset)neisReset.onclick=()=>{R.neis.done={};R.neis.skipped={};R.neis.idx=0;R.neis.msg='완료 표시를 초기화했어요.';view()};
   document.querySelectorAll('[data-neis-go]').forEach(b=>b.onclick=()=>{
     R.neis.idx=+b.dataset.neisGo;R.neis.msg='';view()});
+  const macro=document.getElementById('as-res-macro');
+  if(macro)macro.onclick=()=>{
+    const rows=confirmedRows().slice().sort((a,b)=>a.no-b.no);
+    if(!rows.length){R.msg='확정된 문장이 없어요.';view();return}
+    const total=resEvidence(std).length,missing=total-rows.length;
+    if(missing>0&&!confirm(`아직 확정·저장되지 않은 학생이 ${missing}명 있어요.\n매크로 파일에는 확정된 ${rows.length}명만 들어갑니다. 계속 내려받을까요?`))return;
+    // 매크로 파일 형식 v1: UTF-8(BOM) 탭 구분. #로 시작하는 줄은 안내,
+    // 각 학생 줄은 번호/이름/수준/문장이며 칸 안의 탭·줄바꿈은 \t \n으로 바꾼다.
+    const esc=v=>String(v??'').replace(/\\/g,'\\\\').replace(/\t/g,'\\t').replace(/\r/g,'\\r').replace(/\n/g,'\\n');
+    const lines=[
+      '# harness-neis-macro v1',
+      '# 과목\t'+esc(std.subject),
+      '# 성취기준 코드\t'+esc(std.standard_code||''),
+      '# 열\t번호\t이름\t수준\t문장',
+      ...rows.map(r=>[r.no,esc(r.name),esc(r.level),esc(r.text)].join('\t'))
+    ];
+    const b=new Blob(['﻿'+lines.join('\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);
+    a.download=`수행평가_NEIS매크로_${A.cls}_${(std.standard_code||std.subject).replace(/[\\/:*?"<>|]/g,'')}.txt`;
+    document.body.appendChild(a);a.click();a.remove();
+    R.msg=`매크로용 파일에 확정 문장 ${rows.length}개를 담아 내려받았어요.${missing>0?' 확정 안 된 '+missing+'명은 포함되지 않았어요.':''}`;
+    view()};
   const csv=document.getElementById('as-res-csv');
   if(csv)csv.onclick=()=>{
     const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
