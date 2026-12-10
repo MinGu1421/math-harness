@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p29">
-<link rel="stylesheet" href="css/theme.css?v=20261210p29">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p30">
+<link rel="stylesheet" href="css/theme.css?v=20261210p30">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -33,6 +33,12 @@
 .plan-lv.s{background:#E5F5EC}.plan-lv.m{background:#FFF0DE}.plan-lv.h{background:#FCE7F1}
 .plan-manage{white-space:nowrap;text-align:center}
 .plan-manage button{display:block;width:100%;margin:3px 0;min-height:36px;padding:5px 8px}
+/* 수행평가 박스 접기: 제목만 남겨 스크롤을 줄인다. 버튼은 모바일에서도 누르기 쉽게 44px 이상 */
+.asmt-box-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.asmt-box-head h2{margin:0}
+.asmt-fold-btn{min-height:44px;min-width:92px;padding:8px 16px;border-radius:999px;flex:none}
+.asmt-box-body{margin-top:10px}
+.asmt-box-body[hidden]{display:none}
 /* PC 넓은 화면: 계획 표가 가로 스크롤 없이 한눈에 보이게 본문을 넓히고 열 너비를 비율로 고정 */
 @media(min-width:1024px){
 main:has(.plan-tblwrap){max-width:min(1720px,98vw);padding-left:14px;padding-right:14px}
@@ -55,13 +61,13 @@ main:has(.plan-tblwrap){max-width:min(1720px,98vw);padding-left:14px;padding-rig
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p29"></script>
-<script src="js/lib/dg.js?v=20261210p29"></script><script src="js/lib/dg2.js?v=20261210p29"></script><script src="js/content/c1.js?v=20261210p29"></script><script src="js/content/c2.js?v=20261210p29"></script><script src="js/content/c3.js?v=20261210p29"></script><script src="js/content/c4.js?v=20261210p29"></script><script src="js/content/c5.js?v=20261210p29"></script><script src="js/content/c6.js?v=20261210p29"></script><script src="js/content/c7.js?v=20261210p29"></script><script src="js/content/c8.js?v=20261210p29"></script><script src="js/content/c9.js?v=20261210p29"></script><script src="js/content/c10.js?v=20261210p29"></script><script src="js/content/c11.js?v=20261210p29"></script><script src="js/content/c12.js?v=20261210p29"></script><script src="js/content/c13.js?v=20261210p29"></script><script src="js/content/c14.js?v=20261210p29"></script><script src="js/content/c15.js?v=20261210p29"></script><script src="js/content/c16.js?v=20261210p29"></script><script src="js/content/c17.js?v=20261210p29"></script><script src="js/content/c18.js?v=20261210p29"></script><script src="js/content/c19.js?v=20261210p29"></script><script src="js/content/c20.js?v=20261210p29"></script><script src="js/content/c21.js?v=20261210p29"></script><script src="js/content/c22.js?v=20261210p29"></script>
-<script src="js/content/c23.js?v=20261210p29"></script>
-<script src="js/content/c24.js?v=20261210p29"></script>
-<script src="js/content/c25.js?v=20261210p29"></script>
-<script src="js/content/c26.js?v=20261210p29"></script>
-<script src="js/content/c27.js?v=20261210p29"></script>
+<script src="js/lib/config.js?v=20261210p30"></script>
+<script src="js/lib/dg.js?v=20261210p30"></script><script src="js/lib/dg2.js?v=20261210p30"></script><script src="js/content/c1.js?v=20261210p30"></script><script src="js/content/c2.js?v=20261210p30"></script><script src="js/content/c3.js?v=20261210p30"></script><script src="js/content/c4.js?v=20261210p30"></script><script src="js/content/c5.js?v=20261210p30"></script><script src="js/content/c6.js?v=20261210p30"></script><script src="js/content/c7.js?v=20261210p30"></script><script src="js/content/c8.js?v=20261210p30"></script><script src="js/content/c9.js?v=20261210p30"></script><script src="js/content/c10.js?v=20261210p30"></script><script src="js/content/c11.js?v=20261210p30"></script><script src="js/content/c12.js?v=20261210p30"></script><script src="js/content/c13.js?v=20261210p30"></script><script src="js/content/c14.js?v=20261210p30"></script><script src="js/content/c15.js?v=20261210p30"></script><script src="js/content/c16.js?v=20261210p30"></script><script src="js/content/c17.js?v=20261210p30"></script><script src="js/content/c18.js?v=20261210p30"></script><script src="js/content/c19.js?v=20261210p30"></script><script src="js/content/c20.js?v=20261210p30"></script><script src="js/content/c21.js?v=20261210p30"></script><script src="js/content/c22.js?v=20261210p30"></script>
+<script src="js/content/c23.js?v=20261210p30"></script>
+<script src="js/content/c24.js?v=20261210p30"></script>
+<script src="js/content/c25.js?v=20261210p30"></script>
+<script src="js/content/c26.js?v=20261210p30"></script>
+<script src="js/content/c27.js?v=20261210p30"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -195,7 +201,7 @@ function scoreOf(s,SS,XS){const pg=SS.length?SS.filter(t=>s.st[t.id]?.passed).le
 let SSORT='no';
 /* 수행평가: 성취기준 입력과 단원 매핑 (문장 생성·근거 집계는 다음 단계) */
 const ASMT_SUBJECTS=['수학','국어','사회','과학','영어','음악','체육','실과','도덕','미술','바른 생활','슬기로운 생활','즐거운 생활'];
-const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:null,subject:'수학',
+const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:null,subject:'수학',fold:{subject:false,plan:false,pdf:true,input:true,saved:true,result:true},
   f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]},
   pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',corpora:null,corpusIndex:null},
   scan:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:''},
@@ -229,6 +235,13 @@ async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
     catch(e){ASMT.catalog.list=[];ASMT.catalog.err=/cv_standard_catalog|function|schema cache|404/.test(e.message)?'성취기준 목록은 마이그레이션 0020 적용 뒤 사용할 수 있어요. 직접 입력은 그대로 돼요.':asmtErr(e)}}
   catch(e){ASMT.list=[];ASMT.err=asmtErr(e)}
   ASMT.loading=false;if(PAGE==='assess')view()}
+/* 수행평가 박스 접기 상태는 ASMT.fold에 보관해 화면을 다시 그려도 유지된다.
+   기본값은 자주 쓰는 과목·계획만 펴고 나머지는 접어 스크롤을 줄인다.
+   내용은 DOM에 남기고 hidden으로만 숨겨 입력값과 바인딩이 깨지지 않게 한다. */
+function asmtBox(key,title,body){
+  const folded=!!ASMT.fold[key];
+  return `<section class="card asmt-box"><div class="asmt-box-head"><h2>${title}</h2><button type="button" class="ghost asmt-fold-btn" data-asmt-fold="${key}" aria-expanded="${!folded}" aria-label="${folded?'펴기':'접기'}">${folded?'펴기 ▾':'접기 ▴'}</button></div><div class="asmt-box-body"${folded?' hidden':''}>${body}</div></section>`;
+}
 const unitName=id=>UID[id]?`${UID[id].sem||'5-1'} · ${UID[id].no} ${UID[id].t}`:id;
 function assessSec(){
   if(!ASMT.sem)ASMT.sem=SEMV;
@@ -244,9 +257,8 @@ function assessSec(){
     ${(a.subject||'수학')==='수학'?`<div style="display:flex;flex-wrap:wrap;gap:5px">${(a.units||[]).map(id=>`<span class="tag blue" style="margin:0;padding:2px 9px">${h(unitName(id))}</span>`).join('')||'<span class="muted">연결된 단원이 없어요</span>'}</div>`:''}
     <div style="margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:6px"><button type="button" data-asmt-open="${a.id}">${(a.subject||'수학')==='수학'?'근거·문장 보기':'체크리스트·문장 보기'}</button><button type="button" class="ghost" data-asmt-edit="${a.id}">수정</button><button type="button" class="ghost" data-asmt-del="${a.id}">${ASMT.armDel===a.id?'정말 지울까요? 한 번 더 누르기':'삭제'}</button></div></div>`).join('');
   const subjPills=ASMT_SUBJECTS.map(s=>`<button type="button" class="${s===ASMT.subject?'':'ghost'}" data-asmt-subject="${s}" aria-pressed="${s===ASMT.subject}" style="border-radius:999px;min-height:44px;padding:8px 16px">${s}</button>`).join(' ');
-  return `<section class="card"><h2>수행평가 과목</h2>
-  <p class="muted">과목을 고르면 그 과목 성취기준만 보여요. 수학은 학습 기록이 근거가 되고, 다른 과목은 체크리스트(상·중·하·관찰 메모)가 근거가 돼요.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:6px">${subjPills}</div></section>`+planSec(inp)+pdfSec(inp)+`<section class="card"><h2>${h(ASMT.subject)} 수행평가 성취기준</h2>
+  return asmtBox('subject','수행평가 과목',`<p class="muted">과목을 고르면 그 과목 성취기준만 보여요. 수학은 학습 기록이 근거가 되고, 다른 과목은 체크리스트(상·중·하·관찰 메모)가 근거가 돼요.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">${subjPills}</div>`)+planSec(inp)+pdfSec(inp)+asmtBox('input',`${h(ASMT.subject)} 수행평가 성취기준`,`
   <p class="muted">${ASMT.subject==='수학'?'성취기준과 평가요소를 입력하고 관련 단원을 연결해 두면, 아래에서 학생별 근거와 문장 초안을 만들 수 있어요.':'성취기준과 평가요소를 입력해 두면, 아래에서 학생별 체크리스트를 기록하고 문장 초안을 만들 수 있어요. 단원 연결은 필요 없어요.'}</p>
   <form id="asmtf" style="display:grid;gap:4px">
     ${catPickerHtml(inp,f.subject,'form')}
@@ -266,9 +278,8 @@ function assessSec(){
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
       <button type="submit" ${ASMT.busy?'disabled':''}>${f.id?'수정 저장':'성취기준 저장'}</button>
       ${f.id?'<button type="button" class="ghost" id="as-cancel">새로 입력하기</button>':''}</div>
-  </form></section>
-  <section class="card"><h2>저장된 ${h(ASMT.subject)} 성취기준 <span class="muted">(${(ASMT.list||[]).filter(a=>(a.subject||'수학')===ASMT.subject).length}개)</span></h2>
-  ${ASMT.list===null?'<div class="empty">불러오는 중…</div>':list?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;align-items:stretch">${list}</div>`:'<div class="empty">아직 저장한 성취기준이 없어요. 위에서 첫 성취기준을 입력해 보세요.</div>'}</section>`+resultSec(inp);
+  </form>`)+asmtBox('saved',`저장된 ${h(ASMT.subject)} 성취기준 <span class="muted">(${(ASMT.list||[]).filter(a=>(a.subject||'수학')===ASMT.subject).length}개)</span>`,
+  ASMT.list===null?'<div class="empty">불러오는 중…</div>':list?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;align-items:stretch">${list}</div>`:'<div class="empty">아직 저장한 성취기준이 없어요. 위에서 첫 성취기준을 입력해 보세요.</div>')+resultSec(inp);
 }
 
 
@@ -431,8 +442,7 @@ function planSec(inp){
     }
     return html;
   }).join('');
-  return `<section class="card"><h2>${h(ASMT.subject)} 수행평가 계획</h2>
-  <p class="muted">여기서 정한 계획이 원본이에요. 표 칸을 눌러 바로 고치고, 성취기준은 검색해 칩으로 넣어요. 이 계획을 hwpx 파일로 내려받을 수 있어요.</p>
+  return asmtBox('plan',`${h(ASMT.subject)} 수행평가 계획`,`<p class="muted">여기서 정한 계획이 원본이에요. 표 칸을 눌러 바로 고치고, 성취기준은 검색해 칩으로 넣어요. 이 계획을 hwpx 파일로 내려받을 수 있어요.</p>
   <div class="err" role="alert">${h(P.err)}</div>
   ${P.msg?`<div style="color:var(--ok);font-size:14px" aria-live="polite">${h(P.msg)}</div>`:''}
   <div class="plan-tblwrap"><table class="plan-tbl">
@@ -450,7 +460,7 @@ function planSec(inp){
       <button type="button" id="as-plan-hwpx">hwpx로 내려받기</button>
     </span>
   </div>
-  </section>`;
+  `);
 }
 function bindPlan(){
   const P=ASMT.plan;
@@ -977,7 +987,7 @@ function guessUnits(unitName){
 }
 async function pdfParse(file){
   const P=ASMT.pdf;P.err='';P.msg='';P.rows=null;P.corpora=null;P.corpusIndex=null;
-  P.fileName=file.name;asmtBegin(P,'PDF 글자 읽는 중');view();
+  P.fileName=file.name;ASMT.fold.pdf=false;asmtBegin(P,'PDF 글자 읽는 중');view();
   try{
     if(file.size>PDF_MAX_BYTES)throw new Error('too big');
     const {text,corpora}=await pdfText(file);
@@ -1052,8 +1062,7 @@ function pdfSec(inp){
       <h3 style="margin:0">${h(s)} <span class="muted">(${idxs.length}건 중 ${selN}건 선택)</span></h3>
       <span style="display:flex;gap:6px"><button type="button" class="ghost" data-pdf-group="${h(s)}:1">이 과목 모두 선택</button><button type="button" class="ghost" data-pdf-group="${h(s)}:0">모두 해제</button></span></div>
     ${idxs.map(i=>rowCard(P.rows[i],i)).join('')}</div>`}).join('');
-  return `<section class="card"><h2>수행평가계획 PDF로 가져오기</h2>
-  <p class="muted">계획서 PDF를 올리면 글자를 읽어 성취기준 목록으로 정리해 드려요. 모든 과목 계획이 한 PDF에 모여 있어도 과목별로 나눠 보여 드리니, 과목을 먼저 고르지 않아도 돼요. 파일은 저장하지 않고, 인식 결과는 확인한 뒤에만 저장됩니다. 10MB 이하, 글자가 들어 있는 PDF만 읽을 수 있어요.</p>
+  return asmtBox('pdf','수행평가계획 PDF로 가져오기',`<p class="muted">계획서 PDF를 올리면 글자를 읽어 성취기준 목록으로 정리해 드려요. 모든 과목 계획이 한 PDF에 모여 있어도 과목별로 나눠 보여 드리니, 과목을 먼저 고르지 않아도 돼요. 파일은 저장하지 않고, 인식 결과는 확인한 뒤에만 저장됩니다. 10MB 이하, 글자가 들어 있는 PDF만 읽을 수 있어요.</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <input type="file" id="as-pdf" accept="application/pdf,.pdf" ${P.busy||P.saving?'disabled':''} style="font:inherit">
     ${P.fileName?`<span class="muted">${h(P.fileName)}</span>`:''}
@@ -1064,7 +1073,7 @@ function pdfSec(inp){
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
     <button type="button" id="as-pdf-save" ${P.saving?'disabled':''}>${P.saving?'저장하는 중…':'선택한 항목 저장'}</button>
     <button type="button" class="ghost" id="as-pdf-clear" ${P.saving?'disabled':''}>인식 결과 지우기</button></div>`:''}
-  </section>`;
+  `);
 }
 function bindPdf(){
   const P=ASMT.pdf,file=document.getElementById('as-pdf');
@@ -1588,7 +1597,7 @@ async function scanToImages(file){
   return images;
 }
 async function scanParse(file,std){
-  const S=ASMT.scan;S.err='';S.msg='';S.rows=null;S.fileName=file.name;asmtBegin(S,'스캔 이미지 준비하는 중');view();
+  const S=ASMT.scan;S.err='';S.msg='';S.rows=null;S.fileName=file.name;ASMT.fold.result=false;asmtBegin(S,'스캔 이미지 준비하는 중');view();
   try{
     if(file.size>SCAN_MAX_BYTES)throw new Error('too big');
     if(!/^image\//.test(file.type)&&file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name))throw new Error('bad type');
@@ -1699,8 +1708,7 @@ function resultSec(inp){
   const R=ASMT.res,list=(ASMT.list||[]).filter(a=>(a.subject||'수학')===ASMT.subject);
   if(!list.length)return'';
   const std=resStd();
-  const head=`<section class="card"><h2>${h(ASMT.subject)} 학생별 ${ASMT.subject==='수학'?'근거':'체크리스트'}와 문장 초안</h2>
-  <p class="muted">${ASMT.subject==='수학'?'성취기준을 고르면 연결 단원의 기록으로 근거를 모으고 문장 초안을 만들어요.':'성취기준을 고르면 학생별로 상·중·하와 관찰 메모를 기록할 수 있어요. 기록한 내용이 문장 근거가 돼요. 메모는 AI 문장 만들기에 이름·번호 없이 보내니, 메모에 학생 이름은 적지 말아 주세요.'} 초안입니다. 관찰 내용을 더해 수정하고 확정해 주세요. 확정 전 문장은 내보내기에 포함되지 않아요.</p>
+  const headBody=`<p class="muted">${ASMT.subject==='수학'?'성취기준을 고르면 연결 단원의 기록으로 근거를 모으고 문장 초안을 만들어요.':'성취기준을 고르면 학생별로 상·중·하와 관찰 메모를 기록할 수 있어요. 기록한 내용이 문장 근거가 돼요. 메모는 AI 문장 만들기에 이름·번호 없이 보내니, 메모에 학생 이름은 적지 말아 주세요.'} 초안입니다. 관찰 내용을 더해 수정하고 확정해 주세요. 확정 전 문장은 내보내기에 포함되지 않아요.</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <select id="as-res-std" style="${inp};width:auto;max-width:100%">
       <option value="">성취기준 고르기</option>
@@ -1709,7 +1717,7 @@ function resultSec(inp){
     ${R.loading?'<span aria-live="polite">근거를 모으는 중이에요…</span>':''}</div>
   <div class="err" role="alert">${h(R.err)}</div>
   ${R.msg?`<div style="color:var(--ok);font-size:14px" aria-live="polite">${h(R.msg)}</div>`:''}`;
-  if(!std)return head+'</section>';
+  if(!std)return asmtBox('result',`${h(ASMT.subject)} 학생별 ${ASMT.subject==='수학'?'근거':'체크리스트'}와 문장 초안`,headBody);
   const evs=resEvidence(std);
   const confirmed=evs.filter(ev=>R.edits[ev.no]?.confirmed&&!resDirty(ev.no));
   const N=R.neis;
@@ -1805,7 +1813,7 @@ function resultSec(inp){
   const isTodo=ev=>!(R.saved[ev.no]&&!resDirty(ev.no)&&R.edits[ev.no]?.confirmed);
   const shown=R.onlyTodo?evs.filter(isTodo):evs;
   const main=shown.filter(ev=>ev.level!=='부족'),lack=shown.filter(ev=>ev.level==='부족');
-  return head+scanSec(inp,std)+`
+  return asmtBox('result',`${h(ASMT.subject)} 학생별 ${ASMT.subject==='수학'?'근거':'체크리스트'}와 문장 초안`,headBody+scanSec(inp,std)+`
   <p class="muted" style="margin:10px 0 0">${h(std.subject)}${std.standard_code?' '+h(std.standard_code):''} · ${h(std.standard)}<br>
   ${isMathStd(std)?'연결 단원: '+(std.units||[]).map(id=>h(unitName(id))).join(', ')+' · ':''}상 ${counts.상}명 · 중 ${counts.중}명 · 하 ${counts.하}명 · ${isMathStd(std)?'근거 부족':'체크리스트 없음'} ${counts.부족}명</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px">
@@ -1828,13 +1836,13 @@ function resultSec(inp){
   <div style="display:grid;gap:12px;margin-top:12px">${main.map(rowHtml).join('')||`<div class="empty">${R.onlyTodo?'남은 학생이 없어요. 모두 확정·저장했어요.':'근거가 있는 학생이 없어요.'}</div>`}</div>
   ${lack.length?`<h3 style="margin:16px 0 8px">${isMathStd(std)?'근거 부족':'체크리스트 없음'} 학생 ${lack.length}명</h3>
   <div style="display:grid;gap:12px">${lack.map(rowHtml).join('')}</div>`:''}
-  </section>`;
+  `);
 }
 function bindResults(){
   const R=ASMT.res,sel=document.getElementById('as-res-std');
   if(!sel)return;
   sel.onchange=()=>{const id=+sel.value;if(id)resLoad(id);else{R.stdId=null;R.edits={};R.saved={};view()}};
-  document.querySelectorAll('[data-asmt-open]').forEach(b=>b.onclick=()=>resLoad(+b.dataset.asmtOpen));
+  document.querySelectorAll('[data-asmt-open]').forEach(b=>b.onclick=()=>{ASMT.fold.result=false;resLoad(+b.dataset.asmtOpen)});
   const std=resStd();if(!std)return;
   bindScan(std);
   const evMap={};resEvidence(std).forEach(ev=>evMap[ev.no]=ev);
@@ -2005,6 +2013,8 @@ function bindResults(){
 }
 
 function bindAssess(){
+  document.querySelectorAll('[data-asmt-fold]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.asmtFold;ASMT.fold[k]=!ASMT.fold[k];view()});
   bindPlan();bindPdf();bindResults();
   bindCatPickers((target,c)=>{
     if(target==='form'){ASMT.f.code=normCode(c.code);ASMT.f.standard=c.text;ASMT.f.subject=c.subject;ASMT.subject=c.subject;view();return}
@@ -2031,7 +2041,7 @@ function bindAssess(){
     f.units=f.units.includes(id)?f.units.filter(x=>x!==id):[...f.units,id];view()});
   const cancel=$('as-cancel');if(cancel)cancel.onclick=()=>{ASMT.f={id:null,subject:ASMT.subject,code:'',standard:'',element:'',units:[]};ASMT.msg='';ASMT.err='';view()};
   document.querySelectorAll('[data-asmt-edit]').forEach(b=>b.onclick=()=>{const a=(ASMT.list||[]).find(x=>x.id===+b.dataset.asmtEdit);if(!a)return;
-    ASMT.f={id:a.id,subject:a.subject||'수학',code:a.standard_code||'',standard:a.standard||'',element:a.element||'',units:[...(a.units||[])]};ASMT.subject=ASMT.f.subject;ASMT.msg='';ASMT.err='';view();window.scrollTo(0,0)});
+    ASMT.f={id:a.id,subject:a.subject||'수학',code:a.standard_code||'',standard:a.standard||'',element:a.element||'',units:[...(a.units||[])]};ASMT.subject=ASMT.f.subject;ASMT.msg='';ASMT.err='';ASMT.fold.input=false;view();window.scrollTo(0,0)});
   document.querySelectorAll('[data-asmt-del]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.asmtDel;
     if(ASMT.armDel!==id){ASMT.armDel=id;view();return}
     ASMT.armDel=null;ASMT.busy=true;view();
