@@ -40,7 +40,7 @@ function el(id) { return document.getElementById(id); }
 
 function showList(sourceLabel) {
   const wrap = el('list-wrap'), list = el('list');
-  el('start').disabled = students.length === 0;
+  el('pick').disabled = students.length === 0;
   if (!students.length) {
     wrap.hidden = true;
     el('load-msg').textContent = '읽을 수 있는 문장이 없어요. 파일이나 붙여넣은 내용을 확인해 주세요.';
@@ -68,45 +68,31 @@ async function activeTab() {
   return tabs && tabs[0];
 }
 
-async function start() {
+/* 팝업을 열면 페이지 포커스가 팝업으로 옮겨가므로, 시작 칸은 팝업이 닫힌 뒤
+   페이지 안에서 클릭해 고른다. 여기서는 문장과 설정을 페이지로 넘기고 닫는다. */
+async function pick() {
   if (!students.length) return;
-  const first = students[0];
-  const ok = confirm(
-    students.length + '명의 문장을 현재 클릭한 칸부터 순서대로 입력합니다.\n\n' +
-    '첫 학생: ' + (first.no ? first.no + '번 ' : '') + (first.name || '') + '\n' +
-    '첫 문장: ' + (first.text.length > 100 ? first.text.slice(0, 100) + '…' : first.text) + '\n\n' +
-    'NEIS 첫 학생 평가결과 칸을 클릭했는지 확인한 뒤 시작해 주세요.');
-  if (!ok) return;
   const interval = Math.min(3000, Math.max(0, Number(el('interval').value) || 0));
   const overwrite = el('overwrite').value;
-  el('progress').textContent = '입력을 시작해요…';
-  el('start').disabled = true;
-  el('stop').disabled = false;
+  el('progress').textContent = '페이지에서 입력 칸을 고를 수 있게 준비해요…';
+  el('pick').disabled = true;
   try {
     const tab = await activeTab();
     if (!tab || tab.id == null) throw new Error('현재 탭을 찾을 수 없어요.');
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
     const res = await chrome.tabs.sendMessage(tab.id, {
-      type: 'neis-fill-start',
+      type: 'neis-fill-pick',
       students,
       interval,
       overwrite,
     });
-    if (res && res.ok === false) throw new Error(res.error || '입력을 시작하지 못했어요.');
+    if (res && res.ok === false) throw new Error(res.error || '입력 칸 고르기를 시작하지 못했어요.');
+    window.close();
   } catch (e) {
     el('progress').textContent = '시작하지 못했어요: ' + (e && e.message ? e.message : e) +
-      '\nNEIS 화면을 연 탭에서, 첫 학생 평가결과 칸을 클릭한 뒤 다시 눌러 주세요.';
-    el('start').disabled = students.length === 0;
-    el('stop').disabled = true;
+      '\nNEIS 화면을 연 탭에서 다시 눌러 주세요.';
+    el('pick').disabled = students.length === 0;
   }
-}
-
-async function stop() {
-  try {
-    const tab = await activeTab();
-    if (tab && tab.id != null) await chrome.tabs.sendMessage(tab.id, { type: 'neis-fill-stop' });
-  } catch (e) { /* 페이지 쪽 중단 버튼으로도 멈출 수 있다 */ }
-  el('progress').textContent = '중단을 요청했어요.';
 }
 
 function init() {
@@ -120,18 +106,7 @@ function init() {
     students = parseText(el('paste').value);
     showList('붙여넣은 내용');
   });
-  el('start').addEventListener('click', start);
-  el('stop').addEventListener('click', stop);
-  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
-    chrome.runtime.onMessage.addListener((msg) => {
-      if (!msg || msg.type !== 'neis-fill-progress') return;
-      el('progress').textContent = msg.text || '';
-      if (msg.done) {
-        el('start').disabled = students.length === 0;
-        el('stop').disabled = true;
-      }
-    });
-  }
+  el('pick').addEventListener('click', pick);
 }
 
 if (typeof document !== 'undefined' && document.addEventListener) {
