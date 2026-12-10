@@ -76,3 +76,4 @@ ST:    {id:'s1', u:'U7', c:'1차시', t:'이상과 이하', card:'<p>…</p>', s
 - 마을 쪽 DB·Edge Function 소스는 MinGu1421-class-village 저장소(db/migrations, supabase/functions)에 있다. 마이그레이션 0001~0018 운영 DB 적용 완료. 자세한 상태는 마을 docs/HANDOFF.md 후반 업데이트 절 참고.
 - 다음 할 일: ① 전 과목 합본 PDF 실제 계획서 확인 ② 체크리스트 다른 과목 실사용 확인 ③ 스캔 인식(종이 평가지)은 체크리스트 뒤 ④ 초대 베타 전 Supabase Pro 전환 재확인(사용자가 미룸).
 - 주의: main push는 실제 학급 사이트에 바로 배포된다. 스크립트 순서와 루트 index.html·dashboard.html 위치를 바꾸지 않는다. Secret key·토큰 값은 다루지 않는다.
+- 수행평가지 스캔 인식(로컬 구현, push·Edge Function 배포 전): 다른 과목 성취기준을 고른 상태에서 스캔 PDF/사진을 올리면 브라우저 pdf.js가 페이지를 이미지로 바꿔(최대 6쪽·15MB) 마을 Edge Function cv-assess-scan으로 한 번만 보내고 Haiku 비전이 학생별 번호·이름·수준·관찰 메모를 읽어 미리보기 표로 보여준다. 이름으로 명단 번호를 맞추고 못 맞춘 행은 표시해 교사가 학생을 고르며, 행마다 수준·메모 수정 가능. 저장하면 체크리스트(0018)에 기록되고 기존 AI 문장·확정·NEIS 흐름으로 이어진다. 원본은 서버에 저장하지 않고 저장되는 것은 확인한 결과뿐임을 화면에 안내한다(스캔에 학생 이름 포함 가능). ?v=20261210p18. 배포 순서: cv-assess-scan 배포 → 하네스 push.

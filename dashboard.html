@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p17">
-<link rel="stylesheet" href="css/theme.css?v=20261210p17">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p18">
+<link rel="stylesheet" href="css/theme.css?v=20261210p18">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p17"></script>
-<script src="js/lib/dg.js?v=20261210p17"></script><script src="js/lib/dg2.js?v=20261210p17"></script><script src="js/content/c1.js?v=20261210p17"></script><script src="js/content/c2.js?v=20261210p17"></script><script src="js/content/c3.js?v=20261210p17"></script><script src="js/content/c4.js?v=20261210p17"></script><script src="js/content/c5.js?v=20261210p17"></script><script src="js/content/c6.js?v=20261210p17"></script><script src="js/content/c7.js?v=20261210p17"></script><script src="js/content/c8.js?v=20261210p17"></script><script src="js/content/c9.js?v=20261210p17"></script><script src="js/content/c10.js?v=20261210p17"></script><script src="js/content/c11.js?v=20261210p17"></script><script src="js/content/c12.js?v=20261210p17"></script><script src="js/content/c13.js?v=20261210p17"></script><script src="js/content/c14.js?v=20261210p17"></script><script src="js/content/c15.js?v=20261210p17"></script><script src="js/content/c16.js?v=20261210p17"></script><script src="js/content/c17.js?v=20261210p17"></script><script src="js/content/c18.js?v=20261210p17"></script><script src="js/content/c19.js?v=20261210p17"></script><script src="js/content/c20.js?v=20261210p17"></script><script src="js/content/c21.js?v=20261210p17"></script><script src="js/content/c22.js?v=20261210p17"></script>
-<script src="js/content/c23.js?v=20261210p17"></script>
-<script src="js/content/c24.js?v=20261210p17"></script>
-<script src="js/content/c25.js?v=20261210p17"></script>
-<script src="js/content/c26.js?v=20261210p17"></script>
-<script src="js/content/c27.js?v=20261210p17"></script>
+<script src="js/lib/config.js?v=20261210p18"></script>
+<script src="js/lib/dg.js?v=20261210p18"></script><script src="js/lib/dg2.js?v=20261210p18"></script><script src="js/content/c1.js?v=20261210p18"></script><script src="js/content/c2.js?v=20261210p18"></script><script src="js/content/c3.js?v=20261210p18"></script><script src="js/content/c4.js?v=20261210p18"></script><script src="js/content/c5.js?v=20261210p18"></script><script src="js/content/c6.js?v=20261210p18"></script><script src="js/content/c7.js?v=20261210p18"></script><script src="js/content/c8.js?v=20261210p18"></script><script src="js/content/c9.js?v=20261210p18"></script><script src="js/content/c10.js?v=20261210p18"></script><script src="js/content/c11.js?v=20261210p18"></script><script src="js/content/c12.js?v=20261210p18"></script><script src="js/content/c13.js?v=20261210p18"></script><script src="js/content/c14.js?v=20261210p18"></script><script src="js/content/c15.js?v=20261210p18"></script><script src="js/content/c16.js?v=20261210p18"></script><script src="js/content/c17.js?v=20261210p18"></script><script src="js/content/c18.js?v=20261210p18"></script><script src="js/content/c19.js?v=20261210p18"></script><script src="js/content/c20.js?v=20261210p18"></script><script src="js/content/c21.js?v=20261210p18"></script><script src="js/content/c22.js?v=20261210p18"></script>
+<script src="js/content/c23.js?v=20261210p18"></script>
+<script src="js/content/c24.js?v=20261210p18"></script>
+<script src="js/content/c25.js?v=20261210p18"></script>
+<script src="js/content/c26.js?v=20261210p18"></script>
+<script src="js/content/c27.js?v=20261210p18"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -155,6 +155,7 @@ const ASMT_SUBJECTS=['수학','국어','사회','과학','영어','음악','체�
 const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:null,subject:'수학',
   f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]},
   pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:''},
+  scan:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:''},
   res:{stdId:null,roster:null,saved:{},checks:{},chkEdits:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null,folded:{},onlyTodo:false,neis:{open:false,idx:0,done:{},skipped:{},msg:''}}};
 const asmtErr=e=>/checklist/.test(e.message)?'체크리스트 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0018 적용 뒤 사용할 수 있어요)':/cv_assessment|function|schema cache|404/.test(e.message)?'수행평가 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0013 적용 뒤 사용할 수 있어요)':/wrong/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.':/bad assessment units/.test(e.message)?'연결할 단원을 하나 이상 골라 주세요.':/bad assessment/.test(e.message)?'입력 길이를 확인해 주세요. 성취기준은 500자까지예요.':/unknown assessment/.test(e.message)?'이미 지워진 항목이에요. 목록을 새로 불러왔어요.':'서버에 연결할 수 없어요.';
 async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
@@ -675,7 +676,7 @@ async function resAiOne(std,ev){
   }finally{R.aiBusy[ev.no]=false;view()}
 }
 async function resLoad(stdId){
-  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';R.aiOpts={};R.aiBusy={};R.aiAll=null;R.folded={};R.checks={};R.chkEdits={};R.neis={open:false,idx:0,done:{},skipped:{},msg:''};view();
+  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';R.aiOpts={};R.aiBusy={};R.aiAll=null;R.folded={};R.checks={};R.chkEdits={};R.neis={open:false,idx:0,done:{},skipped:{},msg:''};ASMT.scan={busy:false,saving:false,msg:'',err:'',rows:null,fileName:''};view();
   const std0=resStd();
   try{
     const [roster,results,checks]=await Promise.all([
@@ -766,6 +767,162 @@ function neisKey(e){
   e.preventDefault();neisCopyNext();
 }
 if(!window.__neisKeyBound){window.__neisKeyBound=true;document.addEventListener('keydown',neisKey)}
+/* 수행평가지 스캔 인식: 종이 평가지를 스캔한 PDF/이미지를 브라우저에서 페이지 이미지로 바꿔
+   cv-assess-scan Edge Function으로 한 번만 보내 AI 비전이 학생별 결과를 읽는다.
+   원본 파일·이미지는 서버에 저장하지 않는다. 저장되는 것은 교사가 미리보기에서 확인한
+   체크리스트(수준·메모)뿐이다. 스캔에는 학생 이름이 들어갈 수 있어 화면에 안내한다.
+   상한은 SCAN_MAX_BYTES/SCAN_MAX_PAGES/SCAN_IMG_W에서, 인식 규칙은 Edge Function PROMPT에서 바꾼다. */
+const SCAN_MAX_BYTES=15*1024*1024,SCAN_MAX_PAGES=6,SCAN_IMG_W=1400;
+const scanRoster=()=>ASMT.res.roster&&ASMT.res.roster.length?ASMT.res.roster
+  :analyze().map(s=>({no:s.no,name:s.name||''}));
+const scanNormName=s=>String(s||'').replace(/\s+/g,'').trim();
+/* 인식 행을 학급 명단과 맞춘다. 이름이 정확히 한 명과 맞으면 그 번호를 쓰고,
+   번호만 맞고 이름이 다르면 못 맞춘 것으로 표시해 교사가 고르게 한다. */
+function scanMatch(row,roster){
+  const name=scanNormName(row.name),no=parseInt(row.no,10)||null;
+  const byName=name?roster.filter(s=>scanNormName(s.name)===name):[];
+  if(byName.length===1)return{no:byName[0].no,matched:true,note:no&&no!==byName[0].no?'인식 번호와 달라 이름으로 맞췄어요':''};
+  if(byName.length>1)return{no:null,matched:false,note:'같은 이름이 여러 명이에요. 학생을 골라 주세요'};
+  const byNo=no?roster.find(s=>s.no===no):null;
+  if(byNo&&!name)return{no:byNo.no,matched:true,note:'번호로 맞췄어요'};
+  if(byNo&&name)return{no:null,matched:false,note:'번호와 이름이 명단과 달라요. 학생을 골라 주세요'};
+  return{no:null,matched:false,note:'명단에서 찾지 못했어요. 학생을 골라 주세요'};
+}
+function scanCanvasJpeg(canvas){
+  return new Promise(resolve=>canvas.toBlob(b=>{
+    const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]||'');r.readAsDataURL(b);
+  },'image/jpeg',0.82));
+}
+async function scanToImages(file){
+  if(/^image\//.test(file.type)){
+    const bmp=await createImageBitmap(file);
+    const scale=Math.min(1,SCAN_IMG_W/bmp.width);
+    const c=document.createElement('canvas');
+    c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return[{media_type:'image/jpeg',data:await scanCanvasJpeg(c)}];
+  }
+  const lib=await loadPdfJs();
+  const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;
+  if(doc.numPages>SCAN_MAX_PAGES)throw new Error('too many pages');
+  const images=[];
+  for(let n=1;n<=doc.numPages;n++){
+    const page=await doc.getPage(n);
+    const base=page.getViewport({scale:1});
+    const vp=page.getViewport({scale:SCAN_IMG_W/base.width});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    images.push({media_type:'image/jpeg',data:await scanCanvasJpeg(c)});
+  }
+  return images;
+}
+async function scanParse(file,std){
+  const S=ASMT.scan;S.busy=true;S.err='';S.msg='';S.rows=null;S.fileName=file.name;view();
+  try{
+    if(file.size>SCAN_MAX_BYTES)throw new Error('too big');
+    if(!/^image\//.test(file.type)&&file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name))throw new Error('bad type');
+    const images=await scanToImages(file);
+    const r=await fetch(`${MH_CFG.url}/functions/v1/cv-assess-scan`,{method:'POST',
+      headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},
+      body:JSON.stringify({class:A.cls,pw:A.pw,images,
+        standard:{subject:std.subject,code:std.standard_code||'',standard:std.standard,element:std.element||''}})});
+    const data=await r.json().catch(()=>null);
+    if(!r.ok||!data||!data.ok)throw new Error((data&&data.error)||('HTTP '+r.status));
+    const roster=scanRoster();
+    S.rows=(data.rows||[]).map(row=>{
+      const m=scanMatch(row,roster);
+      return{sel:true,recNo:row.no||'',recName:row.name||'',no:m.no,matched:m.matched,note:m.note,
+        level:['상','중','하'].includes(row.level)?row.level:'',memo:String(row.memo||'').slice(0,300),status:''}});
+    const unmatched=S.rows.filter(r=>!r.matched).length;
+    S.msg=S.rows.length?`학생 ${S.rows.length}명의 결과를 읽었어요.${unmatched?` ${unmatched}명은 명단과 맞추지 못했으니 학생을 골라 주세요.`:''} 수준과 메모를 확인하고 저장하면 이 성취기준 체크리스트에 기록돼요.`:'';
+    if(!S.rows.length)S.err='평가지에서 학생별 결과를 찾지 못했어요. 더 선명한 스캔으로 다시 시도하거나 체크리스트에 직접 기록해 주세요.';
+  }catch(e){
+    S.err=/too big/.test(e.message)?'파일이 너무 커요. 15MB 이하로 올려 주세요.'
+      :/too many pages/.test(e.message)?`페이지가 너무 많아요. ${SCAN_MAX_PAGES}쪽 이하로 나눠 올려 주세요.`
+      :/bad type/.test(e.message)?'PDF 또는 이미지 파일만 올릴 수 있어요.'
+      :/pdf\.js load/.test(e.message)?'PDF 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'
+      :/wrong password/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.'
+      :'스캔 인식에 실패했어요. 잠시 뒤 다시 시도하거나 체크리스트에 직접 기록해 주세요.';
+  }
+  S.busy=false;view();
+}
+function scanSec(inp,std){
+  if(isMathStd(std))return'';
+  const S=ASMT.scan,roster=scanRoster();
+  const dupNos={};(S.rows||[]).forEach(r=>{if(r.sel&&r.no)dupNos[r.no]=(dupNos[r.no]||0)+1});
+  const rowHtml=(row,i)=>`<div style="border:1px solid ${row.matched?'var(--line)':'var(--pen)'};border-radius:16px;padding:12px 14px;background:var(--paper);display:grid;gap:8px">
+    <label style="display:flex;gap:8px;align-items:center;font-weight:700;flex-wrap:wrap">
+      <input type="checkbox" data-scan-sel="${i}" ${row.sel?'checked':''} style="width:20px;height:20px"> 이 결과 저장하기
+      <span class="muted" style="font-weight:500">인식: ${row.recNo?h(row.recNo)+'번 ':''}${h(row.recName)||'이름 없음'}</span>
+      ${row.note?`<span style="color:var(--pen);font-weight:700">${h(row.note)}</span>`:''}
+      ${row.no&&dupNos[row.no]>1?'<span style="color:var(--pen);font-weight:700">같은 학생이 두 번 나와요</span>':''}
+      ${row.status?`<span class="muted" style="font-weight:500">${h(row.status)}</span>`:''}</label>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+      <span><label>학생</label><select data-scan-f="${i}:no" style="${inp}">
+        <option value="" ${row.no?'':'selected'}>학생 고르기</option>
+        ${roster.map(s=>`<option value="${s.no}" ${row.no===s.no?'selected':''}>${s.no}번 ${h(s.name)}</option>`).join('')}</select></span>
+      <span><label>수준</label><select data-scan-f="${i}:level" style="${inp}">
+        <option value="" ${row.level?'':'selected'}>수준 고르기</option>
+        ${['상','중','하'].map(l=>`<option value="${l}" ${row.level===l?'selected':''}>${l}</option>`).join('')}</select></span></div>
+    <span><label>관찰 메모</label><textarea data-scan-f="${i}:memo" rows="2" maxlength="300" style="${inp}">${h(row.memo)}</textarea></span>
+  </div>`;
+  return `<div style="border:1px dashed var(--line);border-radius:18px;padding:14px 16px;margin-top:12px;display:grid;gap:8px">
+  <b>수행평가지 스캔으로 체크리스트 채우기</b>
+  <p class="muted" style="margin:0">종이 평가지를 스캔한 PDF나 사진을 올리면 AI가 학생별 수준과 관찰 내용을 읽어 미리보기로 보여 드려요. <b>스캔에는 학생 이름이 들어갈 수 있어요. 원본 파일과 이미지는 서버에 저장하지 않고 인식용으로 한 번만 보내며, 저장되는 것은 선생님이 확인한 수준·메모뿐이에요.</b> 15MB 이하, PDF는 ${SCAN_MAX_PAGES}쪽까지 읽을 수 있어요.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <input type="file" id="as-scan" accept="application/pdf,.pdf,image/*" ${S.busy||S.saving?'disabled':''} style="font:inherit">
+    ${S.fileName?`<span class="muted">${h(S.fileName)}</span>`:''}
+    ${S.busy?'<span aria-live="polite">스캔을 읽고 AI가 결과를 정리하는 중이에요…</span>':''}</div>
+  <div class="err" role="alert">${h(S.err)}</div>
+  ${S.msg?`<div style="color:var(--ok);font-size:14px" aria-live="polite">${h(S.msg)}</div>`:''}
+  ${S.rows&&S.rows.length?`<div style="display:grid;gap:12px">${S.rows.map(rowHtml).join('')}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <button type="button" id="as-scan-save" ${S.saving?'disabled':''}>${S.saving?'저장하는 중…':'확인한 결과 체크리스트에 저장'}</button>
+    <button type="button" class="ghost" id="as-scan-clear" ${S.saving?'disabled':''}>인식 결과 지우기</button></div>`:''}
+  </div>`;
+}
+function bindScan(std){
+  const S=ASMT.scan,file=document.getElementById('as-scan');
+  if(file)file.onchange=()=>{if(file.files&&file.files[0])scanParse(file.files[0],std)};
+  document.querySelectorAll('[data-scan-sel]').forEach(el=>{el.onchange=()=>{
+    const row=S.rows&&S.rows[+el.dataset.scanSel];if(row){row.sel=el.checked;view()}}});
+  document.querySelectorAll('[data-scan-f]').forEach(el=>{el.oninput=el.onchange=()=>{
+    const [i,k]=el.dataset.scanF.split(':');const row=S.rows&&S.rows[+i];if(!row)return;
+    if(k==='no'){row.no=el.value?+el.value:null;row.matched=!!row.no;row.note=row.no?'직접 골랐어요':'학생을 골라 주세요';view()}
+    else row[k]=el.value}});
+  const clear=document.getElementById('as-scan-clear');
+  if(clear)clear.onclick=()=>{ASMT.scan={busy:false,saving:false,msg:'',err:'',rows:null,fileName:''};view()};
+  const save=document.getElementById('as-scan-save');
+  if(save)save.onclick=async()=>{
+    const R=ASMT.res,targets=(S.rows||[]).filter(r=>r.sel&&r.status!=='저장했어요');
+    if(!targets.length){S.err='저장할 결과를 골라 주세요.';S.msg='';view();return}
+    const seen={};let dup=false;
+    targets.forEach(r=>{if(r.no){if(seen[r.no])dup=true;seen[r.no]=1}});
+    if(dup){S.err='같은 학생이 두 번 선택됐어요. 하나만 남기고 저장해 주세요.';S.msg='';view();return}
+    S.saving=true;S.err='';S.msg='';view();
+    let ok=0;
+    for(const row of targets){
+      if(!row.no){row.status='학생을 골라 주세요';continue}
+      if(!row.level&&!row.memo.trim()){row.status='수준이나 메모가 필요해요';continue}
+      try{const r=await call('cv_assessment_checklist_save',{p_class:A.cls,p_pw:A.pw,
+          p_standard_id:R.stdId,p_no:row.no,p_level:row.level,p_memo:row.memo.trim()});
+        R.checks[row.no]={level:r.level||'',memo:r.memo||''};
+        R.chkEdits[row.no]={level:r.level||'',memo:r.memo||''};
+        const e=R.edits[row.no];
+        if(e&&!(R.saved[row.no]&&e.confirmed&&!resDirty(row.no))){
+          e.level=row.level||'부족';e.confirmed=false;delete R.aiOpts[row.no];
+          e.text=row.level?resDraft(std,{...chkEvidence(std).find(x=>x.no===row.no),level:row.level,memo:row.memo.trim()},row.level):e.text;
+          e.status='스캔 결과를 체크리스트에 저장했어요';R.folded[row.no]=false}
+        row.status='저장했어요';ok++;
+      }catch(err){row.status='저장 실패: '+asmtErr(err)}
+      view();
+    }
+    S.saving=false;
+    S.msg=ok?`${ok}명의 결과를 체크리스트에 저장했어요. 아래 학생 카드에서 문장 예시를 고르거나 AI 문장을 만들어 확정해 주세요.`:'';
+    view();
+  };
+}
+
 function resultSec(inp){
   const R=ASMT.res,list=(ASMT.list||[]).filter(a=>(a.subject||'수학')===ASMT.subject);
   if(!list.length)return'';
@@ -876,7 +1033,7 @@ function resultSec(inp){
   const isTodo=ev=>!(R.saved[ev.no]&&!resDirty(ev.no)&&R.edits[ev.no]?.confirmed);
   const shown=R.onlyTodo?evs.filter(isTodo):evs;
   const main=shown.filter(ev=>ev.level!=='부족'),lack=shown.filter(ev=>ev.level==='부족');
-  return head+`
+  return head+scanSec(inp,std)+`
   <p class="muted" style="margin:10px 0 0">${h(std.subject)}${std.standard_code?' '+h(std.standard_code):''} · ${h(std.standard)}<br>
   ${isMathStd(std)?'연결 단원: '+(std.units||[]).map(id=>h(unitName(id))).join(', ')+' · ':''}상 ${counts.상}명 · 중 ${counts.중}명 · 하 ${counts.하}명 · ${isMathStd(std)?'근거 부족':'체크리스트 없음'} ${counts.부족}명</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px">
@@ -907,6 +1064,7 @@ function bindResults(){
   sel.onchange=()=>{const id=+sel.value;if(id)resLoad(id);else{R.stdId=null;R.edits={};R.saved={};view()}};
   document.querySelectorAll('[data-asmt-open]').forEach(b=>b.onclick=()=>resLoad(+b.dataset.asmtOpen));
   const std=resStd();if(!std)return;
+  bindScan(std);
   const evMap={};resEvidence(std).forEach(ev=>evMap[ev.no]=ev);
   document.querySelectorAll('[data-res-text]').forEach(el=>{el.oninput=()=>{
     const e=R.edits[+el.dataset.resText];if(e)e.text=el.value}});
