@@ -52,15 +52,22 @@
     return el.isContentEditable ? (el.textContent || '') : (el.value || '');
   }
 
-  function setFieldValue(el, text) {
-    /* el.focus()를 부르지 않는다. 배너 버튼을 눌러 포커스가 페이지 밖으로
-       나간 뒤 다시 focus()하면 NEIS 표가 행 활성화를 다시 하면서 편집 칸이
-       다음 행으로 이동해, 첫 문장이 한 행 밀려 들어갈 수 있다.
-       값 설정과 input/change 이벤트만으로 NEIS가 인식하게 한다. */
+  function dispatchInputChange(el, text) {
+    let inputEv;
+    try {
+      inputEv = new InputEvent('input',
+        { bubbles: true, cancelable: true, inputType: 'insertText', data: text });
+    } catch (e) {
+      inputEv = new Event('input', { bubbles: true });
+    }
+    el.dispatchEvent(inputEv);
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function nativeSetValue(el, text) {
     if (el.isContentEditable) {
       el.textContent = text;
     } else {
-      /* React 등 프레임워크가 값 변경을 인식하도록 원래 setter를 쓴다. */
       const proto = el.tagName.toLowerCase() === 'textarea'
         ? window.HTMLTextAreaElement && window.HTMLTextAreaElement.prototype
         : window.HTMLInputElement && window.HTMLInputElement.prototype;
@@ -68,8 +75,55 @@
       if (desc && desc.set) desc.set.call(el, text);
       else el.value = text;
     }
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-    el.dispatchEvent(new Event('change', { bubbles: true }));
+    dispatchInputChange(el, text);
+  }
+
+  /* 실제 타이핑처럼 넣는다. 코드로 value만 설정하면 NEIS가 포커스 이동/
+     행 다시 그리기 때 커밋되지 않은 값으로 보고 버릴 수 있다(첫 학생만
+     사라지고 마지막 학생만 남는 현상). 포커스 → 전체 선택 →
+     execCommand('insertText')로 브라우저의 실제 편집 경로(beforeinput/
+     input)를 타게 하고, 실패하면 네이티브 setter + input/change로
+     대체한다. 포커스 뒤 행이 밀렸는지는 호출 쪽에서 다시 대조한다. */
+  function setFieldValue(el, text) {
+    let method = 'setter';
+    try { if (el.focus) el.focus({ preventScroll: true }); } catch (e) {
+      try { if (el.focus) el.focus(); } catch (e2) { /* 무시 */ }
+    }
+    let selected = false;
+    try {
+      if (el.isContentEditable) {
+        const sel = window.getSelection && window.getSelection();
+        if (sel && document.createRange) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          sel.removeAllRanges();
+          sel.addRange(range);
+          selected = true;
+        }
+      } else if (typeof el.select === 'function') {
+        el.select();
+        selected = true;
+      } else if (typeof el.setSelectionRange === 'function') {
+        el.setSelectionRange(0, (el.value || '').length);
+        selected = true;
+      }
+    } catch (e) { /* 선택 실패 시 아래 대체 경로 */ }
+    let inserted = false;
+    if (selected && document.execCommand) {
+      try {
+        inserted = document.execCommand('insertText', false, text) &&
+          fieldValue(el) === text;
+      } catch (e) { inserted = false; }
+    }
+    if (inserted) {
+      method = 'insertText';
+      /* insertText는 input을 이미 발생시키지만, NEIS 커밋을 위해
+         change만 한 번 더 알린다. */
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      nativeSetValue(el, text);
+    }
+    return method;
   }
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -755,7 +809,108 @@
       ((refInfo && refInfo.el && refInfo.el.tagName) || '없음') +
       ' · 행구조 ' + (row ? '있음' : '없음') +
       ' · 시도 ' + (diag.tried.length ? diag.tried.join(',') : '없음') +
+      ' · 값유지 ' + (diag.retained && diag.retained.length ? diag.retained.join(',') : '확인전') +
       ' · 포커스 ' + ((active && active.tagName) || '없음');
+  }
+
+
+  function normalizeText(t) {
+    return (t || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /* 행 안에 문장이 남아 있는지 본다. 단일 편집 칸이 다음 행으로 옮겨 간
+     뒤에는 이전 행 셀 텍스트로 커밋 여부를 판단한다. */
+  function rowContainsText(row, text) {
+    if (!row) return false;
+    const want = normalizeText(text);
+    if (!want) return false;
+    const fields = row.querySelectorAll
+      ? Array.from(row.querySelectorAll('textarea, input, [contenteditable]')) : [];
+    for (const f of fields) {
+      if (normalizeText(fieldValue(f)) === want) return true;
+    }
+    const rowText = normalizeText(row.textContent);
+    return rowText.indexOf(want) !== -1 ||
+      rowText.indexOf(want.slice(0, 40)) !== -1;
+  }
+
+  function findRowForStudent(student) {
+    const rows = Array.from(document.querySelectorAll('tr, [role="row"]'));
+    for (const row of rows) {
+      if ((rowNumber(row) !== null || rowName(row)) &&
+          verifyRow(row, student).ok &&
+          (student.no ? rowNumber(row) === Number(student.no) : true)) return row;
+    }
+    return null;
+  }
+
+  /* 입력한 학생 값이 아직 남아 있는지 확인한다.
+     칸이 그 학생 행에 그대로 있고 값이 같거나, 행 셀에 문장이 보이면 유지. */
+  function entryRetained(entry) {
+    if (!entry) return false;
+    const row = findRowForStudent(entry.student) || entry.row;
+    if (rowContainsText(row, entry.student.text)) return true;
+    const el = entry.el;
+    if (el && el.isConnected !== false &&
+        normalizeText(fieldValue(el)) === normalizeText(entry.student.text)) {
+      const elRow = effectiveRow(el);
+      if (!elRow || verifyRow(elRow, entry.student).ok) return true;
+    }
+    return false;
+  }
+
+  /* 실제 입력 후 짧게 기다려 NEIS 커밋을 확인한다. 값이 바로 사라지면
+     같은 칸에 한 번만 다시 넣는다. */
+  async function fillAndCommit(el, student, diag) {
+    const method = setFieldValue(el, student.text);
+    if (diag) diag.tried.push('입력방식:' + method);
+    await sleep(260);
+    const entry = {
+      student, el, row: effectiveRow(el), rect: rectOf(el),
+      colIdx: findRowCell(el).colIdx, retried: false,
+    };
+    if (!entryRetained(entry)) {
+      entry.retried = true;
+      if (diag) diag.tried.push('즉시재입력1회');
+      setFieldValue(el, student.text);
+      await sleep(260);
+      entry.row = effectiveRow(el) || entry.row;
+    }
+    return entry;
+  }
+
+  /* 다음 학생으로 넘어간 뒤 이전 값이 사라졌을 때의 복구.
+     이전 행 같은 열 셀을 한 번만 클릭해 다시 채운다(최대 1회). */
+  async function refillEntry(entry, used, diag) {
+    const row = findRowForStudent(entry.student) || entry.row;
+    if (!row) return null;
+    let cell = entry.colIdx >= 0 && row.children ? row.children[entry.colIdx] : null;
+    if (!cell && row.children && entry.rect) {
+      let best = null, bestOverlap = 20;
+      for (const c of Array.from(row.children)) {
+        const ov = xOverlap(rectOf(c), entry.rect);
+        if (ov > bestOverlap) { bestOverlap = ov; best = c; }
+      }
+      cell = best;
+    }
+    if (!cell) return null;
+    diag.tried.push('이전학생복구클릭');
+    await clickOnce(cell);
+    let el = await waitForFieldInScope(row, used, 700) ||
+      focusedFieldInRow(row, entry.student, entry.rect);
+    if (!el) {
+      const fresh = findRowForStudent(entry.student);
+      if (fresh && fresh !== row) {
+        el = await waitForFieldInScope(fresh, used, 500) ||
+          focusedFieldInRow(fresh, entry.student, entry.rect);
+      }
+    }
+    if (!el) return null;
+    if (!verifyRow(effectiveRow(el), entry.student).ok) return null;
+    used.add(el);
+    const again = await fillAndCommit(el, entry.student, diag);
+    again.retried = true;
+    return entryRetained(again) ? again : null;
   }
 
   async function fill(students, interval, overwrite, startEl) {
@@ -777,11 +932,13 @@
     state.running = true;
     state.stop = false;
     let filled = 0, skipped = 0;
+    const retainedLog = [];
+    let prevEntry = null;
     try {
       for (let i = 0; i < students.length; i++) {
         if (state.stop) break;
         if (i > 0) {
-          const diag = { tried: [], startRowNum, targetNo: students[i] && students[i].no };
+          const diag = { tried: [], startRowNum, targetNo: students[i] && students[i].no, retained: retainedLog };
           el = await openNextField(refInfo, used, diag, students[i]);
           if (!el) {
             const msg = '다음 학생 칸을 안전하게 찾지 못해 ' + filled + '명까지만 입력했어요. ' +
@@ -790,6 +947,45 @@
               ' — 이 화면을 캡처해 보내 주시면 고치는 데 도움이 됩니다.';
             showOverlay(msg); hideOverlay(20000);
             return { ok: true };
+          }
+          /* 다음 학생 칸으로 넘어온 뒤 이전 학생 값이 유지되는지 확인한다.
+             사라졌으면 그 학생부터 한 번만 다시 입력하고 다시 넘어온다. */
+          if (prevEntry) {
+            const prevLabel = (prevEntry.student.no ? prevEntry.student.no + '번' : '이전학생');
+            if (entryRetained(prevEntry)) {
+              retainedLog.push(prevLabel + '유지');
+            } else {
+              retainedLog.push(prevLabel + '사라짐');
+              if (!prevEntry.retried) {
+                prevEntry.retried = true;
+                const recovered = await refillEntry(prevEntry, used, diag);
+                if (recovered) {
+                  retainedLog.push(prevLabel + '복구유지');
+                  prevEntry = recovered;
+                  const backRef = {
+                    el: recovered.el, rect: recovered.rect || refInfo.rect,
+                    row: recovered.row, rowIdx: rowIndex(recovered.row),
+                  };
+                  el = await openNextField(backRef, used, diag, students[i]);
+                  if (!el) {
+                    const msg = '이전 학생 값을 복구했지만 다음 학생 칸을 다시 찾지 못해 ' +
+                      filled + '명까지만 입력했어요. ' +
+                      (diag.stopReason ? diag.stopReason + '. ' : '') +
+                      diagSummary(backRef, diag);
+                    showOverlay(msg); hideOverlay(20000);
+                    return { ok: true };
+                  }
+                  refInfo = backRef;
+                } else {
+                  retainedLog.push(prevLabel + '복구실패');
+                  const msg = '이전 학생 값이 사라져 복구를 시도했지만 유지되지 않아 멈췄어요. ' +
+                    filled + '명 중 마지막 학생 값을 확인해 주세요. ' +
+                    diagSummary(refInfo, diag);
+                  showOverlay(msg); hideOverlay(20000);
+                  return { ok: true };
+                }
+              }
+            }
           }
           /* 목표 행이 정확히 한 행 아래인지 확인하되, 행 번호·이름이
              목표 학생과 맞으면 행 순서 계산이 어긋나도 진행한다.
@@ -811,7 +1007,7 @@
            채우지 않고 멈춘다. 한 행 밀려 들어가는 것을 여기서 막는다. */
         const preCheck = verifyRow(effectiveRow(el), s);
         if (!preCheck.ok) {
-          const diag = { tried: [], startRowNum, targetNo: s && s.no };
+          const diag = { tried: [], startRowNum, targetNo: s && s.no, retained: retainedLog };
           const msg = '채우려는 칸의 행이 학생과 달라 멈췄어요. ' + preCheck.reason +
             '. ' + filled + '명까지만 입력했어요. ' + diagSummary(refInfo, diag);
           showOverlay(msg); hideOverlay(20000);
@@ -839,7 +1035,23 @@
         }
         const rowBefore = effectiveRow(el);
         const rectBefore = rectOf(el) || refInfo.rect;
-        setFieldValue(el, s.text);
+        const fillDiag = { tried: [], retained: retainedLog };
+        const entry = await fillAndCommit(el, s, fillDiag);
+        /* 포커스 입력 뒤 행이 밀렸으면 엉뚱한 행에 들어간 것이므로 멈춘다.
+           이미 들어간 값은 지우지 않고 위치를 알린다. */
+        const afterRow = effectiveRow(el);
+        if (afterRow && !verifyRow(afterRow, s).ok &&
+            !entryRetained(entry)) {
+          const diag = { tried: fillDiag.tried, startRowNum, targetNo: s && s.no, retained: retainedLog };
+          const msg = '입력 뒤 행이 밀린 것 같아 멈췄어요. ' +
+            verifyRow(afterRow, s).reason + '. ' + diagSummary(refInfo, diag);
+          showOverlay(msg); hideOverlay(20000);
+          return { ok: true };
+        }
+        entry.row = rowBefore || entry.row;
+        entry.rect = rectBefore;
+        entry.colIdx = findRowCell(el).colIdx;
+        prevEntry = entry;
         lastTextByEl.set(el, s.text);
         filled++;
         /* 채운 뒤 NEIS가 행을 다시 그리거나 단일 편집 칸이 옮겨 가도
@@ -853,9 +1065,32 @@
         showOverlay((i + 1) + '/' + students.length + '명 입력 중 · ' + label);
         if (interval && i < students.length - 1) await sleep(interval);
       }
+      if (prevEntry && !state.stop) {
+        /* 마지막 학생도 포커스를 빼 NEIS 커밋을 확정하고 유지 여부를 본다.
+           blur 때 값이 버려지면 한 번만 다시 입력한다. */
+        const lastLabel = (prevEntry.student.no ? prevEntry.student.no + '번' : '마지막학생');
+        try { if (prevEntry.el && prevEntry.el.blur) prevEntry.el.blur(); } catch (e) { /* 무시 */ }
+        await sleep(260);
+        if (entryRetained(prevEntry)) {
+          retainedLog.push(lastLabel + '유지');
+        } else if (!prevEntry.retried) {
+          prevEntry.retried = true;
+          const diag = { tried: [], retained: retainedLog };
+          const recovered = await refillEntry(prevEntry, used, diag);
+          if (recovered) {
+            try { if (recovered.el && recovered.el.blur) recovered.el.blur(); } catch (e) { /* 무시 */ }
+            await sleep(260);
+          }
+          retainedLog.push(lastLabel + (recovered && entryRetained(recovered) ? '복구유지' : '확인필요'));
+        } else {
+          retainedLog.push(lastLabel + '확인필요');
+        }
+      }
+      const retainedNote = retainedLog.length
+        ? ' 값 유지: ' + retainedLog.join(', ') + '.' : '';
       const doneMsg = state.stop
         ? '중단했어요. ' + filled + '명 입력' + (skipped ? ', ' + skipped + '명 건너뜀' : '') + '. NEIS에서 내용을 확인한 뒤 저장해 주세요.'
-        : '끝났어요. ' + filled + '명 입력' + (skipped ? ', ' + skipped + '명 건너뜀' : '') + '. NEIS에서 내용을 확인한 뒤 저장해 주세요.';
+        : '끝났어요. ' + filled + '명 입력' + (skipped ? ', ' + skipped + '명 건너뜀' : '') + '.' + retainedNote + ' NEIS에서 내용을 확인한 뒤 저장해 주세요.';
       showOverlay(doneMsg);
       hideOverlay(8000);
       return { ok: true };
@@ -880,5 +1115,5 @@
   }
 
   /* 테스트용 노출 */
-  window.__neisFill = { collectFields, isTextField, setFieldValue, fill, startPick, endPick, state, openNextField, verifyRow, rowNumber, rowOf, geometricCandidate };
+  window.__neisFill = { collectFields, isTextField, setFieldValue, fill, startPick, endPick, state, openNextField, verifyRow, rowNumber, rowOf, geometricCandidate, entryRetained, fillAndCommit };
 })();
