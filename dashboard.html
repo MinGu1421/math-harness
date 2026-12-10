@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p4">
-<link rel="stylesheet" href="css/theme.css?v=20261210p4">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p5">
+<link rel="stylesheet" href="css/theme.css?v=20261210p5">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p4"></script>
-<script src="js/lib/dg.js?v=20261210p4"></script><script src="js/lib/dg2.js?v=20261210p4"></script><script src="js/content/c1.js?v=20261210p4"></script><script src="js/content/c2.js?v=20261210p4"></script><script src="js/content/c3.js?v=20261210p4"></script><script src="js/content/c4.js?v=20261210p4"></script><script src="js/content/c5.js?v=20261210p4"></script><script src="js/content/c6.js?v=20261210p4"></script><script src="js/content/c7.js?v=20261210p4"></script><script src="js/content/c8.js?v=20261210p4"></script><script src="js/content/c9.js?v=20261210p4"></script><script src="js/content/c10.js?v=20261210p4"></script><script src="js/content/c11.js?v=20261210p4"></script><script src="js/content/c12.js?v=20261210p4"></script><script src="js/content/c13.js?v=20261210p4"></script><script src="js/content/c14.js?v=20261210p4"></script><script src="js/content/c15.js?v=20261210p4"></script><script src="js/content/c16.js?v=20261210p4"></script><script src="js/content/c17.js?v=20261210p4"></script><script src="js/content/c18.js?v=20261210p4"></script><script src="js/content/c19.js?v=20261210p4"></script><script src="js/content/c20.js?v=20261210p4"></script><script src="js/content/c21.js?v=20261210p4"></script><script src="js/content/c22.js?v=20261210p4"></script>
-<script src="js/content/c23.js?v=20261210p4"></script>
-<script src="js/content/c24.js?v=20261210p4"></script>
-<script src="js/content/c25.js?v=20261210p4"></script>
-<script src="js/content/c26.js?v=20261210p4"></script>
-<script src="js/content/c27.js?v=20261210p4"></script>
+<script src="js/lib/config.js?v=20261210p5"></script>
+<script src="js/lib/dg.js?v=20261210p5"></script><script src="js/lib/dg2.js?v=20261210p5"></script><script src="js/content/c1.js?v=20261210p5"></script><script src="js/content/c2.js?v=20261210p5"></script><script src="js/content/c3.js?v=20261210p5"></script><script src="js/content/c4.js?v=20261210p5"></script><script src="js/content/c5.js?v=20261210p5"></script><script src="js/content/c6.js?v=20261210p5"></script><script src="js/content/c7.js?v=20261210p5"></script><script src="js/content/c8.js?v=20261210p5"></script><script src="js/content/c9.js?v=20261210p5"></script><script src="js/content/c10.js?v=20261210p5"></script><script src="js/content/c11.js?v=20261210p5"></script><script src="js/content/c12.js?v=20261210p5"></script><script src="js/content/c13.js?v=20261210p5"></script><script src="js/content/c14.js?v=20261210p5"></script><script src="js/content/c15.js?v=20261210p5"></script><script src="js/content/c16.js?v=20261210p5"></script><script src="js/content/c17.js?v=20261210p5"></script><script src="js/content/c18.js?v=20261210p5"></script><script src="js/content/c19.js?v=20261210p5"></script><script src="js/content/c20.js?v=20261210p5"></script><script src="js/content/c21.js?v=20261210p5"></script><script src="js/content/c22.js?v=20261210p5"></script>
+<script src="js/content/c23.js?v=20261210p5"></script>
+<script src="js/content/c24.js?v=20261210p5"></script>
+<script src="js/content/c25.js?v=20261210p5"></script>
+<script src="js/content/c26.js?v=20261210p5"></script>
+<script src="js/content/c27.js?v=20261210p5"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -152,7 +152,8 @@ function scoreOf(s,SS,XS){const pg=SS.length?SS.filter(t=>s.st[t.id]?.passed).le
 let SSORT='no';
 /* 수행평가: 성취기준 입력과 단원 매핑 (문장 생성·근거 집계는 다음 단계) */
 const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:null,
-  f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]}};
+  f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]},
+  pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:''}};
 const asmtErr=e=>/cv_assessment|function|schema cache|404/.test(e.message)?'수행평가 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0013 적용 뒤 사용할 수 있어요)':/wrong/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.':/bad assessment units/.test(e.message)?'연결할 단원을 하나 이상 골라 주세요.':/bad assessment/.test(e.message)?'입력 길이를 확인해 주세요. 성취기준은 500자까지예요.':/unknown assessment/.test(e.message)?'이미 지워진 항목이에요. 목록을 새로 불러왔어요.':'서버에 연결할 수 없어요.';
 async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
   try{ASMT.list=await call('cv_assessment_list',{p_class:A.cls,p_pw:A.pw});ASMT.err=''}
@@ -173,7 +174,7 @@ function assessSec(){
     <div style="margin-top:8px;font-weight:700">${h(a.standard)}</div>
     ${a.element?`<div class="muted" style="margin-top:4px;white-space:pre-wrap">평가요소: ${h(a.element)}</div>`:''}
     <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${(a.units||[]).map(id=>`<span class="tag blue" style="margin:0;padding:3px 10px">${h(unitName(id))}</span>`).join('')||'<span class="muted">연결된 단원이 없어요</span>'}</div></div>`).join('');
-  return `<section class="card"><h2>수행평가 성취기준</h2>
+  return pdfSec(inp)+`<section class="card"><h2>수행평가 성취기준</h2>
   <p class="muted">성취기준과 평가요소를 입력하고 관련 단원을 연결해 두면, 다음 단계에서 학생별 근거와 문장 초안을 만들 수 있어요.</p>
   <form id="asmtf" style="display:grid;gap:4px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
@@ -196,7 +197,131 @@ function assessSec(){
   <section class="card"><h2>저장된 성취기준 <span class="muted">(${(ASMT.list||[]).length}개)</span></h2>
   ${ASMT.list===null?'<div class="empty">불러오는 중…</div>':list?`<div style="display:grid;gap:12px">${list}</div>`:'<div class="empty">아직 저장한 성취기준이 없어요. 위에서 첫 성취기준을 입력해 보세요.</div>'}</section>`;
 }
+
+/* 수행평가계획 PDF: 글자는 브라우저에서 pdf.js로 뽑고, 파일은 서버에 저장하지 않는다.
+   뽑은 글자만 cv-assess-parse Edge Function으로 보내 AI가 성취기준 목록으로 구조화한다. */
+const PDF_MAX_BYTES=10*1024*1024,PDF_MAX_CHARS=30000;
+let pdfJsPromise=null;
+function loadPdfJs(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  if(!pdfJsPromise)pdfJsPromise=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';resolve(window.pdfjsLib)}catch(e){reject(e)}};
+    s.onerror=()=>{pdfJsPromise=null;reject(new Error('pdf.js load failed'))};
+    document.head.appendChild(s)});
+  return pdfJsPromise;
+}
+async function pdfText(file){
+  const lib=await loadPdfJs();
+  const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;
+  let out='';
+  for(let n=1;n<=doc.numPages&&out.length<PDF_MAX_CHARS;n++){
+    const tc=await (await doc.getPage(n)).getTextContent();
+    out+=tc.items.map(i=>i.str).join(' ')+'\n';
+  }
+  return out.slice(0,PDF_MAX_CHARS).trim();
+}
+const normUnit=s=>String(s||'').replace(/[\s·.,()[\]]/g,'');
+function guessUnits(unitName){
+  const key=normUnit(unitName);if(!key)return[];
+  return UNITS.filter(u=>{const t=normUnit(u.t);return t&&(key.includes(t)||t.includes(key))}).map(u=>u.id);
+}
+async function pdfParse(file){
+  const P=ASMT.pdf;P.busy=true;P.err='';P.msg='';P.rows=null;P.fileName=file.name;view();
+  try{
+    if(file.size>PDF_MAX_BYTES)throw new Error('too big');
+    const text=await pdfText(file);
+    if(text.replace(/\s/g,'').length<100)throw new Error('no text');
+    const r=await fetch(`${MH_CFG.url}/functions/v1/cv-assess-parse`,{method:'POST',
+      headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},
+      body:JSON.stringify({class:A.cls,pw:A.pw,text})});
+    const data=await r.json().catch(()=>null);
+    if(!r.ok||!data||!data.ok)throw new Error((data&&data.error)||('HTTP '+r.status));
+    P.rows=(data.rows||[]).map(row=>({sel:true,subject:row.subject||'수학',code:row.standard_code||'',
+      standard:row.standard||'',element:row.element||'',unitName:row.unit_name||'',
+      units:guessUnits(row.unit_name),status:''}));
+    P.msg=P.rows.length?`성취기준 ${P.rows.length}개를 찾았어요. 내용을 확인하고 단원을 골라 저장해 주세요.`:'';
+    if(!P.rows.length)P.err='계획서에서 성취기준을 찾지 못했어요. 아래에서 직접 입력해 주세요.';
+  }catch(e){
+    P.err=/too big/.test(e.message)?'파일이 너무 커요. 10MB 이하 PDF를 올려 주세요.'
+      :/no text/.test(e.message)?'글자를 읽을 수 없는 PDF예요. 스캔한 이미지 PDF는 아직 읽지 못해요. 글자가 들어 있는 PDF를 올려 주세요.'
+      :/pdf\.js load/.test(e.message)?'PDF 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'
+      :/wrong password/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.'
+      :'AI 인식에 실패했어요. 잠시 뒤 다시 시도하거나 아래에서 직접 입력해 주세요.';
+  }
+  P.busy=false;view();
+}
+function pdfSec(inp){
+  const P=ASMT.pdf;
+  const rows=(P.rows||[]).map((row,i)=>{
+    const sel=new Set(row.units);
+    const pills=UNITS.filter(u=>(u.sem||'5-1')===ASMT.sem).map(u=>{const on=sel.has(u.id);
+      return `<button type="button" data-pdf-unit="${i}:${u.id}" aria-pressed="${on}" style="border-radius:999px;padding:6px 12px;min-height:40px;border:2px solid ${on?'var(--blue)':'var(--line)'};background:${on?'var(--lv)':'var(--paper)'};color:var(--ink);font-weight:${on?'700':'500'}">${on?'✓ ':''}${h(u.no)} ${h(u.t)}</button>`}).join(' ');
+    return `<div style="border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--paper);display:grid;gap:8px">
+    <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-pdf-sel="${i}" ${row.sel?'checked':''} style="width:20px;height:20px"> 이 항목 저장하기
+      ${row.status?`<span class="muted" style="font-weight:500">${h(row.status)}</span>`:''}</label>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+      <span><label>과목</label><input data-pdf-f="${i}:subject" maxlength="20" value="${h(row.subject)}" style="${inp}"></span>
+      <span><label>성취기준 코드 (선택)</label><input data-pdf-f="${i}:code" maxlength="30" value="${h(row.code)}" style="${inp}"></span></div>
+    <span><label>성취기준 문장</label><textarea data-pdf-f="${i}:standard" rows="2" maxlength="500" style="${inp}">${h(row.standard)}</textarea></span>
+    <span><label>평가요소</label><textarea data-pdf-f="${i}:element" rows="2" maxlength="500" style="${inp}">${h(row.element)}</textarea></span>
+    ${row.unitName?`<div class="muted">계획서에 적힌 단원: ${h(row.unitName)}</div>`:''}
+    <details ${row.units.length?'':'open'}><summary style="cursor:pointer;font-weight:700">연결할 단원 고르기 <span class="muted">(고른 단원 ${row.units.length}개${row.units.length?': '+row.units.map(id=>h(unitName(id))).join(', '):''})</span></summary>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${SEMS.map(x=>`<button type="button" class="${x.id===ASMT.sem?'':'ghost'}" data-pdf-sem="${x.id}">${x.t}</button>`).join(' ')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${pills||'<span class="muted">이 학기 단원이 없어요.</span>'}</div></details>
+    </div>`}).join('');
+  return `<section class="card"><h2>수행평가계획 PDF로 가져오기</h2>
+  <p class="muted">계획서 PDF를 올리면 글자를 읽어 성취기준 목록으로 정리해 드려요. 파일은 저장하지 않고, 인식 결과는 확인한 뒤에만 저장됩니다. 10MB 이하, 글자가 들어 있는 PDF만 읽을 수 있어요.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <input type="file" id="as-pdf" accept="application/pdf,.pdf" ${P.busy||P.saving?'disabled':''} style="font:inherit">
+    ${P.fileName?`<span class="muted">${h(P.fileName)}</span>`:''}
+    ${P.busy?'<span aria-live="polite">PDF를 읽고 AI가 정리하는 중이에요…</span>':''}</div>
+  <div class="err" role="alert">${h(P.err)}</div>
+  ${P.msg?`<div style="color:var(--ok);font-size:14px" aria-live="polite">${h(P.msg)}</div>`:''}
+  ${P.rows&&P.rows.length?`<div style="display:grid;gap:12px;margin-top:10px">${rows}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+    <button type="button" id="as-pdf-save" ${P.saving?'disabled':''}>${P.saving?'저장하는 중…':'선택한 항목 저장'}</button>
+    <button type="button" class="ghost" id="as-pdf-clear" ${P.saving?'disabled':''}>인식 결과 지우기</button></div>`:''}
+  </section>`;
+}
+function bindPdf(){
+  const P=ASMT.pdf,file=document.getElementById('as-pdf');
+  if(file)file.onchange=()=>{if(file.files&&file.files[0])pdfParse(file.files[0])};
+  document.querySelectorAll('[data-pdf-f]').forEach(el=>{el.oninput=()=>{
+    const [i,k]=el.dataset.pdfF.split(':');if(P.rows&&P.rows[+i])P.rows[+i][k]=el.value}});
+  document.querySelectorAll('[data-pdf-sel]').forEach(el=>{el.onchange=()=>{
+    const row=P.rows&&P.rows[+el.dataset.pdfSel];if(row)row.sel=el.checked}});
+  document.querySelectorAll('[data-pdf-sem]').forEach(b=>b.onclick=()=>{ASMT.sem=b.dataset.pdfSem;view()});
+  document.querySelectorAll('[data-pdf-unit]').forEach(b=>b.onclick=()=>{
+    const [i,id]=b.dataset.pdfUnit.split(':');const row=P.rows&&P.rows[+i];if(!row)return;
+    row.units=row.units.includes(id)?row.units.filter(x=>x!==id):[...row.units,id];view()});
+  const clear=document.getElementById('as-pdf-clear');
+  if(clear)clear.onclick=()=>{ASMT.pdf={busy:false,saving:false,msg:'',err:'',rows:null,fileName:''};view()};
+  const save=document.getElementById('as-pdf-save');
+  if(save)save.onclick=async()=>{
+    const targets=(P.rows||[]).filter(r=>r.sel&&r.status!=='저장했어요');
+    if(!targets.length){P.err='저장할 항목을 골라 주세요.';P.msg='';view();return}
+    P.saving=true;P.err='';P.msg='';view();
+    let ok=0;
+    for(const row of targets){
+      if(!row.standard.trim()){row.status='성취기준 문장이 비어 있어요';continue}
+      if(!row.units.length){row.status='연결할 단원을 골라 주세요';continue}
+      try{await call('cv_assessment_save',{p_class:A.cls,p_pw:A.pw,p_id:null,
+        p_subject:row.subject.trim()||'수학',p_standard_code:row.code.trim(),
+        p_standard:row.standard.trim(),p_element:row.element.trim(),p_units:row.units});
+        row.status='저장했어요';ok++}
+      catch(e){row.status='저장 실패: '+asmtErr(e)}
+      view();
+    }
+    P.saving=false;
+    P.msg=ok?`${ok}개를 저장했어요. 아래 저장된 성취기준 목록에서 확인할 수 있어요.`:'';
+    if(ok)ASMT.list=null;
+    view();if(ASMT.list===null)asmtLoad();
+  };
+}
 function bindAssess(){
+  bindPdf();
   const $=id=>document.getElementById(id),f=ASMT.f;
   const keep=()=>{f.subject=$('as-subject').value;f.code=$('as-code').value;f.standard=$('as-standard').value;f.element=$('as-element').value};
   ['as-subject','as-code','as-standard','as-element'].forEach(id=>$(id).oninput=keep);
