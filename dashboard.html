@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p23">
-<link rel="stylesheet" href="css/theme.css?v=20261210p23">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p24">
+<link rel="stylesheet" href="css/theme.css?v=20261210p24">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -23,13 +23,13 @@
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p23"></script>
-<script src="js/lib/dg.js?v=20261210p23"></script><script src="js/lib/dg2.js?v=20261210p23"></script><script src="js/content/c1.js?v=20261210p23"></script><script src="js/content/c2.js?v=20261210p23"></script><script src="js/content/c3.js?v=20261210p23"></script><script src="js/content/c4.js?v=20261210p23"></script><script src="js/content/c5.js?v=20261210p23"></script><script src="js/content/c6.js?v=20261210p23"></script><script src="js/content/c7.js?v=20261210p23"></script><script src="js/content/c8.js?v=20261210p23"></script><script src="js/content/c9.js?v=20261210p23"></script><script src="js/content/c10.js?v=20261210p23"></script><script src="js/content/c11.js?v=20261210p23"></script><script src="js/content/c12.js?v=20261210p23"></script><script src="js/content/c13.js?v=20261210p23"></script><script src="js/content/c14.js?v=20261210p23"></script><script src="js/content/c15.js?v=20261210p23"></script><script src="js/content/c16.js?v=20261210p23"></script><script src="js/content/c17.js?v=20261210p23"></script><script src="js/content/c18.js?v=20261210p23"></script><script src="js/content/c19.js?v=20261210p23"></script><script src="js/content/c20.js?v=20261210p23"></script><script src="js/content/c21.js?v=20261210p23"></script><script src="js/content/c22.js?v=20261210p23"></script>
-<script src="js/content/c23.js?v=20261210p23"></script>
-<script src="js/content/c24.js?v=20261210p23"></script>
-<script src="js/content/c25.js?v=20261210p23"></script>
-<script src="js/content/c26.js?v=20261210p23"></script>
-<script src="js/content/c27.js?v=20261210p23"></script>
+<script src="js/lib/config.js?v=20261210p24"></script>
+<script src="js/lib/dg.js?v=20261210p24"></script><script src="js/lib/dg2.js?v=20261210p24"></script><script src="js/content/c1.js?v=20261210p24"></script><script src="js/content/c2.js?v=20261210p24"></script><script src="js/content/c3.js?v=20261210p24"></script><script src="js/content/c4.js?v=20261210p24"></script><script src="js/content/c5.js?v=20261210p24"></script><script src="js/content/c6.js?v=20261210p24"></script><script src="js/content/c7.js?v=20261210p24"></script><script src="js/content/c8.js?v=20261210p24"></script><script src="js/content/c9.js?v=20261210p24"></script><script src="js/content/c10.js?v=20261210p24"></script><script src="js/content/c11.js?v=20261210p24"></script><script src="js/content/c12.js?v=20261210p24"></script><script src="js/content/c13.js?v=20261210p24"></script><script src="js/content/c14.js?v=20261210p24"></script><script src="js/content/c15.js?v=20261210p24"></script><script src="js/content/c16.js?v=20261210p24"></script><script src="js/content/c17.js?v=20261210p24"></script><script src="js/content/c18.js?v=20261210p24"></script><script src="js/content/c19.js?v=20261210p24"></script><script src="js/content/c20.js?v=20261210p24"></script><script src="js/content/c21.js?v=20261210p24"></script><script src="js/content/c22.js?v=20261210p24"></script>
+<script src="js/content/c23.js?v=20261210p24"></script>
+<script src="js/content/c24.js?v=20261210p24"></script>
+<script src="js/content/c25.js?v=20261210p24"></script>
+<script src="js/content/c26.js?v=20261210p24"></script>
+<script src="js/content/c27.js?v=20261210p24"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -167,6 +167,7 @@ const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:nul
   f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]},
   pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',corpora:null,corpusIndex:null},
   scan:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:''},
+  plan:{list:null,loading:false,busy:false,msg:'',err:'',openKey:null,edits:{},armDel:null},
   res:{stdId:null,roster:null,saved:{},checks:{},chkEdits:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null,folded:{},onlyTodo:false,neis:{open:false,idx:0,done:{},skipped:{},msg:''}}};
 /* 인식 로딩 표시: 시작 시각을 상태에 보관해 1분 자동 새로고침으로 화면이 다시 그려져도 경과 시간이 이어진다.
    1초 타이머는 경과 시간 글자만 바꾸고 화면 전체를 다시 그리지 않아 입력 포커스를 건드리지 않는다. */
@@ -188,7 +189,9 @@ const asmtStage=(s,stage)=>{s.stage=stage;view()};
 const asmtEnd=s=>{s.busy=false;s.stage='';s.startedAt=0};
 const asmtErr=e=>/checklist/.test(e.message)?'체크리스트 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0018 적용 뒤 사용할 수 있어요)':/cv_assessment|function|schema cache|404/.test(e.message)?'수행평가 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0013 적용 뒤 사용할 수 있어요)':/wrong/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.':/bad assessment units/.test(e.message)?'연결할 단원을 하나 이상 골라 주세요.':/bad assessment/.test(e.message)?'입력 길이를 확인해 주세요. 성취기준은 500자까지예요.':/unknown assessment/.test(e.message)?'이미 지워진 항목이에요. 목록을 새로 불러왔어요.':'서버에 연결할 수 없어요.';
 async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
-  try{ASMT.list=await call('cv_assessment_list',{p_class:A.cls,p_pw:A.pw});ASMT.err=''}
+  try{ASMT.list=await call('cv_assessment_list',{p_class:A.cls,p_pw:A.pw});ASMT.err='';
+    try{ASMT.plan.list=await call('cv_assessment_plan_list',{p_class:A.cls,p_pw:A.pw});ASMT.plan.err=''}
+    catch(e){ASMT.plan.list=[];ASMT.plan.err=/cv_assessment_plan|function|schema cache|404/.test(e.message)?'계획 편집은 마이그레이션 0019 적용 뒤 사용할 수 있어요.':asmtErr(e)}}
   catch(e){ASMT.list=[];ASMT.err=asmtErr(e)}
   ASMT.loading=false;if(PAGE==='assess')view()}
 const unitName=id=>UID[id]?`${UID[id].sem||'5-1'} · ${UID[id].no} ${UID[id].t}`:id;
@@ -208,7 +211,7 @@ function assessSec(){
   const subjPills=ASMT_SUBJECTS.map(s=>`<button type="button" class="${s===ASMT.subject?'':'ghost'}" data-asmt-subject="${s}" aria-pressed="${s===ASMT.subject}" style="border-radius:999px;min-height:44px;padding:8px 16px">${s}</button>`).join(' ');
   return `<section class="card"><h2>수행평가 과목</h2>
   <p class="muted">과목을 고르면 그 과목 성취기준만 보여요. 수학은 학습 기록이 근거가 되고, 다른 과목은 체크리스트(상·중·하·관찰 메모)가 근거가 돼요.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:6px">${subjPills}</div></section>`+pdfSec(inp)+`<section class="card"><h2>${h(ASMT.subject)} 수행평가 성취기준</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">${subjPills}</div></section>`+planSec(inp)+pdfSec(inp)+`<section class="card"><h2>${h(ASMT.subject)} 수행평가 성취기준</h2>
   <p class="muted">${ASMT.subject==='수학'?'성취기준과 평가요소를 입력하고 관련 단원을 연결해 두면, 아래에서 학생별 근거와 문장 초안을 만들 수 있어요.':'성취기준과 평가요소를 입력해 두면, 아래에서 학생별 체크리스트를 기록하고 문장 초안을 만들 수 있어요. 단원 연결은 필요 없어요.'}</p>
   <form id="asmtf" style="display:grid;gap:4px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
@@ -230,6 +233,177 @@ function assessSec(){
   </form></section>
   <section class="card"><h2>저장된 ${h(ASMT.subject)} 성취기준 <span class="muted">(${(ASMT.list||[]).filter(a=>(a.subject||'수학')===ASMT.subject).length}개)</span></h2>
   ${ASMT.list===null?'<div class="empty">불러오는 중…</div>':list?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;align-items:stretch">${list}</div>`:'<div class="empty">아직 저장한 성취기준이 없어요. 위에서 첫 성취기준을 입력해 보세요.</div>'}</section>`+resultSec(inp);
+}
+
+
+/* 수행평가 계획 편집: 앱에서 계획을 정하는 것이 원본이고, 다음 단계에서 hwpx로 내보낸다.
+   평가 1건 = 계획 카드 1장(시기·단원명·평가 영역·평가 요소·수업·평가 방법·평가 기준 상·중·하
+   + 성취기준 목록). 저장은 cv_assessment_plan_save(0019)가 계획과 성취기준을 함께 저장한다.
+   PDF 인식으로 저장했지만 계획에 연결되지 않은 성취기준은 평가요소가 같은 것끼리
+   가상 카드로 묶어 보여 주고, 계획으로 저장하면 연결된다.
+   계획 필드 목록은 PLAN_FIELDS, 시기 정렬은 planMonthNum에서 바꾼다. */
+const PLAN_FIELDS=[['month','시기','input',20],['unit_name','단원명','input',100],
+  ['area','평가 영역','input',100],['element','평가 요소','textarea',500],
+  ['method','수업·평가 방법','textarea',1000],
+  ['criteria_high','평가 기준 · 상','textarea',1000],
+  ['criteria_mid','평가 기준 · 중','textarea',1000],
+  ['criteria_low','평가 기준 · 하','textarea',1000]];
+const planMonthNum=m=>{const n=parseInt(String(m||'').replace(/[^0-9]/g,''),10);return isNaN(n)?99:n};
+function planCards(){
+  const plans=(ASMT.plan.list||[]).filter(x=>(x.subject||'수학')===ASMT.subject)
+    .map(x=>({key:'p'+x.id,id:x.id,subject:x.subject,month:x.month||'',unit_name:x.unit_name||'',
+      area:x.area||'',element:x.element||'',method:x.method||'',
+      criteria_high:x.criteria_high||'',criteria_mid:x.criteria_mid||'',criteria_low:x.criteria_low||'',
+      sort_order:x.sort_order||0,standard_ids:x.standard_ids||[],virtual:false}));
+  const linked=new Set((ASMT.plan.list||[]).flatMap(x=>x.standard_ids||[]));
+  const groups={};
+  (ASMT.list||[]).filter(a=>(a.subject||'수학')===ASMT.subject&&!linked.has(a.id))
+    .forEach(a=>{const k=(a.element||'')+'|'+(a.units||[]).join(',');
+      (groups[k]=groups[k]||[]).push(a)});
+  Object.values(groups).forEach(g=>plans.push({key:'v'+g[0].id,id:null,subject:ASMT.subject,
+    month:'',unit_name:'',area:'',element:g[0].element||'',method:'',
+    criteria_high:'',criteria_mid:'',criteria_low:'',sort_order:900+g[0].id,
+    standard_ids:g.map(a=>a.id),virtual:true}));
+  return plans.sort((a,b)=>planMonthNum(a.month)-planMonthNum(b.month)
+    ||a.sort_order-b.sort_order||String(a.key).localeCompare(String(b.key)));
+}
+function planEditOf(card){
+  const P=ASMT.plan;
+  if(!P.edits[card.key]){
+    const stds=card.standard_ids.map(id=>(ASMT.list||[]).find(a=>a.id===id)).filter(Boolean)
+      .map(a=>({id:a.id,code:normCode(a.standard_code),text:a.standard||'',units:[...(a.units||[])]}));
+    P.edits[card.key]={...card,standards:stds.length?stds:[{id:null,code:'',text:'',units:[]}]};
+  }
+  return P.edits[card.key];
+}
+function planSec(inp){
+  const P=ASMT.plan,cards=planCards();
+  const cardHtml=card=>{
+    const open=P.openKey===card.key,e=open?planEditOf(card):null;
+    const stdSummary=card.standard_ids.map(id=>(ASMT.list||[]).find(a=>a.id===id)).filter(Boolean)
+      .map(a=>`${a.standard_code?normCode(a.standard_code)+' ':''}${a.standard}`).join(' / ');
+    const head=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+      <b>${card.month?h(card.month)+' · ':''}${h(card.unit_name||card.element||'새 평가')}${card.virtual?' <span class="muted">(계획으로 정리 안 됨)</span>':''}</b>
+      <span style="display:flex;flex-wrap:wrap;gap:6px">
+        <button type="button" class="ghost" data-plan-move="${card.key}:-1" aria-label="위로">↑</button>
+        <button type="button" class="ghost" data-plan-move="${card.key}:1" aria-label="아래로">↓</button>
+        <button type="button" data-plan-open="${card.key}">${open?'접기':'편집'}</button>
+        ${card.id?`<button type="button" class="ghost" data-plan-del="${card.key}">${P.armDel===card.key?'정말 지울까요? 한 번 더 누르기':'계획 삭제'}</button>`:''}
+      </span></div>
+      ${card.area?`<div class="muted">평가 영역: ${h(card.area)}</div>`:''}
+      ${card.element&&card.unit_name?`<div class="muted">평가 요소: ${h(card.element)}</div>`:''}
+      ${stdSummary?`<div style="line-height:1.45">${h(stdSummary)}</div>`:''}`;
+    if(!open)return `<div style="border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--paper);display:grid;gap:6px">${head}</div>`;
+    const fields=PLAN_FIELDS.map(([k,label,kind,max])=>`<span><label>${label}</label>${
+      kind==='textarea'
+        ?`<textarea data-plan-f="${card.key}:${k}" rows="2" maxlength="${max}" style="${inp}">${h(e[k])}</textarea>`
+        :`<input data-plan-f="${card.key}:${k}" maxlength="${max}" value="${h(e[k])}" style="${inp}">`}</span>`).join('');
+    const stdRows=e.standards.map((st,j)=>`<div style="display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:8px">
+      <span><label>성취기준 코드 (선택)</label><input data-plan-s="${card.key}:${j}:code" maxlength="30" value="${h(st.code)}" style="${inp}"></span>
+      <span><label>성취기준 문장</label><textarea data-plan-s="${card.key}:${j}:text" rows="2" maxlength="500" style="${inp}">${h(st.text)}</textarea></span>
+      ${e.standards.length>1?`<span><button type="button" class="ghost" data-plan-std-del="${card.key}:${j}">이 성취기준 빼기</button></span>`:''}
+    </div>`).join('');
+    const unitPills=e.subject==='수학'?`<details ${e.standards.some(s=>s.units.length)?'':'open'}>
+      <summary style="cursor:pointer;font-weight:700">연결할 단원 고르기 <span class="muted">(이 평가의 모든 성취기준에 적용)</span></summary>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${SEMS.map(x=>`<button type="button" class="${x.id===ASMT.sem?'':'ghost'}" data-plan-sem="${x.id}">${x.t}</button>`).join(' ')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${UNITS.filter(u=>(u.sem||'5-1')===ASMT.sem).map(u=>{
+        const on=e.standards[0]&&e.standards[0].units.includes(u.id);
+        return `<button type="button" data-plan-unit="${card.key}:${u.id}" aria-pressed="${on}" style="border-radius:999px;padding:6px 12px;min-height:40px;border:2px solid ${on?'var(--blue)':'var(--line)'};background:${on?'var(--lv)':'var(--paper)'};color:var(--ink);font-weight:${on?'700':'500'}">${on?'✓ ':''}${h(u.no)} ${h(u.t)}</button>`}).join(' ')}</div></details>`:'';
+    return `<div style="border:2px solid var(--blue);border-radius:18px;padding:12px 14px;background:var(--paper);display:grid;gap:8px">${head}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">${fields}</div>
+      ${stdRows}
+      <span><button type="button" class="ghost" data-plan-std-add="${card.key}">성취기준 추가</button></span>
+      ${unitPills}
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" data-plan-save="${card.key}" ${P.busy?'disabled':''}>${P.busy?'저장하는 중…':'계획 저장'}</button>
+        <button type="button" class="ghost" data-plan-cancel="${card.key}">편집 취소</button>
+      </div></div>`;
+  };
+  return `<section class="card"><h2>${h(ASMT.subject)} 수행평가 계획</h2>
+  <p class="muted">여기서 정한 계획이 원본이에요. 시기순으로 보이고, 나중에 이 계획을 hwpx 파일로 내려받을 수 있게 됩니다. PDF로 가져온 성취기준도 계획 카드로 정리할 수 있어요.</p>
+  <div class="err" role="alert">${h(P.err)}</div>
+  ${P.msg?`<div style="color:var(--ok);font-size:14px" aria-live="polite">${h(P.msg)}</div>`:''}
+  <div style="display:grid;gap:12px">${cards.length?cards.map(cardHtml).join(''):'<div class="empty">아직 계획이 없어요. 아래에서 첫 평가를 추가해 보세요.</div>'}</div>
+  <div style="margin-top:12px"><button type="button" id="as-plan-add">평가 추가</button></div>
+  </section>`;
+}
+function bindPlan(){
+  const P=ASMT.plan;
+  const add=document.getElementById('as-plan-add');
+  if(add)add.onclick=()=>{const key='new'+Date.now();
+    P.edits[key]={key,id:null,subject:ASMT.subject,month:'',unit_name:'',area:'',element:'',
+      method:'',criteria_high:'',criteria_mid:'',criteria_low:'',sort_order:planCards().length+1,
+      standard_ids:[],virtual:false,standards:[{id:null,code:'',text:'',units:[]}]};
+    P.openKey=key;view()};
+  document.querySelectorAll('[data-plan-open]').forEach(b=>b.onclick=()=>{
+    const key=b.dataset.planOpen;
+    if(P.openKey===key){P.openKey=null;delete P.edits[key]}
+    else{const card=planCards().find(c=>c.key===key);if(card)planEditOf(card);P.openKey=key}
+    view()});
+  document.querySelectorAll('[data-plan-cancel]').forEach(b=>b.onclick=()=>{
+    delete P.edits[b.dataset.planCancel];P.openKey=null;view()});
+  document.querySelectorAll('[data-plan-f]').forEach(el=>{el.oninput=()=>{
+    const [key,k]=el.dataset.planF.split(':');const e=P.edits[key];if(e)e[k]=el.value}});
+  document.querySelectorAll('[data-plan-s]').forEach(el=>{el.oninput=el.onchange=ev=>{
+    const [key,j,k]=el.dataset.planS.split(':');const st=P.edits[key]&&P.edits[key].standards[+j];if(!st)return;
+    st[k]=k==='code'&&ev.type==='change'?normCode(el.value):el.value;
+    if(k==='code'&&ev.type==='change')el.value=st[k]}});
+  document.querySelectorAll('[data-plan-std-add]').forEach(b=>b.onclick=()=>{
+    const e=P.edits[b.dataset.planStdAdd];if(!e)return;
+    e.standards.push({id:null,code:'',text:'',units:e.standards[0]?[...e.standards[0].units]:[]});view()});
+  document.querySelectorAll('[data-plan-std-del]').forEach(b=>b.onclick=()=>{
+    const [key,j]=b.dataset.planStdDel.split(':');const e=P.edits[key];if(!e)return;
+    e.standards.splice(+j,1);view()});
+  document.querySelectorAll('[data-plan-sem]').forEach(b=>b.onclick=()=>{ASMT.sem=b.dataset.planSem;view()});
+  document.querySelectorAll('[data-plan-unit]').forEach(b=>b.onclick=()=>{
+    const [key,id]=b.dataset.planUnit.split(':');const e=P.edits[key];if(!e)return;
+    e.standards.forEach(st=>{st.units=st.units.includes(id)?st.units.filter(x=>x!==id):[...st.units,id]});view()});
+  document.querySelectorAll('[data-plan-move]').forEach(b=>b.onclick=async()=>{
+    const [key,dir]=b.dataset.planMove.split(':');const cards=planCards();
+    const i=cards.findIndex(c=>c.key===key),j=i+ +dir;
+    if(i<0||j<0||j>=cards.length)return;
+    const a=cards[i],c=cards[j];
+    if(!a.id||!c.id){P.err='계획으로 저장한 뒤 순서를 바꿀 수 있어요.';view();return}
+    P.busy=true;P.err='';view();
+    try{
+      for(const [card,order] of [[a,j+1],[c,i+1]]){
+        const e=planEditOf(card);
+        await call('cv_assessment_plan_save',{p_class:A.cls,p_pw:A.pw,p_id:card.id,
+          p_plan:{subject:e.subject,month:e.month,unit_name:e.unit_name,area:e.area,
+            element:e.element,method:e.method,criteria_high:e.criteria_high,
+            criteria_mid:e.criteria_mid,criteria_low:e.criteria_low,sort_order:order},
+          p_standards:e.standards.filter(s=>s.text.trim()).map(s=>({id:s.id,code:normCode(s.code),text:s.text.trim(),units:e.subject==='수학'?s.units:[]}))});
+      }
+      P.msg='순서를 바꿨어요.';ASMT.list=null;
+    }catch(err){P.err=/cv_assessment_plan/.test(err.message)?'계획 편집은 마이그레이션 0019 적용 뒤 사용할 수 있어요.':asmtErr(err)}
+    P.busy=false;view();if(ASMT.list===null)asmtLoad()});
+  document.querySelectorAll('[data-plan-del]').forEach(b=>b.onclick=async()=>{
+    const key=b.dataset.planDel,card=planCards().find(c=>c.key===key);if(!card||!card.id)return;
+    if(P.armDel!==key){P.armDel=key;view();return}
+    P.armDel=null;P.busy=true;view();
+    try{await call('cv_assessment_plan_delete',{p_class:A.cls,p_pw:A.pw,p_id:card.id});
+      delete P.edits[key];if(P.openKey===key)P.openKey=null;
+      P.msg='계획을 지웠어요. 성취기준과 학생 기록은 남아 있어요.';ASMT.list=null}
+    catch(err){P.err=asmtErr(err)}
+    P.busy=false;view();if(ASMT.list===null)asmtLoad()});
+  document.querySelectorAll('[data-plan-save]').forEach(b=>b.onclick=async()=>{
+    const key=b.dataset.planSave,e=P.edits[key];if(!e)return;
+    const stds=e.standards.filter(s=>s.text.trim());
+    if(!stds.length){P.err='성취기준 문장을 하나 이상 넣어 주세요.';view();return}
+    if(e.subject==='수학'&&stds.some(s=>!s.units.length)){P.err='연결할 단원을 골라 주세요.';view();return}
+    P.busy=true;P.err='';P.msg='';view();
+    try{
+      await call('cv_assessment_plan_save',{p_class:A.cls,p_pw:A.pw,p_id:e.id,
+        p_plan:{subject:e.subject,month:e.month.trim(),unit_name:e.unit_name.trim(),
+          area:e.area.trim(),element:e.element.trim(),method:e.method.trim(),
+          criteria_high:e.criteria_high.trim(),criteria_mid:e.criteria_mid.trim(),
+          criteria_low:e.criteria_low.trim(),sort_order:e.sort_order||0},
+        p_standards:stds.map(s=>({id:s.id,code:normCode(s.code),text:s.text.trim(),
+          units:e.subject==='수학'?s.units:[]}))});
+      delete P.edits[key];P.openKey=null;P.msg='계획을 저장했어요.';ASMT.list=null;
+    }catch(err){P.err=/cv_assessment_plan|bad assessment plan/.test(err.message)
+      ?'계획 저장이 안 됐어요. 입력 길이와 마이그레이션 0019 적용을 확인해 주세요.':asmtErr(err)}
+    P.busy=false;view();if(ASMT.list===null)asmtLoad()});
 }
 
 /* 수행평가계획 PDF: 글자는 브라우저에서 pdf.js로 뽑고, 파일은 서버에 저장하지 않는다.
@@ -1558,13 +1732,13 @@ function bindResults(){
 }
 
 function bindAssess(){
-  bindPdf();bindResults();
+  bindPlan();bindPdf();bindResults();
   document.querySelectorAll('[data-asmt-subject]').forEach(b=>b.onclick=()=>{
     ASMT.subject=b.dataset.asmtSubject;
     if(!ASMT.f.id)ASMT.f={id:null,subject:ASMT.subject,code:'',standard:'',element:'',units:[]};
     const std=resStd();
     if(std&&(std.subject||'수학')!==ASMT.subject){ASMT.res.stdId=null;ASMT.res.edits={};ASMT.res.saved={};ASMT.res.checks={};ASMT.res.chkEdits={}}
-    ASMT.msg='';ASMT.err='';view()});
+    ASMT.msg='';ASMT.err='';ASMT.plan.openKey=null;ASMT.plan.edits={};ASMT.plan.msg='';view()});
   const $=id=>document.getElementById(id),f=ASMT.f;
   const keep=()=>{f.subject=$('as-subject').value;f.code=$('as-code').value;f.standard=$('as-standard').value;f.element=$('as-element').value};
   ['as-code','as-standard','as-element'].forEach(id=>$(id).oninput=keep);
