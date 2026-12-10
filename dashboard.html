@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p21">
-<link rel="stylesheet" href="css/theme.css?v=20261210p21">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p22">
+<link rel="stylesheet" href="css/theme.css?v=20261210p22">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -23,13 +23,13 @@
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p21"></script>
-<script src="js/lib/dg.js?v=20261210p21"></script><script src="js/lib/dg2.js?v=20261210p21"></script><script src="js/content/c1.js?v=20261210p21"></script><script src="js/content/c2.js?v=20261210p21"></script><script src="js/content/c3.js?v=20261210p21"></script><script src="js/content/c4.js?v=20261210p21"></script><script src="js/content/c5.js?v=20261210p21"></script><script src="js/content/c6.js?v=20261210p21"></script><script src="js/content/c7.js?v=20261210p21"></script><script src="js/content/c8.js?v=20261210p21"></script><script src="js/content/c9.js?v=20261210p21"></script><script src="js/content/c10.js?v=20261210p21"></script><script src="js/content/c11.js?v=20261210p21"></script><script src="js/content/c12.js?v=20261210p21"></script><script src="js/content/c13.js?v=20261210p21"></script><script src="js/content/c14.js?v=20261210p21"></script><script src="js/content/c15.js?v=20261210p21"></script><script src="js/content/c16.js?v=20261210p21"></script><script src="js/content/c17.js?v=20261210p21"></script><script src="js/content/c18.js?v=20261210p21"></script><script src="js/content/c19.js?v=20261210p21"></script><script src="js/content/c20.js?v=20261210p21"></script><script src="js/content/c21.js?v=20261210p21"></script><script src="js/content/c22.js?v=20261210p21"></script>
-<script src="js/content/c23.js?v=20261210p21"></script>
-<script src="js/content/c24.js?v=20261210p21"></script>
-<script src="js/content/c25.js?v=20261210p21"></script>
-<script src="js/content/c26.js?v=20261210p21"></script>
-<script src="js/content/c27.js?v=20261210p21"></script>
+<script src="js/lib/config.js?v=20261210p22"></script>
+<script src="js/lib/dg.js?v=20261210p22"></script><script src="js/lib/dg2.js?v=20261210p22"></script><script src="js/content/c1.js?v=20261210p22"></script><script src="js/content/c2.js?v=20261210p22"></script><script src="js/content/c3.js?v=20261210p22"></script><script src="js/content/c4.js?v=20261210p22"></script><script src="js/content/c5.js?v=20261210p22"></script><script src="js/content/c6.js?v=20261210p22"></script><script src="js/content/c7.js?v=20261210p22"></script><script src="js/content/c8.js?v=20261210p22"></script><script src="js/content/c9.js?v=20261210p22"></script><script src="js/content/c10.js?v=20261210p22"></script><script src="js/content/c11.js?v=20261210p22"></script><script src="js/content/c12.js?v=20261210p22"></script><script src="js/content/c13.js?v=20261210p22"></script><script src="js/content/c14.js?v=20261210p22"></script><script src="js/content/c15.js?v=20261210p22"></script><script src="js/content/c16.js?v=20261210p22"></script><script src="js/content/c17.js?v=20261210p22"></script><script src="js/content/c18.js?v=20261210p22"></script><script src="js/content/c19.js?v=20261210p22"></script><script src="js/content/c20.js?v=20261210p22"></script><script src="js/content/c21.js?v=20261210p22"></script><script src="js/content/c22.js?v=20261210p22"></script>
+<script src="js/content/c23.js?v=20261210p22"></script>
+<script src="js/content/c24.js?v=20261210p22"></script>
+<script src="js/content/c25.js?v=20261210p22"></script>
+<script src="js/content/c26.js?v=20261210p22"></script>
+<script src="js/content/c27.js?v=20261210p22"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -200,7 +200,7 @@ function assessSec(){
   const unitBtns=UNITS.filter(u=>(u.sem||'5-1')===ASMT.sem).map(u=>{const on=sel.has(u.id);
     return `<button type="button" data-asmt-unit="${u.id}" aria-pressed="${on}" style="border-radius:999px;padding:8px 14px;min-height:44px;border:2px solid ${on?'var(--blue)':'var(--line)'};background:${on?'var(--lv)':'var(--paper)'};color:var(--ink);font-weight:${on?'700':'500'};box-shadow:0 3px 0 ${on?'var(--lvsh)':'var(--line)'}">${on?'✓ ':''}${h(u.no)} ${h(u.t)} <span class="muted">${byUnit(u.id).length}차시</span></button>`}).join(' ');
   const list=(ASMT.list||[]).filter(a=>(a.subject||'수학')===ASMT.subject).map(a=>`<div style="border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:6px;min-width:0">
-    <div><span class="tag" style="background:var(--penbg);color:var(--pen);border:0;padding:2px 9px">${h(a.subject)}</span>${a.standard_code?` <b>${h(a.standard_code)}</b>`:''}</div>
+    <div><span class="tag" style="background:var(--penbg);color:var(--pen);border:0;padding:2px 9px">${h(a.subject)}</span>${a.standard_code?` <b>${h(normCode(a.standard_code))}</b>`:''}</div>
     <div style="font-weight:700;line-height:1.45">${h(a.standard)}</div>
     ${a.element?`<div class="muted" style="white-space:pre-wrap;line-height:1.45">평가요소: ${h(a.element)}</div>`:''}
     ${(a.subject||'수학')==='수학'?`<div style="display:flex;flex-wrap:wrap;gap:5px">${(a.units||[]).map(id=>`<span class="tag blue" style="margin:0;padding:2px 9px">${h(unitName(id))}</span>`).join('')||'<span class="muted">연결된 단원이 없어요</span>'}</div>`:''}
@@ -245,6 +245,8 @@ function normSubject(s){
   const hit=ASMT_SUBJECTS.find(x=>raw===x||raw.startsWith(x));
   return hit||String(s).trim().slice(0,20);
 }
+/* 성취기준 코드 표기 통일: "6 수 01-09"·"[6수01-09]" → "6수01-09". 표시와 저장 모두 이 값을 쓴다. */
+function normCode(s){return String(s||'').replace(/[\s\[\]]+/g,'')}
 const pdfSubjectCounts=rows=>{const c={};(rows||[]).forEach(r=>{const s=normSubject(r.subject)||'과목 없음';c[s]=(c[s]||0)+1});return c};
 let pdfJsPromise=null;
 function loadPdfJs(){
@@ -262,6 +264,24 @@ function loadPdfJs(){
    [열이름] 표시를 붙여 재구성한다. 열 이름·경계 규칙은 PDF_COLS와 pdfHeaderCols에서 바꾼다. */
 const PDF_COLS=['시기','성취기준','단원명','평가 영역','평가 요소','수업·평가 방법','평가 기준'];
 const pdfNorm=s=>String(s||'').replace(/[\s·ㆍ･‧․・]/g,'');
+/* 한 줄 글자 조각들을 글자 단위 x좌표로 합친다. 조각이 겹치는 경우
+   (예: "등을" 조각 안에 ")" 조각이 끼어 있는 경우) 조각 시작 순서로 이으면
+   "등을)"가 되지만, 글자 중심 순서로 이으면 원문 "등)을"이 된다. */
+function pdfMergeItems(items){
+  const chars=[];
+  for(const it of items||[]){
+    const str=[...String(it.str||'')];if(!str.length)continue;
+    const cw=(it.w||0)/str.length;
+    str.forEach((ch,k)=>chars.push({ch,x:it.x+cw*(k+0.5),left:it.x+cw*k,right:it.x+cw*(k+1)}));
+  }
+  chars.sort((a,b)=>a.x-b.x||a.left-b.left);
+  let out='',prev=null;
+  for(const c of chars){
+    if(prev&&c.left-prev.right>3&&out&&!out.endsWith(' '))out+=' ';
+    out+=c.ch;prev=c;
+  }
+  return out.trim();
+}
 function pdfLines(items){
   const its=(items||[]).filter(i=>i&&String(i.str||'').trim()).map(i=>({
     str:String(i.str),x:i.transform?i.transform[4]:0,y:i.transform?i.transform[5]:0,
@@ -272,7 +292,7 @@ function pdfLines(items){
     const line=lines.find(l=>Math.abs(l.y-it.y)<=Math.max(3,it.h*0.5));
     if(line){line.items.push(it)}else lines.push({y:it.y,items:[it]});
   }
-  lines.forEach(l=>{l.items.sort((a,b)=>a.x-b.x);l.text=l.items.map(i=>i.str).join(' ')});
+  lines.forEach(l=>{l.items.sort((a,b)=>a.x-b.x);l.text=pdfMergeItems(l.items)});
   return lines;
 }
 /* 헤더 줄에서 열 이름 위치를 찾아 경계(가운데 x)를 돌려준다. 헤더가 아니면 null. */
@@ -299,71 +319,109 @@ const pdfSubjectTitle=text=>{
   const m=String(text||'').replace(/\s+/g,'').match(/([가-힣]+)과교수학습및평가운영계획/);
   return m?normSubject(m[1]+'과'):'';
 };
+/* 열 경계 다듬기: 헤더 글자 중간값은 실제 표 경계와 어긋나(단원명|평가 영역 등)
+   칸 끝 한 글자가 이웃 열로 밀린다. 표 본문에서 글자가 전혀 걸치지 않는 빈 구간을
+   찾아 그 가운데를 경계로 삼는다. 빈 구간 양쪽에 글자 시작/끝이 몰릴수록 점수가 높다. */
+function pdfRefineCols(cols,items){
+  const out=cols.map(c=>({...c}));
+  if(!items||items.length<20)return out;
+  const starts=[...new Set(items.map(i=>Math.round(i.x*10)/10))].sort((a,b)=>a-b);
+  const ends=[...new Set(items.map(i=>Math.round((i.x+i.w)*10)/10))].sort((a,b)=>a-b);
+  const startCount=v=>items.reduce((n,i)=>n+(Math.abs(i.x-v)<=2?1:0),0);
+  const endCount=v=>items.reduce((n,i)=>n+(Math.abs(i.x+i.w-v)<=2?1:0),0);
+  for(let i=1;i<out.length;i++){
+    const prov=out[i].left;let best=null;
+    for(const a of ends){
+      if(Math.abs(a-prov)>42)continue;
+      for(const b of starts){
+        if(b-a<2||b-a>20)continue;
+        const center=(a+b)/2;
+        if(Math.abs(center-prov)>35)continue;
+        const cross=items.reduce((n,it)=>n+(it.x<center&&center<it.x+it.w?1:0),0);
+        if(cross>2)continue;
+        const score=startCount(b)+endCount(a)-Math.abs(center-prov)/4-cross*8;
+        if(!best||score>best.score)best={score,center};
+      }
+    }
+    if(best&&best.score>0&&best.center>out[i-1].left+8){
+      out[i].left=best.center;out[i-1].right=best.center;
+    }
+  }
+  return out;
+}
 /* 한 페이지 글자 조각들을 열 표시가 붙은 줄들로 바꾼다. state.cols는 페이지 넘어 이어진다. */
 function pdfPageText(items,state){
   const out=[];
-  /* 검증용 원문은 열 표시 없이 따로 모은다: 읽기 순서 줄과 열별 글자. */
-  if(!state.verify)state.verify={lines:[],cols:{},colsStart:{}};
-  for(const line of pdfLines(items)){
+  /* 검증용 원문은 열별로 따로 모은다. 칸 대조는 같은 열 안에서만 해야
+     옆 칸 글자가 섞인 제안이 나오지 않는다. */
+  if(!state.verify)state.verify={cols:{}};
+  const lines=pdfLines(items);
+  const headers=lines.map(l=>pdfHeaderCols(l));
+  lines.forEach((line,idx)=>{
     const subj=pdfSubjectTitle(line.text);
-    if(subj){state.cols=null;out.push(`## 과목: ${subj}`);out.push(line.text);state.verify.lines.push(line.text);continue}
-    const cols=pdfHeaderCols(line);
-    if(cols){state.cols=cols;state.verify.lines.push(line.text);continue}
+    if(subj){state.cols=null;out.push(`## 과목: ${subj}`);out.push(line.text);return}
+    if(headers[idx]){
+      /* 경계 다듬기는 이 표 구간(다음 과목 제목·헤더 전까지)의 본문 글자로 한다. */
+      const seg=[];
+      for(let j=idx+1;j<lines.length;j++){
+        if(headers[j]||pdfSubjectTitle(lines[j].text))break;
+        seg.push(...lines[j].items);
+      }
+      state.cols=pdfRefineCols(headers[idx],seg);
+      return;
+    }
     if(state.cols){
-      const cells=state.cols.map(c=>({col:c.col,parts:[]}));
+      const cells=state.cols.map(c=>({col:c.col,items:[]}));
       for(const it of line.items){
         const cx=it.x+it.w/2;
         const cell=cells[state.cols.findIndex(c=>cx>=c.left&&cx<c.right)]||cells[cells.length-1];
-        cell.parts.push(it.str);
+        cell.items.push(it);
       }
-      const tagged=cells.filter(c=>c.parts.length).map(c=>`[${c.col}] ${c.parts.join(' ')}`).join(' ');
+      const tagged=cells.filter(c=>c.items.length)
+        .map(c=>`[${c.col}] ${pdfMergeItems(c.items)}`).join(' ');
       if(tagged)out.push(tagged);
-      state.verify.lines.push(cells.filter(c=>c.parts.length).map(c=>c.parts.join(' ')).join(' '));
-      for(const c of cells)if(c.parts.length){
-        (state.verify.cols[c.col]=state.verify.cols[c.col]||[]).push(c.parts.join(' '));
+      for(const c of cells)if(c.items.length){
+        (state.verify.cols[c.col]=state.verify.cols[c.col]||[]).push(pdfMergeItems(c.items));
       }
-      /* 시작 위치 기준 열 코퍼스: 칸 글자가 경계를 살짝 넘어도(단원명 마지막 글자 등) 이어진다. */
-      state.cols.forEach((c,i)=>{
-        const next=state.cols[i+1];
-        const parts=line.items.filter(it=>it.x>=c.x-20&&(!next||it.x<next.x-5)).map(it=>it.str);
-        if(parts.length)(state.verify.colsStart[c.col]=state.verify.colsStart[c.col]||[]).push(parts.join(' '));
-      });
-    }else{out.push(line.text);state.verify.lines.push(line.text)}
-  }
+    }else out.push(line.text);
+  });
   return out.join('\n');
 }
 async function pdfText(file){
   const lib=await loadPdfJs();
   const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;
-  const state={cols:null,verify:{lines:[],cols:{},colsStart:{}}};let text='',raw='';
+  const state={cols:null,verify:{cols:{}}};let text='';
   for(let n=1;n<=doc.numPages;n++){
     const tc=await (await doc.getPage(n)).getTextContent();
-    raw+=tc.items.map(i=>i.str).join(' ')+'\n';
     if(text.length<PDF_MAX_CHARS)text+=pdfPageText(tc.items,state)+'\n';
   }
-  /* 검증 코퍼스: 원본 순서, 읽기 순서, 열별 순서. 칸 값이 줄바꿈으로 끊겨도
-     열별 코퍼스에서는 이어지므로 부분 문자열로 찾을 수 있다. 열 표시는 넣지 않는다. */
-  const corpora=[raw,state.verify.lines.join('\n'),
-    ...Object.values(state.verify.cols).map(parts=>parts.join('\n')),
-    ...Object.values(state.verify.colsStart).map(parts=>parts.join('\n'))]
-    .filter(s=>s&&s.trim()).map(s=>s.slice(0,200000));
+  /* 검증 코퍼스는 열 이름별로 보관한다. 칸 값이 줄바꿈으로 끊겨도 같은 열
+     코퍼스에서는 이어지므로 부분 문자열로 찾을 수 있다. 열 표시는 넣지 않는다. */
+  const corpora={};
+  for(const [col,parts] of Object.entries(state.verify.cols))
+    corpora[col]=parts.join('\n').slice(0,200000);
   return{text:text.slice(0,PDF_MAX_CHARS).trim(),corpora};
 }
 /* 원문 대조 검증: 공백 모두 제거 + 가운뎃점 통일 후 부분 문자열인지 본다.
    없으면 원문에서 가장 비슷한 구간을 제안한다. 비교 규칙은 normCmp에서 바꾼다. */
 const normCmp=s=>String(s||'').replace(/[·ㆍ･‧․・]/g,'·').replace(/[\s\[\]]+/g,'');
-function pdfCorpusIndex(){
+function pdfCorpusIndex(col){
   const P=ASMT.pdf;
-  if(P.corpusIndex||!P.corpora)return P.corpusIndex||[];
-  P.corpusIndex=P.corpora.map(raw=>{
-    let norm='';const map=[];
-    [...raw].forEach((ch,i)=>{const c=normCmp(ch);if(c){norm+=c;map.push(i)}});
-    return{raw,norm,map};
-  });
-  return P.corpusIndex;
+  if(!P.corpora)return[];
+  if(!P.corpusIndex){
+    P.corpusIndex={};
+    for(const [name,raw] of Object.entries(P.corpora)){
+      let norm='';const map=[];
+      [...raw].forEach((ch,i)=>{const c=normCmp(ch);if(c){norm+=c;map.push(i)}});
+      P.corpusIndex[name]={raw,norm,map};
+    }
+  }
+  /* 칸 대조는 같은 열 코퍼스 안에서만 한다. 열을 모르면 전체를 본다. */
+  if(col)return P.corpusIndex[col]?[P.corpusIndex[col]]:[];
+  return Object.values(P.corpusIndex);
 }
-function pdfSuggest(nv){
-  const indexes=pdfCorpusIndex();if(!indexes.length||!nv)return'';
+function pdfSuggest(nv,col){
+  const indexes=pdfCorpusIndex(col);if(!indexes.length||!nv)return'';
   /* 코퍼스마다 가장 긴 앞부분/뒷부분 일치를 찾고, 둘이 가까운 구간을 후보로 삼는다.
      제안은 그 구간만 짧게 잘라 열 표시·이웃 칸 문구가 섞이지 않게 한다. */
   let best=null;
@@ -398,15 +456,16 @@ function pdfSuggest(nv){
   const {idx,from,to}=best;
   const oFrom=idx.map[from]??0;
   const oTo=(idx.map[Math.min(idx.norm.length-1,to-1)]??oFrom)+1;
-  return idx.raw.slice(oFrom,oTo).replace(/\s+/g,' ').trim();
+  /* 제안 구간 끝의 다음 단원 번호와, 줄바꿈으로 생긴 한 글자 토막 공백을 정리한다. */
+  return idx.raw.slice(oFrom,oTo).replace(/\s+/g,' ').trim().replace(/\s+\d+\.$/,'');
 }
 /* 값이 어느 코퍼스에든 있으면 '', 없으면 제안 구간(없으면 null)을 돌려준다. */
 /* 칸 경계에서 글자 한두 개가 이웃 열로 밀리거나 기호가 끼어도, 원문 구간과
    92% 이상 같은 순서로 겹치면 맞는 값으로 본다. 바꾼 글자는 이 기준에 걸리지 않는다. */
-function pdfFuzzyPass(nv){
+function pdfFuzzyPass(nv,col){
   if(nv.length<8)return false;
   const anchors=[nv.slice(0,4),nv.slice(Math.floor(nv.length/2),Math.floor(nv.length/2)+4)];
-  for(const idx of pdfCorpusIndex()){
+  for(const idx of pdfCorpusIndex(col)){
     for(const anchor of anchors){
       let at=idx.norm.indexOf(anchor),tries=0;
       while(at>=0&&tries<30){
@@ -433,14 +492,16 @@ function pdfFuzzyPass(nv){
   }
   return false;
 }
-function pdfVerify(value){
+function pdfVerify(value,col){
   const nv=normCmp(value);if(!nv||!ASMT.pdf.corpora)return'';
-  if(pdfCorpusIndex().some(idx=>idx.norm.includes(nv)))return'';
-  if(pdfFuzzyPass(nv))return'';
-  return pdfSuggest(nv)||null;
+  const indexes=pdfCorpusIndex(col);
+  if(!indexes.length)return'';
+  if(indexes.some(idx=>idx.norm.includes(nv)))return'';
+  if(pdfFuzzyPass(nv,col))return'';
+  return pdfSuggest(nv,col)||null;
 }
-const pdfWarnHtml=(value,fixAttr)=>{
-  const sug=pdfVerify(value);
+const pdfWarnHtml=(value,fixAttr,col)=>{
+  const sug=pdfVerify(value,col);
   if(sug==='')return'';
   return `<div style="color:var(--pen);font-size:13px;line-height:1.5">⚠ 원문과 다름${sug?` — 원문 제안: “${h(sug)}” <button type="button" class="ghost" ${fixAttr} style="min-height:36px;padding:4px 10px">제안으로 바꾸기</button>`:''}</div>`;
 };
@@ -466,8 +527,8 @@ async function pdfParse(file){
     /* 평가 1건 = 카드 1장. 옛 평평한 행이 와도 성취기준 1개짜리 평가로 바꿔 받는다. */
     P.rows=(data.rows||[]).map(row=>{const subject=normSubject(row.subject)||ASMT.subject;
       const standards=Array.isArray(row.standards)&&row.standards.length
-        ?row.standards.map(st=>({code:st.code||'',text:st.text||''}))
-        :[{code:row.standard_code||'',text:row.standard||''}];
+        ?row.standards.map(st=>({code:normCode(st.code),text:st.text||''}))
+        :[{code:normCode(row.standard_code),text:row.standard||''}];
       const unitName=row.unit_name||'';
       return{sel:true,subject,month:row.month||'',unitName,area:row.area||'',
         element:row.element||'',standards,
@@ -496,7 +557,7 @@ function pdfSec(inp){
     const stdRows=row.standards.map((st,j)=>`<div style="display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:8px">
       <span><label>성취기준 코드 (선택)</label><input data-pdf-s="${i}:${j}:code" maxlength="30" value="${h(st.code)}" style="${inp}"></span>
       <span><label>성취기준 문장</label><textarea data-pdf-s="${i}:${j}:text" rows="2" maxlength="500" style="${inp}">${h(st.text)}</textarea></span>
-      ${pdfWarnHtml(st.text,`data-pdf-fix="${i}:std:${j}"`)}
+      ${pdfWarnHtml(st.text,`data-pdf-fix="${i}:std:${j}"`,"성취기준")}
     </div>`).join('');
     return `<div style="border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--paper);display:grid;gap:8px">
     <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-pdf-sel="${i}" ${row.sel?'checked':''} style="width:20px;height:20px"> 이 평가 저장하기
@@ -505,10 +566,11 @@ function pdfSec(inp){
       <span><label>과목</label><select data-pdf-f="${i}:subject" style="${inp}">${subjOpts}</select></span>
       <span><label>시기</label><input data-pdf-f="${i}:month" maxlength="20" value="${h(row.month)}" style="${inp}"></span>
       <span><label>평가 영역</label><input data-pdf-f="${i}:area" maxlength="100" value="${h(row.area)}" style="${inp}"></span></div>
+    ${pdfWarnHtml(row.area,`data-pdf-fix="${i}:area"`,"평가 영역")}
     <span><label>단원명</label><input data-pdf-f="${i}:unitName" maxlength="100" value="${h(row.unitName)}" style="${inp}"></span>
-    ${pdfWarnHtml(row.unitName,`data-pdf-fix="${i}:unitName"`)}
+    ${pdfWarnHtml(row.unitName,`data-pdf-fix="${i}:unitName"`,"단원명")}
     <span><label>평가요소</label><textarea data-pdf-f="${i}:element" rows="2" maxlength="500" style="${inp}">${h(row.element)}</textarea></span>
-    ${pdfWarnHtml(row.element,`data-pdf-fix="${i}:element"`)}
+    ${pdfWarnHtml(row.element,`data-pdf-fix="${i}:element"`,"평가 요소")}
     ${stdRows}
     ${row.subject==='수학'?`<details ${row.units.length?'':'open'}><summary style="cursor:pointer;font-weight:700">연결할 단원 고르기 <span class="muted">(고른 단원 ${row.units.length}개${row.units.length?': '+row.units.map(id=>h(unitName(id))).join(', '):''})</span></summary>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${SEMS.map(x=>`<button type="button" class="${x.id===ASMT.sem?'':'ghost'}" data-pdf-sem="${x.id}">${x.t}</button>`).join(' ')}</div>
@@ -546,13 +608,15 @@ function bindPdf(){
     const [i,k]=el.dataset.pdfF.split(':');const row=P.rows&&P.rows[+i];if(!row)return;
     row[k]=k==='subject'?normSubject(el.value):el.value;
     if(k==='subject'){if(row.subject==='수학'&&!row.units.length)row.units=guessUnits(row.unitName);view()}}});
-  document.querySelectorAll('[data-pdf-s]').forEach(el=>{el.oninput=el.onchange=()=>{
+  document.querySelectorAll('[data-pdf-s]').forEach(el=>{el.oninput=el.onchange=ev=>{
     const [i,j,k]=el.dataset.pdfS.split(':');const st=P.rows&&P.rows[+i]&&P.rows[+i].standards[+j];if(!st)return;
-    st[k]=el.value}});
+    st[k]=k==='code'&&ev.type==='change'?normCode(el.value):el.value;
+    if(k==='code'&&ev.type==='change')el.value=st[k]}});
   document.querySelectorAll('[data-pdf-fix]').forEach(b=>b.onclick=()=>{
     const [i,k,j]=b.dataset.pdfFix.split(':');const row=P.rows&&P.rows[+i];if(!row)return;
-    if(k==='std'){const st=row.standards[+j];const sug=pdfVerify(st.text);if(sug)st.text=sug}
-    else{const sug=pdfVerify(row[k]);if(sug)row[k]=sug}
+    const colOf={unitName:'단원명',element:'평가 요소',area:'평가 영역'};
+    if(k==='std'){const st=row.standards[+j];const sug=pdfVerify(st.text,'성취기준');if(sug)st.text=sug}
+    else{const sug=pdfVerify(row[k],colOf[k]);if(sug)row[k]=sug}
     view()});
   document.querySelectorAll('[data-pdf-group]').forEach(b=>b.onclick=()=>{
     const [s,on]=b.dataset.pdfGroup.split(':');
@@ -578,7 +642,7 @@ function bindPdf(){
       let saved=0,failed='';
       for(const st of stds){
         try{await call('cv_assessment_save',{p_class:A.cls,p_pw:A.pw,p_id:null,
-          p_subject:row.subject.trim()||'수학',p_standard_code:st.code.trim(),
+          p_subject:row.subject.trim()||'수학',p_standard_code:normCode(st.code),
           p_standard:st.text.trim(),p_element:row.element.trim(),p_units:row.subject.trim()==='수학'?row.units:[]});
           saved++;ok++;const ss=normSubject(row.subject)||'수학';savedBy[ss]=(savedBy[ss]||0)+1}
         catch(e){failed=asmtErr(e)}
@@ -1500,7 +1564,7 @@ function bindAssess(){
     if(!f.standard.trim()){ASMT.err='성취기준 문장을 넣어 주세요.';ASMT.msg='';view();return}
     if(f.subject.trim()==='수학'&&!f.units.length){ASMT.err='연결할 단원을 하나 이상 골라 주세요.';ASMT.msg='';view();return}
     ASMT.busy=true;ASMT.err='';ASMT.msg='';view();
-    try{await call('cv_assessment_save',{p_class:A.cls,p_pw:A.pw,p_id:f.id,p_subject:f.subject.trim()||'수학',p_standard_code:f.code.trim(),p_standard:f.standard.trim(),p_element:f.element.trim(),p_units:f.subject.trim()==='수학'?f.units:[]});
+    try{await call('cv_assessment_save',{p_class:A.cls,p_pw:A.pw,p_id:f.id,p_subject:f.subject.trim()||'수학',p_standard_code:normCode(f.code),p_standard:f.standard.trim(),p_element:f.element.trim(),p_units:f.subject.trim()==='수학'?f.units:[]});
       ASMT.subject=f.subject.trim()||'수학';
       ASMT.f={id:null,subject:f.subject,code:'',standard:'',element:'',units:[]};
       ASMT.msg='저장했어요.';ASMT.list=null}
