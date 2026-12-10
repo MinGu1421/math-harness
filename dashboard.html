@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p25">
-<link rel="stylesheet" href="css/theme.css?v=20261210p25">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p26">
+<link rel="stylesheet" href="css/theme.css?v=20261210p26">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -23,13 +23,13 @@
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p25"></script>
-<script src="js/lib/dg.js?v=20261210p25"></script><script src="js/lib/dg2.js?v=20261210p25"></script><script src="js/content/c1.js?v=20261210p25"></script><script src="js/content/c2.js?v=20261210p25"></script><script src="js/content/c3.js?v=20261210p25"></script><script src="js/content/c4.js?v=20261210p25"></script><script src="js/content/c5.js?v=20261210p25"></script><script src="js/content/c6.js?v=20261210p25"></script><script src="js/content/c7.js?v=20261210p25"></script><script src="js/content/c8.js?v=20261210p25"></script><script src="js/content/c9.js?v=20261210p25"></script><script src="js/content/c10.js?v=20261210p25"></script><script src="js/content/c11.js?v=20261210p25"></script><script src="js/content/c12.js?v=20261210p25"></script><script src="js/content/c13.js?v=20261210p25"></script><script src="js/content/c14.js?v=20261210p25"></script><script src="js/content/c15.js?v=20261210p25"></script><script src="js/content/c16.js?v=20261210p25"></script><script src="js/content/c17.js?v=20261210p25"></script><script src="js/content/c18.js?v=20261210p25"></script><script src="js/content/c19.js?v=20261210p25"></script><script src="js/content/c20.js?v=20261210p25"></script><script src="js/content/c21.js?v=20261210p25"></script><script src="js/content/c22.js?v=20261210p25"></script>
-<script src="js/content/c23.js?v=20261210p25"></script>
-<script src="js/content/c24.js?v=20261210p25"></script>
-<script src="js/content/c25.js?v=20261210p25"></script>
-<script src="js/content/c26.js?v=20261210p25"></script>
-<script src="js/content/c27.js?v=20261210p25"></script>
+<script src="js/lib/config.js?v=20261210p26"></script>
+<script src="js/lib/dg.js?v=20261210p26"></script><script src="js/lib/dg2.js?v=20261210p26"></script><script src="js/content/c1.js?v=20261210p26"></script><script src="js/content/c2.js?v=20261210p26"></script><script src="js/content/c3.js?v=20261210p26"></script><script src="js/content/c4.js?v=20261210p26"></script><script src="js/content/c5.js?v=20261210p26"></script><script src="js/content/c6.js?v=20261210p26"></script><script src="js/content/c7.js?v=20261210p26"></script><script src="js/content/c8.js?v=20261210p26"></script><script src="js/content/c9.js?v=20261210p26"></script><script src="js/content/c10.js?v=20261210p26"></script><script src="js/content/c11.js?v=20261210p26"></script><script src="js/content/c12.js?v=20261210p26"></script><script src="js/content/c13.js?v=20261210p26"></script><script src="js/content/c14.js?v=20261210p26"></script><script src="js/content/c15.js?v=20261210p26"></script><script src="js/content/c16.js?v=20261210p26"></script><script src="js/content/c17.js?v=20261210p26"></script><script src="js/content/c18.js?v=20261210p26"></script><script src="js/content/c19.js?v=20261210p26"></script><script src="js/content/c20.js?v=20261210p26"></script><script src="js/content/c21.js?v=20261210p26"></script><script src="js/content/c22.js?v=20261210p26"></script>
+<script src="js/content/c23.js?v=20261210p26"></script>
+<script src="js/content/c24.js?v=20261210p26"></script>
+<script src="js/content/c25.js?v=20261210p26"></script>
+<script src="js/content/c26.js?v=20261210p26"></script>
+<script src="js/content/c27.js?v=20261210p26"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -162,7 +162,7 @@ function scoreOf(s,SS,XS){const pg=SS.length?SS.filter(t=>s.st[t.id]?.passed).le
   return{pg,ex,tot:pg*W_PROG+ex*W_EXAM,took:XS.filter(x=>s.ex[x.id]).length}}
 let SSORT='no';
 /* 수행평가: 성취기준 입력과 단원 매핑 (문장 생성·근거 집계는 다음 단계) */
-const ASMT_SUBJECTS=['수학','국어','사회','과학','영어','음악','체육','실과','도덕','미술'];
+const ASMT_SUBJECTS=['수학','국어','사회','과학','영어','음악','체육','실과','도덕','미술','바른 생활','슬기로운 생활','즐거운 생활'];
 const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:null,subject:'수학',
   f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]},
   pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',corpora:null,corpusIndex:null},
@@ -244,33 +244,67 @@ function assessSec(){
 /* 성취기준 카탈로그(0020): 서버에 저장된 과목별 성취기준 목록에서 검색해 골라 넣는다.
    검색 규칙은 catSearch, 목록 표시는 catPickerHtml에서 바꾼다. 직접 입력도 그대로 된다. */
 const catNorm=s=>String(s||'').replace(/[\s\[\]]+/g,'').toLowerCase();
-function catSearch(subject,q){
+function catSearch(subject,q,band){
   const nq=catNorm(q);
   return (ASMT.catalog.list||[]).filter(c=>c.subject===subject)
+    .filter(c=>!band||c.grade_band===band)
     .filter(c=>!nq||catNorm(c.code).includes(nq)||catNorm(c.text).includes(nq)||catNorm(c.area).includes(nq))
+    .sort((a,b)=>(catNorm(a.code).startsWith(nq)?0:1)-(catNorm(b.code).startsWith(nq)?0:1)||a.code.localeCompare(b.code))
     .slice(0,8);
 }
-function catResultsHtml(subject,q){
-  const hits=catSearch(subject,q);
+/* 코드·문장 입력 칸 아래 자동완성: 타이핑하면 목록이 뜨고 클릭·방향키·엔터로 고른다. */
+function bindCatAutocomplete(el,getSubject,onPick){
+  if(!el||el.dataset.catAc)return;el.dataset.catAc='1';el.setAttribute('autocomplete','off');
+  const wrap=document.createElement('span');
+  wrap.style.cssText='position:relative;display:block';
+  el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
+  const box=document.createElement('div');
+  box.style.cssText='position:absolute;left:0;right:0;top:100%;z-index:30;display:none;max-height:320px;overflow:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 8px 24px rgba(0,0,0,.18);margin-top:4px';
+  wrap.appendChild(box);
+  let hits=[],active=-1;
+  const close=()=>{box.style.display='none';active=-1};
+  const draw=()=>{
+    hits=el.value.trim()?catSearch(getSubject(),el.value):[];
+    if(!hits.length){close();return}
+    box.innerHTML=hits.map((c,i)=>`<button type="button" data-cat-ac="${i}" style="display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;border:0;background:${i===active?'var(--penbg)':'transparent'};color:var(--ink);font:inherit;cursor:pointer"><b>${h(normCode(c.code))}</b> ${h(c.text)} <span class="muted">· ${h(c.grade_band)}학년군${c.area?' · '+h(c.area):''}</span></button>`).join('');
+    box.style.display='block';
+    box.querySelectorAll('[data-cat-ac]').forEach(b=>b.onmousedown=ev=>{ev.preventDefault();pick(+b.dataset.catAc)});
+  };
+  const pick=i=>{const c=hits[i];if(!c)return;close();onPick(c)};
+  const prev=el.oninput;
+  el.oninput=ev=>{if(prev)prev(ev);draw()};
+  el.onkeydown=ev=>{
+    if(box.style.display==='none')return;
+    if(ev.key==='ArrowDown'){ev.preventDefault();active=Math.min(active+1,hits.length-1);draw()}
+    else if(ev.key==='ArrowUp'){ev.preventDefault();active=Math.max(active-1,0);draw()}
+    else if(ev.key==='Enter'&&active>=0){ev.preventDefault();pick(active)}
+    else if(ev.key==='Escape')close();
+  };
+  el.onblur=()=>setTimeout(close,150);
+}
+function catResultsHtml(subject,q,band){
+  const hits=catSearch(subject,q,band);
   if(!(ASMT.catalog.list||[]).some(c=>c.subject===subject))
     return `<div class="muted" style="font-size:13px">${h(ASMT.catalog.err||'이 과목 성취기준 목록이 아직 없어요. 직접 입력해 주세요.')}</div>`;
   if(!hits.length)return '<div class="muted" style="font-size:13px">찾는 성취기준이 없어요. 직접 입력해 주세요.</div>';
-  return hits.map(c=>`<button type="button" class="ghost" data-cat-pick="${c.id}" style="display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;margin-top:4px"><b>${h(normCode(c.code))}</b> ${h(c.text)}${c.area?` <span class="muted">· ${h(c.area)}</span>`:''}</button>`).join('');
+  return hits.map(c=>`<button type="button" class="ghost" data-cat-pick="${c.id}" style="display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;margin-top:4px"><b>${h(normCode(c.code))}</b> ${h(c.text)} <span class="muted">· ${h(c.grade_band)}학년군${c.area?' · '+h(c.area):''}</span></button>`).join('');
 }
 function catPickerHtml(inp,subject,target){
   return `<div style="display:grid;gap:4px">
-    <label>성취기준 목록에서 골라 넣기 <span class="muted">(코드나 문장 일부로 검색)</span></label>
-    <input data-cat-q="${target}" data-cat-subject="${h(subject)}" placeholder="예: 6수01 또는 분수" autocomplete="off" style="${inp}">
+    <label>성취기준 목록에서 골라 넣기 <span class="muted">(코드나 문장 일부로 검색, 아래 코드·문장 칸에서도 자동완성)</span></label>
+    <span style="display:flex;gap:6px"><select data-cat-band="${target}" style="${inp};width:auto"><option value="">전 학년군</option><option value="1-2">1-2학년군</option><option value="3-4">3-4학년군</option><option value="5-6" selected>5-6학년군</option></select>
+    <input data-cat-q="${target}" data-cat-subject="${h(subject)}" placeholder="예: 6수01 또는 분수" autocomplete="off" style="${inp}"></span>
     <div data-cat-results="${target}"></div></div>`;
 }
 function bindCatPickers(onPick){
   document.querySelectorAll('[data-cat-q]').forEach(el=>{
     const box=document.querySelector(`[data-cat-results="${el.dataset.catQ}"]`);
-    const draw=()=>{box.innerHTML=catResultsHtml(el.dataset.catSubject,el.value);
+    const bandEl=document.querySelector(`[data-cat-band="${el.dataset.catQ}"]`);
+    const draw=()=>{box.innerHTML=catResultsHtml(el.dataset.catSubject,el.value,bandEl?bandEl.value:'');
       box.querySelectorAll('[data-cat-pick]').forEach(b=>b.onclick=()=>{
         const c=(ASMT.catalog.list||[]).find(x=>x.id===+b.dataset.catPick);
         if(c)onPick(el.dataset.catQ,c)});};
-    el.oninput=draw;draw();
+    el.oninput=draw;if(bandEl)bandEl.onchange=draw;draw();
   });
 }
 
@@ -387,6 +421,11 @@ function bindPlan(){
     const [key,j,k]=el.dataset.planS.split(':');const st=P.edits[key]&&P.edits[key].standards[+j];if(!st)return;
     st[k]=k==='code'&&ev.type==='change'?normCode(el.value):el.value;
     if(k==='code'&&ev.type==='change')el.value=st[k]}});
+  document.querySelectorAll('[data-plan-s]').forEach(el=>{
+    const [key,j]=el.dataset.planS.split(':');
+    bindCatAutocomplete(el,()=>{const e=P.edits[key];return e?e.subject:ASMT.subject},c=>{
+      const e=P.edits[key],st=e&&e.standards[+j];if(!st)return;
+      st.code=normCode(c.code);st.text=c.text;if(!e.area&&c.area)e.area=c.area;view()})});
   document.querySelectorAll('[data-plan-std-add]').forEach(b=>b.onclick=()=>{
     const e=P.edits[b.dataset.planStdAdd];if(!e)return;
     e.standards.push({id:null,code:'',text:'',units:e.standards[0]?[...e.standards[0].units]:[]});view()});
@@ -848,6 +887,11 @@ function bindPdf(){
     const [i,j,k]=el.dataset.pdfS.split(':');const st=P.rows&&P.rows[+i]&&P.rows[+i].standards[+j];if(!st)return;
     st[k]=k==='code'&&ev.type==='change'?normCode(el.value):el.value;
     if(k==='code'&&ev.type==='change')el.value=st[k]}});
+  document.querySelectorAll('[data-plan-s]').forEach(el=>{
+    const [key,j]=el.dataset.planS.split(':');
+    bindCatAutocomplete(el,()=>{const e=P.edits[key];return e?e.subject:ASMT.subject},c=>{
+      const e=P.edits[key],st=e&&e.standards[+j];if(!st)return;
+      st.code=normCode(c.code);st.text=c.text;if(!e.area&&c.area)e.area=c.area;view()})});
   document.querySelectorAll('[data-pdf-fix]').forEach(b=>b.onclick=()=>{
     const [i,k,j]=b.dataset.pdfFix.split(':');const row=P.rows&&P.rows[+i];if(!row)return;
     const colOf={unitName:'단원명',element:'평가 요소',area:'평가 영역'};
@@ -1789,6 +1833,8 @@ function bindAssess(){
   const $=id=>document.getElementById(id),f=ASMT.f;
   const keep=()=>{f.subject=$('as-subject').value;f.code=$('as-code').value;f.standard=$('as-standard').value;f.element=$('as-element').value};
   ['as-code','as-standard','as-element'].forEach(id=>$(id).oninput=keep);
+  ['as-code','as-standard'].forEach(id=>bindCatAutocomplete($(id),()=>$('as-subject').value,c=>{
+    f.code=normCode(c.code);f.standard=c.text;f.subject=c.subject;ASMT.subject=c.subject;view()}));
   $('as-subject').onchange=()=>{keep();view()};
   document.querySelectorAll('[data-asmt-sem]').forEach(b=>b.onclick=()=>{keep();ASMT.sem=b.dataset.asmtSem;view()});
   document.querySelectorAll('[data-asmt-unit]').forEach(b=>b.onclick=()=>{keep();const id=b.dataset.asmtUnit;
