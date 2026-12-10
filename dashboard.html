@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p30">
-<link rel="stylesheet" href="css/theme.css?v=20261210p30">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p31">
+<link rel="stylesheet" href="css/theme.css?v=20261210p31">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -24,9 +24,11 @@
 .plan-tbl th{background:var(--lv);color:var(--ink);padding:9px 10px;border:1px solid var(--line);text-align:center;white-space:nowrap}
 .plan-tbl td{border:1px solid var(--line);padding:7px 8px;vertical-align:middle;line-height:1.5}
 .plan-tbl td.c{text-align:center}
-.plan-tbl input,.plan-tbl textarea{width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:inherit;padding:6px 7px;resize:vertical}
-.plan-tbl input:hover,.plan-tbl textarea:hover{border-color:var(--line)}
-.plan-tbl input:focus,.plan-tbl textarea:focus{border-color:var(--blue);background:var(--paper);outline:none}
+.plan-tbl input,.plan-tbl textarea,.plan-tbl select{width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:inherit;padding:6px 7px;resize:vertical}
+.plan-tbl input:hover,.plan-tbl textarea:hover,.plan-tbl select:hover{border-color:var(--line)}
+.plan-tbl select{cursor:pointer}
+.plan-tpl-btn{min-height:32px;padding:3px 10px;font-size:12px;margin-top:4px}
+.plan-tbl input:focus,.plan-tbl textarea:focus,.plan-tbl select:focus{border-color:var(--blue);background:var(--paper);outline:none}
 .plan-chip{display:inline-flex;align-items:center;gap:2px;background:var(--penbg);border:1px solid var(--pen);border-radius:999px;padding:2px 4px 2px 9px;font-weight:700;margin:0 4px 4px 0}
 .plan-chip button{border:0;background:transparent;color:var(--pen);cursor:pointer;font:inherit;font-weight:800;padding:0 5px;min-height:24px}
 .plan-lv{font-weight:800;text-align:center;width:44px}
@@ -61,13 +63,13 @@ main:has(.plan-tblwrap){max-width:min(1720px,98vw);padding-left:14px;padding-rig
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p30"></script>
-<script src="js/lib/dg.js?v=20261210p30"></script><script src="js/lib/dg2.js?v=20261210p30"></script><script src="js/content/c1.js?v=20261210p30"></script><script src="js/content/c2.js?v=20261210p30"></script><script src="js/content/c3.js?v=20261210p30"></script><script src="js/content/c4.js?v=20261210p30"></script><script src="js/content/c5.js?v=20261210p30"></script><script src="js/content/c6.js?v=20261210p30"></script><script src="js/content/c7.js?v=20261210p30"></script><script src="js/content/c8.js?v=20261210p30"></script><script src="js/content/c9.js?v=20261210p30"></script><script src="js/content/c10.js?v=20261210p30"></script><script src="js/content/c11.js?v=20261210p30"></script><script src="js/content/c12.js?v=20261210p30"></script><script src="js/content/c13.js?v=20261210p30"></script><script src="js/content/c14.js?v=20261210p30"></script><script src="js/content/c15.js?v=20261210p30"></script><script src="js/content/c16.js?v=20261210p30"></script><script src="js/content/c17.js?v=20261210p30"></script><script src="js/content/c18.js?v=20261210p30"></script><script src="js/content/c19.js?v=20261210p30"></script><script src="js/content/c20.js?v=20261210p30"></script><script src="js/content/c21.js?v=20261210p30"></script><script src="js/content/c22.js?v=20261210p30"></script>
-<script src="js/content/c23.js?v=20261210p30"></script>
-<script src="js/content/c24.js?v=20261210p30"></script>
-<script src="js/content/c25.js?v=20261210p30"></script>
-<script src="js/content/c26.js?v=20261210p30"></script>
-<script src="js/content/c27.js?v=20261210p30"></script>
+<script src="js/lib/config.js?v=20261210p31"></script>
+<script src="js/lib/dg.js?v=20261210p31"></script><script src="js/lib/dg2.js?v=20261210p31"></script><script src="js/content/c1.js?v=20261210p31"></script><script src="js/content/c2.js?v=20261210p31"></script><script src="js/content/c3.js?v=20261210p31"></script><script src="js/content/c4.js?v=20261210p31"></script><script src="js/content/c5.js?v=20261210p31"></script><script src="js/content/c6.js?v=20261210p31"></script><script src="js/content/c7.js?v=20261210p31"></script><script src="js/content/c8.js?v=20261210p31"></script><script src="js/content/c9.js?v=20261210p31"></script><script src="js/content/c10.js?v=20261210p31"></script><script src="js/content/c11.js?v=20261210p31"></script><script src="js/content/c12.js?v=20261210p31"></script><script src="js/content/c13.js?v=20261210p31"></script><script src="js/content/c14.js?v=20261210p31"></script><script src="js/content/c15.js?v=20261210p31"></script><script src="js/content/c16.js?v=20261210p31"></script><script src="js/content/c17.js?v=20261210p31"></script><script src="js/content/c18.js?v=20261210p31"></script><script src="js/content/c19.js?v=20261210p31"></script><script src="js/content/c20.js?v=20261210p31"></script><script src="js/content/c21.js?v=20261210p31"></script><script src="js/content/c22.js?v=20261210p31"></script>
+<script src="js/content/c23.js?v=20261210p31"></script>
+<script src="js/content/c24.js?v=20261210p31"></script>
+<script src="js/content/c25.js?v=20261210p31"></script>
+<script src="js/content/c26.js?v=20261210p31"></script>
+<script src="js/content/c27.js?v=20261210p31"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -206,7 +208,7 @@ const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:nul
   pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:'',corpora:null,corpusIndex:null},
   scan:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:''},
   plan:{list:null,loading:false,busy:false,msg:'',err:'',openKey:null,searchKey:null,edits:{},armDel:null},
-  catalog:{list:null,loading:false,err:''},
+  catalog:{list:null,loading:false,err:''},units:{list:null,err:''},
   res:{stdId:null,roster:null,saved:{},checks:{},chkEdits:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null,folded:{},onlyTodo:false,neis:{open:false,idx:0,done:{},skipped:{},msg:''}}};
 /* 인식 로딩 표시: 시작 시각을 상태에 보관해 1분 자동 새로고침으로 화면이 다시 그려져도 경과 시간이 이어진다.
    1초 타이머는 경과 시간 글자만 바꾸고 화면 전체를 다시 그리지 않아 입력 포커스를 건드리지 않는다. */
@@ -232,7 +234,9 @@ async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
     try{ASMT.plan.list=await call('cv_assessment_plan_list',{p_class:A.cls,p_pw:A.pw});ASMT.plan.err=''}
     catch(e){ASMT.plan.list=[];ASMT.plan.err=/cv_assessment_plan|function|schema cache|404/.test(e.message)?'계획 편집은 마이그레이션 0019 적용 뒤 사용할 수 있어요.':asmtErr(e)}
     try{ASMT.catalog.list=await call('cv_standard_catalog_list',{p_class:A.cls,p_pw:A.pw,p_subject:''});ASMT.catalog.err=''}
-    catch(e){ASMT.catalog.list=[];ASMT.catalog.err=/cv_standard_catalog|function|schema cache|404/.test(e.message)?'성취기준 목록은 마이그레이션 0020 적용 뒤 사용할 수 있어요. 직접 입력은 그대로 돼요.':asmtErr(e)}}
+    catch(e){ASMT.catalog.list=[];ASMT.catalog.err=/cv_standard_catalog|function|schema cache|404/.test(e.message)?'성취기준 목록은 마이그레이션 0020 적용 뒤 사용할 수 있어요. 직접 입력은 그대로 돼요.':asmtErr(e)}
+    try{ASMT.units.list=await call('cv_unit_catalog_list',{p_class:A.cls,p_pw:A.pw,p_subject:''});ASMT.units.err=''}
+    catch(e){ASMT.units.list=[];ASMT.units.err='단원 목록은 마이그레이션 0022 적용 뒤 사용할 수 있어요. 직접 입력은 그대로 돼요.'}}
   catch(e){ASMT.list=[];ASMT.err=asmtErr(e)}
   ASMT.loading=false;if(PAGE==='assess')view()}
 /* 수행평가 박스 접기 상태는 ASMT.fold에 보관해 화면을 다시 그려도 유지된다.
@@ -393,9 +397,75 @@ function planEditOf(card){
   }
   return P.edits[card.key];
 }
+
+/* 계획 표 입력 편의: 시기·평가 영역·수업·평가 방법은 드롭다운, 단원명은 서버 단원 카탈로그(0022)
+   자동완성, 평가 요소·평가 기준은 이전 계획 문구 자동완성과 자주 쓰는 틀 불러오기로 채운다.
+   목록은 PLAN_MONTHS·PLAN_AREAS·PLAN_METHODS·PLAN_TEMPLATES에서 바꾼다. */
+const PLAN_MONTHS=['3월','4월','5월','6월','7월','8월','9월','10월','11월','12월','1월','2월'];
+const PLAN_AREAS={'국어':['듣기·말하기','읽기','쓰기','문법','문학','매체'],
+ '수학':['수와 연산','변화와 관계','도형과 측정','자료와 가능성'],
+ '사회':['지리','일반사회','한국사'],'도덕':['자신과의 관계','타인과의 관계','사회·공동체와의 관계','자연과의 관계'],
+ '과학':['운동과 에너지','물질','생명','지구와 우주','과학과 사회'],
+ '실과':['인간 발달과 주도적 삶','생활환경과 지속가능한 선택','기술적 문제해결과 혁신','지속가능한 기술과 융합','디지털 사회와 인공지능'],
+ '체육':['운동','스포츠','표현'],'음악':['연주','감상','창작'],'미술':['미적 체험','표현','감상'],
+ '영어':['이해','표현'],'바른 생활':[],'슬기로운 생활':[],'즐거운 생활':[]};
+const PLAN_METHODS=['관찰평가','서술형','논술형','구술·발표','실기','포트폴리오','프로젝트','자기평가','동료평가','실험·실습','토의·토론','보고서','체크리스트'];
+const PLAN_TEMPLATES={
+ element:['{단원}의 핵심 개념을 이해하고 설명하기','{단원} 내용을 실생활에 적용하여 문제 해결하기',
+  '자료를 분석하여 자신의 생각을 근거와 함께 표현하기','과정을 돌아보며 배운 점과 느낀 점 나누기'],
+ criteria:[['핵심 개념을 정확히 이해하고 근거를 들어 설명하며 실생활에 적용함','핵심 개념을 이해하고 설명할 수 있음','도움을 받아 핵심 개념을 이해하려고 노력함'],
+  ['스스로 계획을 세워 과제를 완성하고 결과를 성찰함','계획에 따라 과제를 완성함','도움을 받아 과제를 수행함'],
+  ['다양한 자료를 활용하여 창의적으로 표현하고 발표함','자료를 활용하여 표현하고 발표함','도움을 받아 표현하려고 노력함']]};
+const planAreasOf=subject=>[...new Set([...(PLAN_AREAS[subject]||[]),
+  ...(ASMT.catalog.list||[]).filter(c=>c.subject===subject).map(c=>c.area).filter(Boolean)])];
+const planUnitLabel=u=>`${u.unit_no?u.unit_no+'. ':''}${u.unit_name}`;
+const planUnitMeta=u=>[u.grade?u.grade+'학년':'',u.semester?u.semester+'학기':''].filter(Boolean).join(' ');
+function planPrevPhrases(subject,field){
+  const out=[];
+  (ASMT.plan.list||[]).forEach(x=>{if(x[field])out.push({t:x[field],same:(x.subject||'수학')===subject})});
+  if(field==='element')(ASMT.list||[]).forEach(a=>{if(a.element)out.push({t:a.element,same:(a.subject||'수학')===subject})});
+  return [...new Map(out.sort((a,b)=>(b.same?1:0)-(a.same?1:0)).map(x=>[x.t,x.t])).values()];
+}
+/* 입력 칸 아래 자동완성(문구 목록): 타이핑하면 이전 문구·틀에서 맞는 것을 보여준다. */
+function bindSuggest(el,getItems){
+  if(!el||el.dataset.suggest)return;el.dataset.suggest='1';el.setAttribute('autocomplete','off');
+  const wrap=document.createElement('span');wrap.style.cssText='position:relative;display:block';
+  el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
+  const box=document.createElement('div');
+  box.style.cssText='position:absolute;left:0;right:0;top:100%;z-index:30;display:none;max-height:300px;overflow:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 8px 24px rgba(0,0,0,.18);margin-top:4px';
+  wrap.appendChild(box);
+  let hits=[],active=-1;
+  const close=()=>{box.style.display='none';active=-1};
+  const draw=()=>{
+    const q=el.value.trim();
+    hits=getItems().filter(t=>t&&t!==q&&(!q||t.includes(q))).slice(0,8);
+    if(!hits.length){close();return}
+    box.innerHTML=hits.map((t,i)=>`<button type="button" data-suggest-i="${i}" style="display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;border:0;background:${i===active?'var(--penbg)':'transparent'};color:var(--ink);font:inherit;cursor:pointer">${h(t)}</button>`).join('');
+    box.style.display='block';
+    box.querySelectorAll('[data-suggest-i]').forEach(b=>b.onmousedown=ev=>{ev.preventDefault();pick(+b.dataset.suggestI)});
+  };
+  const pick=i=>{if(hits[i]==null)return;el.value=hits[i];el.dispatchEvent(new Event('input',{bubbles:true}));close()};
+  const prev=el.oninput;
+  el.oninput=ev=>{if(prev)prev(ev);draw()};
+  el.onfocus=draw;
+  el.onkeydown=ev=>{
+    if(box.style.display==='none')return;
+    if(ev.key==='ArrowDown'){ev.preventDefault();active=Math.min(active+1,hits.length-1);draw()}
+    else if(ev.key==='ArrowUp'){ev.preventDefault();active=Math.max(active-1,0);draw()}
+    else if(ev.key==='Enter'&&active>=0){ev.preventDefault();pick(active)}
+    else if(ev.key==='Escape')close();
+  };
+  el.onblur=()=>setTimeout(close,150);
+}
 function planSec(inp){
   const P=ASMT.plan,cards=planCards();
   const cellIn=(e,k,max,ph)=>`<input data-plan-f="${e.key}:${k}" maxlength="${max}" value="${h(e[k])}" placeholder="${ph||''}" aria-label="${k}">`;
+  const cellSel=(e,k,opts,ph)=>{const cur=e[k]||'';const all=cur&&!opts.includes(cur)?[cur,...opts]:opts;
+    return `<select data-plan-f="${e.key}:${k}" aria-label="${k}"><option value="">${ph||'고르기'}</option>${all.map(o=>`<option value="${h(o)}" ${o===cur?'selected':''}>${h(o)}</option>`).join('')}</select>`};
+  const cellCombo=(e,k,listId,max,ph)=>`<input data-plan-f="${e.key}:${k}" maxlength="${max}" value="${h(e[k])}" placeholder="${ph||''}" aria-label="${k}" list="${listId}" autocomplete="off">`;
+  const unitOpts=(ASMT.units.list||[]).filter(u=>u.subject===ASMT.subject);
+  const datalists=`<datalist id="plan-units">${unitOpts.map(u=>`<option value="${h(planUnitLabel(u))}" label="${h(planUnitMeta(u))}"></option>`).join('')}</datalist>
+    <datalist id="plan-methods">${[...new Set([...PLAN_METHODS,...planPrevPhrases(ASMT.subject,'method')])].map(m=>`<option value="${h(m)}"></option>`).join('')}</datalist>`;
   const cellTa=(e,k,max,ph)=>`<textarea data-plan-f="${e.key}:${k}" rows="2" maxlength="${max}" placeholder="${ph||''}" aria-label="${k}">${h(e[k])}</textarea>`;
   const rows=cards.map(card=>{
     const e=planEditOf(card);
@@ -410,14 +480,14 @@ function planSec(inp){
       ${card.id?`<button type="button" class="ghost" data-plan-del="${card.key}">${P.armDel===card.key?'정말 삭제':'삭제'}</button>`
         :`<button type="button" class="ghost" data-plan-cancel="${card.key}">취소</button>`}
     </td>`;
-    const lv=(cls,label,k)=>`<td class="plan-lv ${cls}">${label}</td><td>${cellTa(e,k,1000,'평가 기준 '+label)}</td>`;
+    const lv=(cls,label,k)=>`<td class="plan-lv ${cls}">${label}</td><td>${cellTa(e,k,1000,'평가 기준 '+label)}${k==='criteria_high'?`<button type="button" class="ghost plan-tpl-btn" data-plan-tpl-criteria="${card.key}">기준 틀 불러오기</button>`:''}</td>`;
     let html=`<tr>
-      <td class="c" rowspan="3">${cellIn(e,'month',20,'예: 10월')}</td>
+      <td class="c" rowspan="3">${cellSel(e,'month',PLAN_MONTHS,'시기')}</td>
       <td rowspan="3">${stdCell}</td>
-      <td rowspan="3">${cellIn(e,'unit_name',100,'단원명')}</td>
-      <td class="c" rowspan="3">${cellIn(e,'area',100,'평가 영역')}</td>
-      <td rowspan="3">${cellTa(e,'element',500,'평가 요소')}</td>
-      <td rowspan="3">${cellTa(e,'method',1000,'수업·평가 방법')}</td>
+      <td rowspan="3">${cellCombo(e,'unit_name','plan-units',100,'단원명 검색')}</td>
+      <td class="c" rowspan="3">${cellSel(e,'area',planAreasOf(e.subject),'평가 영역')}</td>
+      <td rowspan="3">${cellTa(e,'element',500,'평가 요소')}<button type="button" class="ghost plan-tpl-btn" data-plan-tpl-element="${card.key}">요소 틀 불러오기</button></td>
+      <td rowspan="3">${cellCombo(e,'method','plan-methods',1000,'방법 고르기·입력')}</td>
       ${lv('s','상','criteria_high')}${manage}</tr>
       <tr>${lv('m','중','criteria_mid')}</tr>
       <tr>${lv('h','하','criteria_low')}</tr>`;
@@ -445,6 +515,7 @@ function planSec(inp){
   return asmtBox('plan',`${h(ASMT.subject)} 수행평가 계획`,`<p class="muted">여기서 정한 계획이 원본이에요. 표 칸을 눌러 바로 고치고, 성취기준은 검색해 칩으로 넣어요. 이 계획을 hwpx 파일로 내려받을 수 있어요.</p>
   <div class="err" role="alert">${h(P.err)}</div>
   ${P.msg?`<div style="color:var(--ok);font-size:14px" aria-live="polite">${h(P.msg)}</div>`:''}
+  ${ASMT.units.err?`<p class="muted">${h(ASMT.units.err)}</p>`:''}${datalists}
   <div class="plan-tblwrap"><table class="plan-tbl">
     <tr><th>시기</th><th>성취기준</th><th>단원명</th><th>평가 영역</th><th>평가 요소</th><th>수업·평가 방법</th><th colspan="2">평가 기준</th><th>관리</th></tr>
     ${rows||'<tr><td colspan="9" class="c muted" style="padding:18px">아직 계획이 없어요. 아래에서 첫 평가를 추가해 보세요.</td></tr>'}
@@ -486,8 +557,23 @@ function bindPlan(){
     view()});
   document.querySelectorAll('[data-plan-cancel]').forEach(b=>b.onclick=()=>{
     delete P.edits[b.dataset.planCancel];P.openKey=null;if(P.searchKey===b.dataset.planCancel)P.searchKey=null;view()});
-  document.querySelectorAll('[data-plan-f]').forEach(el=>{el.oninput=()=>{
+  document.querySelectorAll('[data-plan-f]').forEach(el=>{el.oninput=el.onchange=()=>{
     const [key,k]=el.dataset.planF.split(':');const e=P.edits[key];if(e)e[k]=el.value}});
+  document.querySelectorAll('[data-plan-f]').forEach(el=>{
+    const [key,k]=el.dataset.planF.split(':');const e=P.edits[key];if(!e)return;
+    if(k==='element')bindSuggest(el,()=>[...planPrevPhrases(e.subject,'element'),
+      ...PLAN_TEMPLATES.element.map(t=>t.replace('{단원}',(e.unit_name||'이 단원').replace(/^\d+[-\d]*\.\s*/,'')))]);
+    if(k.startsWith('criteria_'))bindSuggest(el,()=>planPrevPhrases(e.subject,k));});
+  document.querySelectorAll('[data-plan-tpl-element]').forEach(b=>b.onclick=()=>{
+    const e=P.edits[b.dataset.planTplElement];if(!e)return;
+    const unit=(e.unit_name||'이 단원').replace(/^\d+[-\d]*\.\s*/,'');
+    const opts=PLAN_TEMPLATES.element.map(t=>t.replace('{단원}',unit));
+    const i=opts.indexOf(e.element);e.element=opts[(i+1)%opts.length];view()});
+  document.querySelectorAll('[data-plan-tpl-criteria]').forEach(b=>b.onclick=()=>{
+    const e=P.edits[b.dataset.planTplCriteria];if(!e)return;
+    const i=PLAN_TEMPLATES.criteria.findIndex(t=>t[0]===e.criteria_high);
+    const t=PLAN_TEMPLATES.criteria[(i+1)%PLAN_TEMPLATES.criteria.length];
+    e.criteria_high=t[0];e.criteria_mid=t[1];e.criteria_low=t[2];view()});
   document.querySelectorAll('[data-plan-s]').forEach(el=>{el.oninput=el.onchange=ev=>{
     const [key,j,k]=el.dataset.planS.split(':');const st=P.edits[key]&&P.edits[key].standards[+j];if(!st)return;
     st[k]=k==='code'&&ev.type==='change'?normCode(el.value):el.value;
