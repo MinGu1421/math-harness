@@ -97,3 +97,10 @@ ST:    {id:'s1', u:'U7', c:'1차시', t:'이상과 이하', card:'<p>…</p>', s
 - 2022 개정 교육과정(교육부 고시 제2022-33호, NCIC 공개) 초등 전 과목 성취기준 611건(1-2학년군 100, 3-4학년군 231, 5-6학년군 280; 통합교과 바른·슬기로운·즐거운 생활 포함)을 마이그레이션 0021 seed로 확장. 구조화 데이터는 공개 저장소 jalnanco/korea-learning-map에서 2026-12-10 확인.
 - 대시보드: 코드·문장 입력 칸 아래 자동완성 드롭다운(방향키·엔터 선택), 목록 검색에 학년군 필터, 과목 알약에 통합교과 추가. ?v=20261210p26.
 - 배포 순서: 0021 운영 DB 적용 → 하네스 push.
+
+## 2026-12-10 수행평가 계획 hwpx 내보내기 (로컬, 배포 전)
+- 수행평가 메뉴 계획 카드 아래 "hwpx 범위"(현재 과목만/전 과목) 선택과 "hwpx로 내려받기" 버튼 추가. 파일명은 수행평가계획_과목.hwpx 또는 수행평가계획_전과목.hwpx.
+- 브라우저에서 외부 라이브러리 없이 무압축 ZIP을 직접 만들어 hwpx를 생성한다(mimetype 맨 앞, version.xml, settings.xml, Contents/header.xml·section0.xml·content.hpf, Preview/PrvText.txt, META-INF/container.xml·manifest.xml). 생성 코드는 dashboard.html planHwpxDownload/planHwpxBlob/hwpxZip, 문서 양식(표 열·너비)은 HWPX_COLS, 글꼴·크기·테두리는 planHwpxHeader에서 바꾼다.
+- 양식: A4 가로, 과목별 "○○과 교수학습 및 평가 운영계획" 제목(전 과목은 과목마다 새 쪽), 표 열 시기|성취기준|단원명|평가 영역|평가 요소|수업·평가 방법|평가 기준(상·중·하), 머리행 반복. 성취기준 여러 개와 상·중·하 기준은 한 칸에 줄바꿈으로 들어간다. 편집 중인 카드 내용도 포함하고, 계획이 없으면 안내만 띄운다.
+- 검증: dashboard 인라인 스크립트 node --check, 가짜 계획(수학 2건·국어 1건)으로 hwpx 생성해 unzip·XML 파싱·python-hwpx validate(문제 없음)·표 2개(3x7, 2x7) 확인. 실제 한글 프로그램 열림과 모양은 사용자 확인 남음.
+- 배포 순서: 하네스 push (?v=20261210p27). DB 변경 없음.
