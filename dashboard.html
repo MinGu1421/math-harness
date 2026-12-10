@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p7">
-<link rel="stylesheet" href="css/theme.css?v=20261210p7">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p8">
+<link rel="stylesheet" href="css/theme.css?v=20261210p8">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p7"></script>
-<script src="js/lib/dg.js?v=20261210p7"></script><script src="js/lib/dg2.js?v=20261210p7"></script><script src="js/content/c1.js?v=20261210p7"></script><script src="js/content/c2.js?v=20261210p7"></script><script src="js/content/c3.js?v=20261210p7"></script><script src="js/content/c4.js?v=20261210p7"></script><script src="js/content/c5.js?v=20261210p7"></script><script src="js/content/c6.js?v=20261210p7"></script><script src="js/content/c7.js?v=20261210p7"></script><script src="js/content/c8.js?v=20261210p7"></script><script src="js/content/c9.js?v=20261210p7"></script><script src="js/content/c10.js?v=20261210p7"></script><script src="js/content/c11.js?v=20261210p7"></script><script src="js/content/c12.js?v=20261210p7"></script><script src="js/content/c13.js?v=20261210p7"></script><script src="js/content/c14.js?v=20261210p7"></script><script src="js/content/c15.js?v=20261210p7"></script><script src="js/content/c16.js?v=20261210p7"></script><script src="js/content/c17.js?v=20261210p7"></script><script src="js/content/c18.js?v=20261210p7"></script><script src="js/content/c19.js?v=20261210p7"></script><script src="js/content/c20.js?v=20261210p7"></script><script src="js/content/c21.js?v=20261210p7"></script><script src="js/content/c22.js?v=20261210p7"></script>
-<script src="js/content/c23.js?v=20261210p7"></script>
-<script src="js/content/c24.js?v=20261210p7"></script>
-<script src="js/content/c25.js?v=20261210p7"></script>
-<script src="js/content/c26.js?v=20261210p7"></script>
-<script src="js/content/c27.js?v=20261210p7"></script>
+<script src="js/lib/config.js?v=20261210p8"></script>
+<script src="js/lib/dg.js?v=20261210p8"></script><script src="js/lib/dg2.js?v=20261210p8"></script><script src="js/content/c1.js?v=20261210p8"></script><script src="js/content/c2.js?v=20261210p8"></script><script src="js/content/c3.js?v=20261210p8"></script><script src="js/content/c4.js?v=20261210p8"></script><script src="js/content/c5.js?v=20261210p8"></script><script src="js/content/c6.js?v=20261210p8"></script><script src="js/content/c7.js?v=20261210p8"></script><script src="js/content/c8.js?v=20261210p8"></script><script src="js/content/c9.js?v=20261210p8"></script><script src="js/content/c10.js?v=20261210p8"></script><script src="js/content/c11.js?v=20261210p8"></script><script src="js/content/c12.js?v=20261210p8"></script><script src="js/content/c13.js?v=20261210p8"></script><script src="js/content/c14.js?v=20261210p8"></script><script src="js/content/c15.js?v=20261210p8"></script><script src="js/content/c16.js?v=20261210p8"></script><script src="js/content/c17.js?v=20261210p8"></script><script src="js/content/c18.js?v=20261210p8"></script><script src="js/content/c19.js?v=20261210p8"></script><script src="js/content/c20.js?v=20261210p8"></script><script src="js/content/c21.js?v=20261210p8"></script><script src="js/content/c22.js?v=20261210p8"></script>
+<script src="js/content/c23.js?v=20261210p8"></script>
+<script src="js/content/c24.js?v=20261210p8"></script>
+<script src="js/content/c25.js?v=20261210p8"></script>
+<script src="js/content/c26.js?v=20261210p8"></script>
+<script src="js/content/c27.js?v=20261210p8"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -412,44 +412,65 @@ function resEvidence(std){
 }
 function resDraft(std,ev,level){
   const lv=level||ev.level;if(lv==='부족')return'';
-  const units=(std.units||[]).map(id=>UID[id]?.t).filter(Boolean);
+  // 문장에는 수치(퍼센트·개수·횟수)를 넣지 않는다. 수치는 근거 카드에만 남긴다.
+  // 차시 이름·평가요소에 숫자가 섞여 있어도 문장에서는 걷어낸다.
+  const clean=s=>(s||'').replace(/[0-9０-９%％]/g,'').replace(/\s+/g,' ')
+    .replace(/\s([,.·])/g,'$1').trim().replace(/^[·,\s]+|[·,\s]+$/g,'');
+  const units=(std.units||[]).map(id=>clean(UID[id]?.t)).filter(Boolean);
   const unit=units.length?units.join('·')+' 단원':'해당 단원';
-  const element=(std.element||'').trim().split('\n')[0]
-    ||(std.standard||'').trim().replace(/[.。]$/,'');
-  const pct=v=>Math.round((v??0)*100);
-  // 학생마다 다른 근거를 강도 순으로 골라 문장을 조합한다.
-  const feats=[];
-  if(ev.bestTitle&&ev.bestFirst!==null&&ev.bestFirst>=0.8)
-    feats.push({w:3,s:`특히 '${ev.bestTitle}' 차시는 처음부터 ${pct(ev.bestFirst)}%의 정확도로 해결함`});
-  else if(ev.bestTitle)
-    feats.push({w:1,s:`'${ev.bestTitle}' 차시에서 학습 내용을 적용하는 모습이 돋보임`});
-  if(ev.exSolo>0&&ev.exSoloRatio>=0.5)
-    feats.push({w:3,s:`자신의 풀이를 말로 설명하는 활동 ${ev.exTry}개 중 ${ev.exSolo}개를 도움 없이 통과해 개념을 연결해 표현함`});
-  else if(ev.exHelped>0)
-    feats.push({w:2,s:`모범 설명을 참고한 뒤 자신의 말로 다시 설명하며 개념을 정리함`});
-  else if(ev.topMiss&&ev.topMiss.count>=2)
-    feats.push({w:2,s:`설명할 때 '${ev.topMiss.text}' 부분을 보완하면 풀이가 더 탄탄해질 것으로 기대됨`});
-  if(ev.hardTitle&&ev.hardTitle!==ev.bestTitle&&ev.hardTries>=2)
-    feats.push({w:2,s:ev.hardPassed
-      ?`'${ev.hardTitle}' 차시는 ${ev.hardTries}번의 도전 끝에 통과하며 끝까지 해결하려는 태도를 보임`
-      :`'${ev.hardTitle}' 차시에서는 단계별 안내와 반복 연습을 통해 이해를 넓혀 가는 중임`});
-  if(ev.growth>=0.15)
-    feats.push({w:2,s:`처음 시도 평균 ${pct(ev.firstAvg)}%에서 최고 평균 ${pct(ev.bestAvg)}%로 오르며 연습을 통해 성장함`});
-  if(ev.examBest!==null&&ev.examBest>=0.8)
-    feats.push({w:2,s:`단원 평가에서도 ${pct(ev.examBest)}%의 성취를 보이며 학습 내용을 잘 적용함`});
-  if(ev.retryPass>=2)
-    feats.push({w:1,s:`다시 도전해 통과한 차시가 ${ev.retryPass}개로, 어려운 문제도 포기하지 않음`});
-  feats.sort((a,b)=>b.w-a.w);
+  const element=clean((std.element||'').trim().split('\n')[0])
+    ||clean((std.standard||'').trim().replace(/[.。]$/,''));
+  const best=clean(ev.bestTitle),hard=clean(ev.hardTitle);
+  // 첫 문장: 성취기준 수행 모습
   const lead={
     '상':`${unit}에서 ${element}를 정확히 수행하며 풀이 과정의 근거를 설명할 수 있음`,
     '중':`${unit}에서 ${element}를 대체로 수행할 수 있으며 익숙한 문제에서는 스스로 해결함`,
     '하':`${unit}에서 ${element}의 기본 개념을 이해해 가는 중이며 안내와 연습을 통해 해결할 수 있음`}[lv];
-  const picked=feats.slice(0,2).map(f=>f.s);
-  const next=lv==='상'?'새로운 유형의 문제에도 배운 개념을 적용해 보려는 태도가 기대됨'
-    :ev.topMiss?'설명할 때 근거를 한 가지 더 덧붙이는 연습을 하면 좋겠음'
-    :ev.hardTitle&&!ev.hardPassed?`'${ev.hardTitle}' 차시를 다시 연습하면 성취가 더 높아질 것으로 기대됨`
-    :'꾸준히 연습하면 정확도가 더 높아질 것으로 기대됨';
-  return [lead,...picked,next].join('. ')+'.';
+  // 둘째 문장: 학생 특징에 따른 강점. 강도가 큰 근거를 골라 구체적으로 표현한다.
+  const strengths=[];
+  if(best&&ev.bestFirst!==null&&ev.bestFirst>=0.9)
+    strengths.push({w:4,s:`특히 '${best}' 차시에서는 핵심 개념을 정확히 이해해 흔들림 없이 풀이를 완성하는 모습이 돋보임`});
+  else if(best&&ev.bestFirst!==null&&ev.bestFirst>=0.8)
+    strengths.push({w:3,s:`특히 '${best}' 차시에서는 개념을 차근차근 적용하며 정확하게 해결하는 모습이 돋보임`});
+  if(ev.exSolo>0&&ev.exSoloRatio>=0.5)
+    strengths.push({w:4,s:`자신의 풀이를 말로 설명할 때 핵심 개념을 서로 연결해 표현하는 힘이 좋음`});
+  else if(ev.exHelped>0)
+    strengths.push({w:2,s:`모범 설명을 참고한 뒤 자신의 말로 다시 정리하며 개념을 다져 가는 모습이 좋음`});
+  if(ev.examBest!==null&&ev.examBest>=0.8)
+    strengths.push({w:3,s:`단원 평가에서도 배운 내용을 문제 상황에 알맞게 적용하는 모습이 돋보임`});
+  if(hard&&hard!==best&&ev.hardPassed&&ev.hardTries>=2)
+    strengths.push({w:3,s:`어려워했던 '${hard}' 차시도 포기하지 않고 끝까지 도전해 해결해 낸 끈기가 돋보임`});
+  if(ev.growth>=0.15)
+    strengths.push({w:2,s:`연습을 거치며 풀이가 점점 정확해지는 성장하는 모습이 보임`});
+  if(ev.retryPass>=2)
+    strengths.push({w:2,s:`틀린 문제를 다시 살펴보고 도전해 해결하려는 태도가 좋음`});
+  if(best&&!strengths.length)
+    strengths.push({w:1,s:`'${best}' 차시에서 학습 내용을 적용하려는 모습이 돋보임`});
+  if(!strengths.length)
+    strengths.push({w:1,s:`수업 활동에 성실히 참여하며 배운 내용을 익혀 가고 있음`});
+  strengths.sort((a,b)=>b.w-a.w);
+  const strength=strengths[0].s;
+  // 셋째 문장: 단점 지적이 아니라 보완·성장 방향으로 표현한다.
+  // 상 수준은 보완점 대신 심화·적용 방향으로 쓴다.
+  const miss=clean(ev.topMiss?.text);
+  let next;
+  if(lv==='상')
+    next=ev.exSoloRatio>=0.5
+      ?'새로운 유형의 문제에서도 배운 개념을 스스로 적용하고 다른 풀이 방법과 비교해 보는 심화 학습이 기대됨'
+      :'풀이 근거를 말로 더 풍부하게 표현하는 연습을 더하면 배운 내용을 다른 문제에도 자신 있게 적용할 수 있음';
+  else if(miss&&ev.topMiss.count>=2)
+    next=`설명할 때 '${miss}' 부분을 스스로 점검하며 근거를 덧붙이는 연습을 하면 풀이가 한층 탄탄해질 수 있음`;
+  else if(hard&&!ev.hardPassed)
+    next=`'${hard}' 차시의 핵심 개념을 단계별로 다시 연습하면 ${element}까지 자신 있게 나아갈 수 있음`;
+  else if(ev.firstAvg!==null&&ev.firstAvg<0.6)
+    next='문제를 풀기 전에 조건과 계산 순서를 먼저 확인하는 습관을 기르면 실수를 줄이고 정확도를 높일 수 있음';
+  else if(ev.exTry>0&&ev.exSoloRatio<0.5)
+    next='자신의 풀이 근거를 말로 덧붙여 설명하는 연습을 하면 개념 이해가 한층 깊어질 수 있음';
+  else if(hard&&hard!==best)
+    next=`'${hard}' 차시처럼 헷갈리기 쉬운 내용을 한 번 더 정리하면 배운 개념을 더 단단히 다질 수 있음`;
+  else
+    next='지금처럼 꾸준히 연습하며 오답을 돌아보는 습관을 이어 가면 성취가 더 높아질 것으로 기대됨';
+  return [lead,strength,next].join('. ')+'.';
 }
 async function resLoad(stdId){
   const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';view();
