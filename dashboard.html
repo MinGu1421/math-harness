@@ -7,18 +7,29 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p18">
-<link rel="stylesheet" href="css/theme.css?v=20261210p18">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p19">
+<link rel="stylesheet" href="css/theme.css?v=20261210p19">
+<style>
+/* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
+.asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
+.asmt-spinner{width:18px;height:18px;flex:none;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pen);animation:asmt-spin .8s linear infinite}
+.asmt-dots{display:inline-flex;gap:3px}.asmt-dots i{width:6px;height:6px;border-radius:50%;background:var(--pen);animation:asmt-dot 1s ease-in-out infinite}
+.asmt-dots i:nth-child(2){animation-delay:.15s;background:var(--blue)}.asmt-dots i:nth-child(3){animation-delay:.3s}
+.asmt-elapsed{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+@keyframes asmt-spin{to{transform:rotate(360deg)}}
+@keyframes asmt-dot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.asmt-spinner,.asmt-dots i{animation:none}}
+</style>
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p18"></script>
-<script src="js/lib/dg.js?v=20261210p18"></script><script src="js/lib/dg2.js?v=20261210p18"></script><script src="js/content/c1.js?v=20261210p18"></script><script src="js/content/c2.js?v=20261210p18"></script><script src="js/content/c3.js?v=20261210p18"></script><script src="js/content/c4.js?v=20261210p18"></script><script src="js/content/c5.js?v=20261210p18"></script><script src="js/content/c6.js?v=20261210p18"></script><script src="js/content/c7.js?v=20261210p18"></script><script src="js/content/c8.js?v=20261210p18"></script><script src="js/content/c9.js?v=20261210p18"></script><script src="js/content/c10.js?v=20261210p18"></script><script src="js/content/c11.js?v=20261210p18"></script><script src="js/content/c12.js?v=20261210p18"></script><script src="js/content/c13.js?v=20261210p18"></script><script src="js/content/c14.js?v=20261210p18"></script><script src="js/content/c15.js?v=20261210p18"></script><script src="js/content/c16.js?v=20261210p18"></script><script src="js/content/c17.js?v=20261210p18"></script><script src="js/content/c18.js?v=20261210p18"></script><script src="js/content/c19.js?v=20261210p18"></script><script src="js/content/c20.js?v=20261210p18"></script><script src="js/content/c21.js?v=20261210p18"></script><script src="js/content/c22.js?v=20261210p18"></script>
-<script src="js/content/c23.js?v=20261210p18"></script>
-<script src="js/content/c24.js?v=20261210p18"></script>
-<script src="js/content/c25.js?v=20261210p18"></script>
-<script src="js/content/c26.js?v=20261210p18"></script>
-<script src="js/content/c27.js?v=20261210p18"></script>
+<script src="js/lib/config.js?v=20261210p19"></script>
+<script src="js/lib/dg.js?v=20261210p19"></script><script src="js/lib/dg2.js?v=20261210p19"></script><script src="js/content/c1.js?v=20261210p19"></script><script src="js/content/c2.js?v=20261210p19"></script><script src="js/content/c3.js?v=20261210p19"></script><script src="js/content/c4.js?v=20261210p19"></script><script src="js/content/c5.js?v=20261210p19"></script><script src="js/content/c6.js?v=20261210p19"></script><script src="js/content/c7.js?v=20261210p19"></script><script src="js/content/c8.js?v=20261210p19"></script><script src="js/content/c9.js?v=20261210p19"></script><script src="js/content/c10.js?v=20261210p19"></script><script src="js/content/c11.js?v=20261210p19"></script><script src="js/content/c12.js?v=20261210p19"></script><script src="js/content/c13.js?v=20261210p19"></script><script src="js/content/c14.js?v=20261210p19"></script><script src="js/content/c15.js?v=20261210p19"></script><script src="js/content/c16.js?v=20261210p19"></script><script src="js/content/c17.js?v=20261210p19"></script><script src="js/content/c18.js?v=20261210p19"></script><script src="js/content/c19.js?v=20261210p19"></script><script src="js/content/c20.js?v=20261210p19"></script><script src="js/content/c21.js?v=20261210p19"></script><script src="js/content/c22.js?v=20261210p19"></script>
+<script src="js/content/c23.js?v=20261210p19"></script>
+<script src="js/content/c24.js?v=20261210p19"></script>
+<script src="js/content/c25.js?v=20261210p19"></script>
+<script src="js/content/c26.js?v=20261210p19"></script>
+<script src="js/content/c27.js?v=20261210p19"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -154,9 +165,27 @@ let SSORT='no';
 const ASMT_SUBJECTS=['수학','국어','사회','과학','영어','음악','체육','실과','도덕'];
 const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:null,subject:'수학',
   f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]},
-  pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:''},
-  scan:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:''},
+  pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:''},
+  scan:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:''},
   res:{stdId:null,roster:null,saved:{},checks:{},chkEdits:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null,folded:{},onlyTodo:false,neis:{open:false,idx:0,done:{},skipped:{},msg:''}}};
+/* 인식 로딩 표시: 시작 시각을 상태에 보관해 1분 자동 새로고침으로 화면이 다시 그려져도 경과 시간이 이어진다.
+   1초 타이머는 경과 시간 글자만 바꾸고 화면 전체를 다시 그리지 않아 입력 포커스를 건드리지 않는다. */
+const asmtElapsed=s=>s&&s.startedAt?Math.max(0,Math.floor((Date.now()-s.startedAt)/1000)):0;
+const asmtLoadingHtml=(key,s)=>`<span class="asmt-loading" role="status" aria-live="polite"><span class="asmt-spinner" aria-hidden="true"></span><span>${h(s.stage||'인식하는 중')}</span><span class="asmt-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="asmt-elapsed"><span data-loading-elapsed="${key}">${asmtElapsed(s)}</span>초 지났어요</span></span>`;
+let asmtTick=null;
+function asmtStartTick(){
+  if(asmtTick)return;
+  asmtTick=setInterval(()=>{
+    const busy=ASMT.pdf.busy||ASMT.scan.busy;
+    document.querySelectorAll('[data-loading-elapsed]').forEach(el=>{
+      const s=el.dataset.loadingElapsed==='scan'?ASMT.scan:ASMT.pdf;
+      el.textContent=asmtElapsed(s)});
+    if(!busy){clearInterval(asmtTick);asmtTick=null}
+  },1000);
+}
+const asmtBegin=(s,stage)=>{s.busy=true;s.startedAt=Date.now();s.stage=stage;asmtStartTick()};
+const asmtStage=(s,stage)=>{s.stage=stage;view()};
+const asmtEnd=s=>{s.busy=false;s.stage='';s.startedAt=0};
 const asmtErr=e=>/checklist/.test(e.message)?'체크리스트 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0018 적용 뒤 사용할 수 있어요)':/cv_assessment|function|schema cache|404/.test(e.message)?'수행평가 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0013 적용 뒤 사용할 수 있어요)':/wrong/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.':/bad assessment units/.test(e.message)?'연결할 단원을 하나 이상 골라 주세요.':/bad assessment/.test(e.message)?'입력 길이를 확인해 주세요. 성취기준은 500자까지예요.':/unknown assessment/.test(e.message)?'이미 지워진 항목이에요. 목록을 새로 불러왔어요.':'서버에 연결할 수 없어요.';
 async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
   try{ASMT.list=await call('cv_assessment_list',{p_class:A.cls,p_pw:A.pw});ASMT.err=''}
@@ -244,11 +273,12 @@ function guessUnits(unitName){
   return UNITS.filter(u=>{const t=normUnit(u.t);return t&&(key.includes(t)||t.includes(key))}).map(u=>u.id);
 }
 async function pdfParse(file){
-  const P=ASMT.pdf;P.busy=true;P.err='';P.msg='';P.rows=null;P.fileName=file.name;view();
+  const P=ASMT.pdf;P.err='';P.msg='';P.rows=null;P.fileName=file.name;asmtBegin(P,'PDF 글자 읽는 중');view();
   try{
     if(file.size>PDF_MAX_BYTES)throw new Error('too big');
     const text=await pdfText(file);
     if(text.replace(/\s/g,'').length<100)throw new Error('no text');
+    asmtStage(P,'AI가 과목별로 정리하는 중');
     const r=await fetch(`${MH_CFG.url}/functions/v1/cv-assess-parse`,{method:'POST',
       headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},
       body:JSON.stringify({class:A.cls,pw:A.pw,text})});
@@ -269,7 +299,7 @@ async function pdfParse(file){
       :/wrong password/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.'
       :'AI 인식에 실패했어요. 잠시 뒤 다시 시도하거나 아래에서 직접 입력해 주세요.';
   }
-  P.busy=false;view();
+  asmtEnd(P);view();
 }
 function pdfSec(inp){
   const P=ASMT.pdf;
@@ -307,7 +337,7 @@ function pdfSec(inp){
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <input type="file" id="as-pdf" accept="application/pdf,.pdf" ${P.busy||P.saving?'disabled':''} style="font:inherit">
     ${P.fileName?`<span class="muted">${h(P.fileName)}</span>`:''}
-    ${P.busy?'<span aria-live="polite">PDF를 읽고 AI가 정리하는 중이에요…</span>':''}</div>
+    ${P.busy?asmtLoadingHtml('pdf',P):''}</div>
   <div class="err" role="alert">${h(P.err)}</div>
   ${P.msg?`<div style="color:var(--ok);font-size:14px" aria-live="polite">${h(P.msg)}</div>`:''}
   ${P.rows&&P.rows.length?`<div style="display:grid;gap:12px;margin-top:10px">${rows}</div>
@@ -333,7 +363,7 @@ function bindPdf(){
     const [i,id]=b.dataset.pdfUnit.split(':');const row=P.rows&&P.rows[+i];if(!row)return;
     row.units=row.units.includes(id)?row.units.filter(x=>x!==id):[...row.units,id];view()});
   const clear=document.getElementById('as-pdf-clear');
-  if(clear)clear.onclick=()=>{ASMT.pdf={busy:false,saving:false,msg:'',err:'',rows:null,fileName:''};view()};
+  if(clear)clear.onclick=()=>{ASMT.pdf={busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:''};view()};
   const save=document.getElementById('as-pdf-save');
   if(save)save.onclick=async()=>{
     const targets=(P.rows||[]).filter(r=>r.sel&&r.status!=='저장했어요');
@@ -676,7 +706,7 @@ async function resAiOne(std,ev){
   }finally{R.aiBusy[ev.no]=false;view()}
 }
 async function resLoad(stdId){
-  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';R.aiOpts={};R.aiBusy={};R.aiAll=null;R.folded={};R.checks={};R.chkEdits={};R.neis={open:false,idx:0,done:{},skipped:{},msg:''};ASMT.scan={busy:false,saving:false,msg:'',err:'',rows:null,fileName:''};view();
+  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';R.aiOpts={};R.aiBusy={};R.aiAll=null;R.folded={};R.checks={};R.chkEdits={};R.neis={open:false,idx:0,done:{},skipped:{},msg:''};ASMT.scan={busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:''};view();
   const std0=resStd();
   try{
     const [roster,results,checks]=await Promise.all([
@@ -817,11 +847,12 @@ async function scanToImages(file){
   return images;
 }
 async function scanParse(file,std){
-  const S=ASMT.scan;S.busy=true;S.err='';S.msg='';S.rows=null;S.fileName=file.name;view();
+  const S=ASMT.scan;S.err='';S.msg='';S.rows=null;S.fileName=file.name;asmtBegin(S,'스캔 이미지 준비하는 중');view();
   try{
     if(file.size>SCAN_MAX_BYTES)throw new Error('too big');
     if(!/^image\//.test(file.type)&&file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name))throw new Error('bad type');
     const images=await scanToImages(file);
+    asmtStage(S,'AI가 학생별 결과를 읽는 중');
     const r=await fetch(`${MH_CFG.url}/functions/v1/cv-assess-scan`,{method:'POST',
       headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},
       body:JSON.stringify({class:A.cls,pw:A.pw,images,
@@ -844,7 +875,7 @@ async function scanParse(file,std){
       :/wrong password/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.'
       :'스캔 인식에 실패했어요. 잠시 뒤 다시 시도하거나 체크리스트에 직접 기록해 주세요.';
   }
-  S.busy=false;view();
+  asmtEnd(S);view();
 }
 function scanSec(inp,std){
   if(isMathStd(std))return'';
@@ -872,7 +903,7 @@ function scanSec(inp,std){
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <input type="file" id="as-scan" accept="application/pdf,.pdf,image/*" ${S.busy||S.saving?'disabled':''} style="font:inherit">
     ${S.fileName?`<span class="muted">${h(S.fileName)}</span>`:''}
-    ${S.busy?'<span aria-live="polite">스캔을 읽고 AI가 결과를 정리하는 중이에요…</span>':''}</div>
+    ${S.busy?asmtLoadingHtml('scan',S):''}</div>
   <div class="err" role="alert">${h(S.err)}</div>
   ${S.msg?`<div style="color:var(--ok);font-size:14px" aria-live="polite">${h(S.msg)}</div>`:''}
   ${S.rows&&S.rows.length?`<div style="display:grid;gap:12px">${S.rows.map(rowHtml).join('')}</div>
@@ -891,7 +922,7 @@ function bindScan(std){
     if(k==='no'){row.no=el.value?+el.value:null;row.matched=!!row.no;row.note=row.no?'직접 골랐어요':'학생을 골라 주세요';view()}
     else row[k]=el.value}});
   const clear=document.getElementById('as-scan-clear');
-  if(clear)clear.onclick=()=>{ASMT.scan={busy:false,saving:false,msg:'',err:'',rows:null,fileName:''};view()};
+  if(clear)clear.onclick=()=>{ASMT.scan={busy:false,saving:false,msg:'',err:'',rows:null,fileName:'',startedAt:0,stage:''};view()};
   const save=document.getElementById('as-scan-save');
   if(save)save.onclick=async()=>{
     const R=ASMT.res,targets=(S.rows||[]).filter(r=>r.sel&&r.status!=='저장했어요');
