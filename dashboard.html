@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p10">
-<link rel="stylesheet" href="css/theme.css?v=20261210p10">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p11">
+<link rel="stylesheet" href="css/theme.css?v=20261210p11">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p10"></script>
-<script src="js/lib/dg.js?v=20261210p10"></script><script src="js/lib/dg2.js?v=20261210p10"></script><script src="js/content/c1.js?v=20261210p10"></script><script src="js/content/c2.js?v=20261210p10"></script><script src="js/content/c3.js?v=20261210p10"></script><script src="js/content/c4.js?v=20261210p10"></script><script src="js/content/c5.js?v=20261210p10"></script><script src="js/content/c6.js?v=20261210p10"></script><script src="js/content/c7.js?v=20261210p10"></script><script src="js/content/c8.js?v=20261210p10"></script><script src="js/content/c9.js?v=20261210p10"></script><script src="js/content/c10.js?v=20261210p10"></script><script src="js/content/c11.js?v=20261210p10"></script><script src="js/content/c12.js?v=20261210p10"></script><script src="js/content/c13.js?v=20261210p10"></script><script src="js/content/c14.js?v=20261210p10"></script><script src="js/content/c15.js?v=20261210p10"></script><script src="js/content/c16.js?v=20261210p10"></script><script src="js/content/c17.js?v=20261210p10"></script><script src="js/content/c18.js?v=20261210p10"></script><script src="js/content/c19.js?v=20261210p10"></script><script src="js/content/c20.js?v=20261210p10"></script><script src="js/content/c21.js?v=20261210p10"></script><script src="js/content/c22.js?v=20261210p10"></script>
-<script src="js/content/c23.js?v=20261210p10"></script>
-<script src="js/content/c24.js?v=20261210p10"></script>
-<script src="js/content/c25.js?v=20261210p10"></script>
-<script src="js/content/c26.js?v=20261210p10"></script>
-<script src="js/content/c27.js?v=20261210p10"></script>
+<script src="js/lib/config.js?v=20261210p11"></script>
+<script src="js/lib/dg.js?v=20261210p11"></script><script src="js/lib/dg2.js?v=20261210p11"></script><script src="js/content/c1.js?v=20261210p11"></script><script src="js/content/c2.js?v=20261210p11"></script><script src="js/content/c3.js?v=20261210p11"></script><script src="js/content/c4.js?v=20261210p11"></script><script src="js/content/c5.js?v=20261210p11"></script><script src="js/content/c6.js?v=20261210p11"></script><script src="js/content/c7.js?v=20261210p11"></script><script src="js/content/c8.js?v=20261210p11"></script><script src="js/content/c9.js?v=20261210p11"></script><script src="js/content/c10.js?v=20261210p11"></script><script src="js/content/c11.js?v=20261210p11"></script><script src="js/content/c12.js?v=20261210p11"></script><script src="js/content/c13.js?v=20261210p11"></script><script src="js/content/c14.js?v=20261210p11"></script><script src="js/content/c15.js?v=20261210p11"></script><script src="js/content/c16.js?v=20261210p11"></script><script src="js/content/c17.js?v=20261210p11"></script><script src="js/content/c18.js?v=20261210p11"></script><script src="js/content/c19.js?v=20261210p11"></script><script src="js/content/c20.js?v=20261210p11"></script><script src="js/content/c21.js?v=20261210p11"></script><script src="js/content/c22.js?v=20261210p11"></script>
+<script src="js/content/c23.js?v=20261210p11"></script>
+<script src="js/content/c24.js?v=20261210p11"></script>
+<script src="js/content/c25.js?v=20261210p11"></script>
+<script src="js/content/c26.js?v=20261210p11"></script>
+<script src="js/content/c27.js?v=20261210p11"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -154,7 +154,7 @@ let SSORT='no';
 const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:null,
   f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]},
   pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:''},
-  res:{stdId:null,roster:null,saved:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null}};
+  res:{stdId:null,roster:null,saved:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null,openOpts:{},aiOpts:{},aiBusy:{},aiAll:null,folded:{},onlyTodo:false}};
 const asmtErr=e=>/cv_assessment|function|schema cache|404/.test(e.message)?'수행평가 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0013 적용 뒤 사용할 수 있어요)':/wrong/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.':/bad assessment units/.test(e.message)?'연결할 단원을 하나 이상 골라 주세요.':/bad assessment/.test(e.message)?'입력 길이를 확인해 주세요. 성취기준은 500자까지예요.':/unknown assessment/.test(e.message)?'이미 지워진 항목이에요. 목록을 새로 불러왔어요.':'서버에 연결할 수 없어요.';
 async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
   try{ASMT.list=await call('cv_assessment_list',{p_class:A.cls,p_pw:A.pw});ASMT.err=''}
@@ -579,7 +579,7 @@ async function resAiOne(std,ev){
   }finally{R.aiBusy[ev.no]=false;view()}
 }
 async function resLoad(stdId){
-  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';R.aiOpts={};R.aiBusy={};R.aiAll=null;view();
+  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';R.aiOpts={};R.aiBusy={};R.aiAll=null;R.folded={};view();
   try{
     const [roster,results]=await Promise.all([
       call('cv_assessment_roster',{p_class:A.cls,p_pw:A.pw}),
@@ -591,12 +591,15 @@ async function resLoad(stdId){
       const sv=R.saved[ev.no];
       R.edits[ev.no]=sv?{level:sv.level,text:sv.sentence||'',confirmed:!!sv.confirmed,status:'저장됨'}
         :{level:ev.level,text:resDraft(std,ev),confirmed:false,status:''};
+      // 이미 저장된 학생은 접힌 상태로 시작하고, 저장 안 된 학생은 펼쳐 둔다.
+      R.folded[ev.no]=!!sv;
     }
   }catch(e){
     R.roster=R.roster||[];R.saved={};R.edits={};
     const std=resStd();
-    if(std)for(const ev of resEvidence(std))
+    if(std)for(const ev of resEvidence(std)){
       R.edits[ev.no]={level:ev.level,text:resDraft(std,ev),confirmed:false,status:''};
+      R.folded[ev.no]=false}
     R.err=/cv_assessment|function|schema cache|404/.test(e.message)
       ?'문장 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0016 적용 뒤 저장할 수 있어요) 근거와 초안은 볼 수 있어요.'
       :asmtErr(e);
@@ -616,7 +619,7 @@ async function resSaveRow(no){
     const r=await call('cv_assessment_result_save',{p_class:A.cls,p_pw:A.pw,
       p_standard_id:R.stdId,p_no:no,p_level:e.level,p_sentence:e.text.trim(),
       p_confirmed:e.confirmed});
-    R.saved[no]=r;e.status='저장했어요';return true;
+    R.saved[no]=r;e.status='저장했어요';R.folded[no]=true;return true;
   }catch(err){e.status='저장 실패: '+asmtErr(err);return false}
 }
 const resCopy=async text=>{
@@ -648,6 +651,17 @@ function resultSec(inp){
   const rowHtml=ev=>{
     const e=R.edits[ev.no]||{level:ev.level,text:'',confirmed:false,status:''};
     const lack=ev.level==='부족';
+    if(R.folded[ev.no]){
+      const preview=(e.text||'').trim();
+      return `<button type="button" data-res-unfold="${ev.no}" aria-expanded="false" title="눌러서 펼치기"
+        style="width:100%;box-sizing:border-box;text-align:left;white-space:normal;cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--paper);color:inherit;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-height:48px">
+        <b style="flex:0 1 auto">${ev.no}번 ${h(ev.name)}</b>
+        <span class="tag" style="margin:0;padding:2px 8px;background:${lack?'var(--penbg)':'var(--lv)'};color:${lack?'var(--pen)':'var(--blue)'};border:0">${lack?'근거 부족':'수준 '+h(e.level)+' · '+ev.score+'점'}</span>
+        <span class="muted">${e.confirmed?'확정':'미확정'} · ${resDirty(ev.no)?'저장 안 됨':'저장됨'}</span>
+        <span style="margin-left:auto;font-weight:700">펼치기 ▾</span>
+        ${preview?`<span class="muted" style="flex:1 1 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h(preview.slice(0,60))}${preview.length>60?'…':''}</span>`:''}
+      </button>`;
+    }
     const options=resOptionsFor(std,ev,e.level);
     const optionsHtml=options.length?`<details data-res-options="${ev.no}" ${R.openOpts[ev.no]===false?'':'open'} style="border:1px solid var(--line);border-radius:14px;padding:10px 12px">
       <summary style="cursor:pointer;font-weight:700;min-height:32px">문장 예시 고르기 · ${options.map(o=>h(o.label)).join(' / ')} <span class="muted" style="font-weight:400">· 누르면 편집 칸에 들어가요</span></summary>
@@ -659,7 +673,9 @@ function resultSec(inp){
     return `<div style="border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--paper);display:grid;gap:8px;${lack?'opacity:.85':''}">
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
       <b>${ev.no}번 ${h(ev.name)}</b>
-      <span class="tag" style="margin:0;padding:3px 10px;background:${lack?'var(--penbg)':'var(--lv)'};color:${lack?'var(--pen)':'var(--blue)'};border:0">${lack?'근거 부족':'수준 '+ev.level+' · '+ev.score+'점'}</span></div>
+      <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span class="tag" style="margin:0;padding:3px 10px;background:${lack?'var(--penbg)':'var(--lv)'};color:${lack?'var(--pen)':'var(--blue)'};border:0">${lack?'근거 부족':'수준 '+ev.level+' · '+ev.score+'점'}</span>
+      <button type="button" class="ghost" data-res-fold="${ev.no}" aria-expanded="true" style="min-height:36px;padding:4px 12px">접기 ▴</button></span></div>
     <div class="muted">종합 점수 <b>${ev.score}점</b> · 통과 ${ev.passed}/${ev.total}차시(${pct(ev.passRatio)}) · 첫 시도 ${pct(ev.firstAvg)} · 최고 ${pct(ev.bestAvg)} · 설명 도움 없이 ${ev.exSolo}/${ev.exTry}차시${ev.exHelped?' · 도움 받아 '+ev.exHelped+'차시':''}${ev.examBest!==null?' · 시험 단원 '+pct(ev.examBest):''}</div>
     <div class="muted">특징: ${ev.bestTitle?'잘한 차시 '+h(ev.bestTitle):'잘한 차시 없음'}${ev.hardTitle&&ev.hardTitle!==ev.bestTitle?' · 어려워한 차시 '+h(ev.hardTitle)+'('+ev.hardTries+'번 도전'+(ev.hardPassed?', 통과':', 진행 중')+')':''}${ev.retryPass?' · 재도전 통과 '+ev.retryPass+'차시':''}${ev.growth>=0.05?' · 성장 +'+Math.round(ev.growth*100)+'%p':''}${ev.topMiss?' · 설명에서 자주 빠진 것: '+h(ev.topMiss.text)+'('+ev.topMiss.count+'회)':''}</div>
     ${lack?`<div class="muted">기록이 적어 문장을 만들지 않았어요. 관찰 내용을 직접 쓰거나 수준을 골라 문장을 만들 수 있어요.</div>`:''}
@@ -679,10 +695,19 @@ function resultSec(inp){
       ${R.saved[ev.no]?`<button type="button" class="ghost" data-res-del="${ev.no}">${R.armDel===ev.no?'정말 지울까요? 한 번 더 누르기':'저장 지우기'}</button>`:''}
     </div></div>`;
   };
-  const main=evs.filter(ev=>ev.level!=='부족'),lack=evs.filter(ev=>ev.level==='부족');
+  const savedCount=evs.filter(ev=>R.saved[ev.no]&&!resDirty(ev.no)).length;
+  const isTodo=ev=>!(R.saved[ev.no]&&!resDirty(ev.no)&&R.edits[ev.no]?.confirmed);
+  const shown=R.onlyTodo?evs.filter(isTodo):evs;
+  const main=shown.filter(ev=>ev.level!=='부족'),lack=shown.filter(ev=>ev.level==='부족');
   return head+`
   <p class="muted" style="margin:10px 0 0">${h(std.subject)}${std.standard_code?' '+h(std.standard_code):''} · ${h(std.standard)}<br>
-  연결 단원: ${(std.units||[]).map(id=>h(unitName(id))).join(', ')} · 상 ${counts.상}명 · 중 ${counts.중}명 · 하 ${counts.하}명 · 근거 부족 ${counts.부족}명 · 확정 ${confirmed.length}명</p>
+  연결 단원: ${(std.units||[]).map(id=>h(unitName(id))).join(', ')} · 상 ${counts.상}명 · 중 ${counts.중}명 · 하 ${counts.하}명 · 근거 부족 ${counts.부족}명</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px">
+    <b>진행 상황: 전체 ${evs.length}명 중 저장 ${savedCount}명 · 확정 ${confirmed.length}명</b>
+    <span aria-hidden="true" style="flex:1 1 120px;min-width:100px;height:10px;border-radius:999px;background:var(--line);overflow:hidden"><span style="display:block;height:100%;width:${evs.length?Math.round(confirmed.length/evs.length*100):0}%;background:linear-gradient(90deg,#FF7BAC,#8B7CF6)"></span></span>
+    <label style="display:flex;gap:6px;align-items:center;font-weight:700;min-height:44px">
+      <input type="checkbox" id="as-res-todo" ${R.onlyTodo?'checked':''} style="width:20px;height:20px"> 아직 안 한 학생만 보기</label>
+  </div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
     <button type="button" id="as-res-saveall" ${R.busy?'disabled':''}>바뀐 항목 모두 저장</button>
     <button type="button" class="ghost" id="as-res-aiall" ${R.aiAll?'disabled':''}>${R.aiAll?'AI 문장 만드는 중 '+R.aiAll.done+'/'+R.aiAll.total+'명…':'AI로 전체 문장 만들기'}</button>
@@ -690,7 +715,7 @@ function resultSec(inp){
     <button type="button" class="ghost" id="as-res-neis" ${confirmed.length?'':'disabled'}>NEIS용 줄 복사</button>
     <button type="button" class="ghost" id="as-res-csv" ${confirmed.length?'':'disabled'}>CSV 내려받기</button>
   </div>
-  <div style="display:grid;gap:12px;margin-top:12px">${main.map(rowHtml).join('')||'<div class="empty">근거가 있는 학생이 없어요.</div>'}</div>
+  <div style="display:grid;gap:12px;margin-top:12px">${main.map(rowHtml).join('')||`<div class="empty">${R.onlyTodo?'남은 학생이 없어요. 모두 확정·저장했어요.':'근거가 있는 학생이 없어요.'}</div>`}</div>
   ${lack.length?`<h3 style="margin:16px 0 8px">근거 부족 학생 ${lack.length}명</h3>
   <div style="display:grid;gap:12px">${lack.map(rowHtml).join('')}</div>`:''}
   </section>`;
@@ -722,6 +747,12 @@ function bindResults(){
     // 예시 선택은 편집 칸만 바꾼다. 저장된 문장은 저장 버튼을 눌러야 바뀐다.
     e.text=opt.text;e.confirmed=false;
     e.status=opt.label+' 예시를 골랐어요. 수정한 뒤 확정해 주세요';view()});
+  document.querySelectorAll('[data-res-fold]').forEach(b=>b.onclick=()=>{
+    R.folded[+b.dataset.resFold]=true;view()});
+  document.querySelectorAll('[data-res-unfold]').forEach(b=>b.onclick=()=>{
+    R.folded[+b.dataset.resUnfold]=false;view()});
+  const todo=document.getElementById('as-res-todo');
+  if(todo)todo.onchange=()=>{R.onlyTodo=todo.checked;view()};
   document.querySelectorAll('[data-res-save]').forEach(b=>b.onclick=async()=>{
     R.busy=true;view();await resSaveRow(+b.dataset.resSave);R.busy=false;view()});
   document.querySelectorAll('[data-res-regen]').forEach(b=>b.onclick=()=>{
@@ -735,7 +766,8 @@ function bindResults(){
   if(aiAll)aiAll.onclick=async()=>{
     // 이미 AI 예시를 받은 학생과 근거 부족 학생은 건너뛰고, 한 명씩 순차 호출한다.
     const targets=resEvidence(std).filter(ev=>R.edits[ev.no]
-      &&R.edits[ev.no].level!=='부족'&&!R.aiOpts[ev.no]);
+      &&R.edits[ev.no].level!=='부족'&&!R.aiOpts[ev.no]
+      &&!(R.saved[ev.no]&&!resDirty(ev.no)&&R.edits[ev.no].confirmed));
     if(!targets.length){R.msg='AI 예시를 만들 학생이 없어요. 이미 만든 학생은 건너뛰었어요.';view();return}
     R.aiAll={done:0,total:targets.length};R.msg='';R.err='';view();
     let ok=0;
@@ -754,7 +786,7 @@ function bindResults(){
     if(R.armDel!==no){R.armDel=no;view();return}
     R.armDel=null;R.busy=true;view();
     try{await call('cv_assessment_result_delete',{p_class:A.cls,p_pw:A.pw,p_standard_id:R.stdId,p_no:no});
-      delete R.saved[no];const ev=evMap[no];
+      delete R.saved[no];R.folded[no]=false;const ev=evMap[no];
       R.edits[no]={level:ev.level,text:resDraft(std,ev),confirmed:false,status:'저장을 지웠어요'}}
     catch(err){R.err=asmtErr(err)}
     R.busy=false;view()});
