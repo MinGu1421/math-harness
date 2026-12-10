@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p5">
-<link rel="stylesheet" href="css/theme.css?v=20261210p5">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p6">
+<link rel="stylesheet" href="css/theme.css?v=20261210p6">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p5"></script>
-<script src="js/lib/dg.js?v=20261210p5"></script><script src="js/lib/dg2.js?v=20261210p5"></script><script src="js/content/c1.js?v=20261210p5"></script><script src="js/content/c2.js?v=20261210p5"></script><script src="js/content/c3.js?v=20261210p5"></script><script src="js/content/c4.js?v=20261210p5"></script><script src="js/content/c5.js?v=20261210p5"></script><script src="js/content/c6.js?v=20261210p5"></script><script src="js/content/c7.js?v=20261210p5"></script><script src="js/content/c8.js?v=20261210p5"></script><script src="js/content/c9.js?v=20261210p5"></script><script src="js/content/c10.js?v=20261210p5"></script><script src="js/content/c11.js?v=20261210p5"></script><script src="js/content/c12.js?v=20261210p5"></script><script src="js/content/c13.js?v=20261210p5"></script><script src="js/content/c14.js?v=20261210p5"></script><script src="js/content/c15.js?v=20261210p5"></script><script src="js/content/c16.js?v=20261210p5"></script><script src="js/content/c17.js?v=20261210p5"></script><script src="js/content/c18.js?v=20261210p5"></script><script src="js/content/c19.js?v=20261210p5"></script><script src="js/content/c20.js?v=20261210p5"></script><script src="js/content/c21.js?v=20261210p5"></script><script src="js/content/c22.js?v=20261210p5"></script>
-<script src="js/content/c23.js?v=20261210p5"></script>
-<script src="js/content/c24.js?v=20261210p5"></script>
-<script src="js/content/c25.js?v=20261210p5"></script>
-<script src="js/content/c26.js?v=20261210p5"></script>
-<script src="js/content/c27.js?v=20261210p5"></script>
+<script src="js/lib/config.js?v=20261210p6"></script>
+<script src="js/lib/dg.js?v=20261210p6"></script><script src="js/lib/dg2.js?v=20261210p6"></script><script src="js/content/c1.js?v=20261210p6"></script><script src="js/content/c2.js?v=20261210p6"></script><script src="js/content/c3.js?v=20261210p6"></script><script src="js/content/c4.js?v=20261210p6"></script><script src="js/content/c5.js?v=20261210p6"></script><script src="js/content/c6.js?v=20261210p6"></script><script src="js/content/c7.js?v=20261210p6"></script><script src="js/content/c8.js?v=20261210p6"></script><script src="js/content/c9.js?v=20261210p6"></script><script src="js/content/c10.js?v=20261210p6"></script><script src="js/content/c11.js?v=20261210p6"></script><script src="js/content/c12.js?v=20261210p6"></script><script src="js/content/c13.js?v=20261210p6"></script><script src="js/content/c14.js?v=20261210p6"></script><script src="js/content/c15.js?v=20261210p6"></script><script src="js/content/c16.js?v=20261210p6"></script><script src="js/content/c17.js?v=20261210p6"></script><script src="js/content/c18.js?v=20261210p6"></script><script src="js/content/c19.js?v=20261210p6"></script><script src="js/content/c20.js?v=20261210p6"></script><script src="js/content/c21.js?v=20261210p6"></script><script src="js/content/c22.js?v=20261210p6"></script>
+<script src="js/content/c23.js?v=20261210p6"></script>
+<script src="js/content/c24.js?v=20261210p6"></script>
+<script src="js/content/c25.js?v=20261210p6"></script>
+<script src="js/content/c26.js?v=20261210p6"></script>
+<script src="js/content/c27.js?v=20261210p6"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -153,7 +153,8 @@ let SSORT='no';
 /* 수행평가: 성취기준 입력과 단원 매핑 (문장 생성·근거 집계는 다음 단계) */
 const ASMT={list:null,loading:false,busy:false,msg:'',err:'',sem:null,armDel:null,
   f:{id:null,subject:'수학',code:'',standard:'',element:'',units:[]},
-  pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:''}};
+  pdf:{busy:false,saving:false,msg:'',err:'',rows:null,fileName:''},
+  res:{stdId:null,roster:null,saved:{},edits:{},loading:false,busy:false,msg:'',err:'',armDel:null}};
 const asmtErr=e=>/cv_assessment|function|schema cache|404/.test(e.message)?'수행평가 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0013 적용 뒤 사용할 수 있어요)':/wrong/.test(e.message)?'비밀번호가 맞지 않아요. 다시 로그인해 주세요.':/bad assessment units/.test(e.message)?'연결할 단원을 하나 이상 골라 주세요.':/bad assessment/.test(e.message)?'입력 길이를 확인해 주세요. 성취기준은 500자까지예요.':/unknown assessment/.test(e.message)?'이미 지워진 항목이에요. 목록을 새로 불러왔어요.':'서버에 연결할 수 없어요.';
 async function asmtLoad(){if(ASMT.loading)return;ASMT.loading=true;
   try{ASMT.list=await call('cv_assessment_list',{p_class:A.cls,p_pw:A.pw});ASMT.err=''}
@@ -170,12 +171,12 @@ function assessSec(){
   const list=(ASMT.list||[]).map(a=>`<div style="border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--paper)">
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
       <span><span class="tag" style="background:var(--penbg);color:var(--pen);border:0;padding:3px 10px">${h(a.subject)}</span>${a.standard_code?` <b>${h(a.standard_code)}</b>`:''}</span>
-      <span><button type="button" class="ghost" data-asmt-edit="${a.id}">수정</button> <button type="button" class="ghost" data-asmt-del="${a.id}">${ASMT.armDel===a.id?'정말 지울까요? 한 번 더 누르기':'삭제'}</button></span></div>
+      <span><button type="button" data-asmt-open="${a.id}">근거·문장 보기</button> <button type="button" class="ghost" data-asmt-edit="${a.id}">수정</button> <button type="button" class="ghost" data-asmt-del="${a.id}">${ASMT.armDel===a.id?'정말 지울까요? 한 번 더 누르기':'삭제'}</button></span></div>
     <div style="margin-top:8px;font-weight:700">${h(a.standard)}</div>
     ${a.element?`<div class="muted" style="margin-top:4px;white-space:pre-wrap">평가요소: ${h(a.element)}</div>`:''}
     <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${(a.units||[]).map(id=>`<span class="tag blue" style="margin:0;padding:3px 10px">${h(unitName(id))}</span>`).join('')||'<span class="muted">연결된 단원이 없어요</span>'}</div></div>`).join('');
   return pdfSec(inp)+`<section class="card"><h2>수행평가 성취기준</h2>
-  <p class="muted">성취기준과 평가요소를 입력하고 관련 단원을 연결해 두면, 다음 단계에서 학생별 근거와 문장 초안을 만들 수 있어요.</p>
+  <p class="muted">성취기준과 평가요소를 입력하고 관련 단원을 연결해 두면, 아래에서 학생별 근거와 문장 초안을 만들 수 있어요.</p>
   <form id="asmtf" style="display:grid;gap:4px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
       <span><label for="as-subject">과목</label><input id="as-subject" maxlength="20" value="${h(f.subject)}" style="${inp}"></span>
@@ -195,7 +196,7 @@ function assessSec(){
       ${f.id?'<button type="button" class="ghost" id="as-cancel">새로 입력하기</button>':''}</div>
   </form></section>
   <section class="card"><h2>저장된 성취기준 <span class="muted">(${(ASMT.list||[]).length}개)</span></h2>
-  ${ASMT.list===null?'<div class="empty">불러오는 중…</div>':list?`<div style="display:grid;gap:12px">${list}</div>`:'<div class="empty">아직 저장한 성취기준이 없어요. 위에서 첫 성취기준을 입력해 보세요.</div>'}</section>`;
+  ${ASMT.list===null?'<div class="empty">불러오는 중…</div>':list?`<div style="display:grid;gap:12px">${list}</div>`:'<div class="empty">아직 저장한 성취기준이 없어요. 위에서 첫 성취기준을 입력해 보세요.</div>'}</section>`+resultSec(inp);
 }
 
 /* 수행평가계획 PDF: 글자는 브라우저에서 pdf.js로 뽑고, 파일은 서버에 저장하지 않는다.
@@ -320,8 +321,262 @@ function bindPdf(){
     view();if(ASMT.list===null)asmtLoad();
   };
 }
+
+/* 수행평가 2단계: 학생별 근거 표, 규칙 기반 문장 초안, 교사 확정, 내보내기.
+   근거는 대시보드가 이미 불러온 DATA(mh_events)에서 계산한다. 이름은 표시용으로만 쓴다.
+   수준 판정 기준은 RES_LEVEL, 문장 틀은 RES_TPL에서 바꾼다. */
+const RES_LEVEL={lackTry:0.3,highPass:0.9,midPass:0.6,highScore:0.9,exam:0.8};
+const RES_TPL={
+'상':[
+ '{unit}에서 {element}를 정확히 수행하며, 풀이 과정을 근거를 들어 설명할 수 있음.',
+ '{element}를 스스로 해결하고, {best} 차시에서는 흔들림 없이 정답을 찾아냄.',
+ '{unit}의 핵심 개념을 잘 이해하여 {element}를 능숙하게 수행함.',
+ '{best} 차시를 비롯한 여러 차시에서 높은 성취를 보이며 {element}를 자신 있게 수행함.'],
+'중':[
+ '{unit}에서 {element}를 대체로 수행할 수 있으며, 익숙한 문제에서는 풀이 과정을 설명할 수 있음.',
+ '{element}의 기본 방법을 이해하고 있으며, {best} 차시에서는 스스로 문제를 해결함.',
+ '{unit} 학습에 꾸준히 참여하여 {element}를 수행할 수 있게 되었음.',
+ '{element}를 수행하는 데 필요한 개념을 이해하고, 연습을 통해 정확도가 높아지고 있음.'],
+'하':[
+ '{unit}에서 {element}의 기본 개념을 이해하는 중이며, 안내가 있으면 문제를 해결할 수 있음.',
+ '{element}를 수행하기 위해 노력하고 있으며, 기초 개념을 다지는 연습이 더 필요함.',
+ '{best} 차시에서는 도움을 받아 문제를 해결하였고, {element}의 기본 방법을 익혀 가는 중임.',
+ '{unit}의 기초 내용을 학습 중이며, 단계별 안내와 반복 연습을 통해 성취가 기대됨.']};
+const RES_SECOND={
+ explain:'자신의 풀이를 말로 설명하는 활동에서도 개념을 연결해 표현함.',
+ growth:'처음보다 점수가 오르는 등 연습을 통해 성장하는 모습이 보임.',
+ steady:'어려운 차시도 포기하지 않고 다시 도전하여 통과함.',
+ exam:'단원 평가에서도 학습 내용을 잘 적용함.',
+ plain:'수업 활동에 성실히 참여함.'};
+function resStd(){return (ASMT.list||[]).find(a=>a.id===ASMT.res.stdId)||null}
+function resEvidence(std){
+  const stages=ST.filter(t=>(std.units||[]).includes(t.u)),ids=new Set(stages.map(t=>t.id));
+  const roster=ASMT.res.roster&&ASMT.res.roster.length?ASMT.res.roster
+    :analyze().map(s=>({no:s.no,name:s.name||''}));
+  return roster.map(stu=>{
+    const ev=DATA.filter(e=>e.student_no===stu.no);
+    const quiz={},expl={};let tries=0,examBest=null;
+    for(const e of ev){
+      if(e.kind==='quiz'&&ids.has(e.stage)){tries++;
+        const q=quiz[e.stage]||(quiz[e.stage]={tries:0,passed:false,first:null,best:0,total:e.total||0});
+        q.tries++;if(e.passed)q.passed=true;
+        const r=e.total?(e.score||0)/e.total:0;if(q.first===null)q.first=r;q.best=Math.max(q.best,r);q.total=e.total||q.total}
+      if(e.kind==='explain'&&ids.has(e.stage)){
+        const x=expl[e.stage]||(expl[e.stage]={tries:0,passed:false,helped:false});
+        x.tries++;if(e.passed){x.passed=true;if(e.detail?.helped)x.helped=true}}
+      if(e.kind==='exam'&&e.detail?.per){for(const u of (std.units||[])){
+        const p=e.detail.per[u];if(Array.isArray(p)&&p[1]>0){
+          const r=p[0]/p[1];examBest=examBest===null?r:Math.max(examBest,r)}}}
+    }
+    const attempted=Object.keys(quiz).length,passed=Object.values(quiz).filter(q=>q.passed).length;
+    const qs=Object.values(quiz);
+    const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+    const firstAvg=avg(qs.map(q=>q.first??0)),bestAvg=avg(qs.map(q=>q.best));
+    const exPass=Object.values(expl).filter(x=>x.passed).length;
+    const exTry=Object.keys(expl).length;
+    const bestStage=stages.filter(t=>quiz[t.id]?.passed)
+      .sort((a,b)=>(quiz[b.id].best-quiz[a.id].best))[0]
+      ||stages.filter(t=>quiz[t.id]).sort((a,b)=>(quiz[b.id].best-quiz[a.id].best))[0]||null;
+    const total=stages.length,passRatio=total?passed/total:0,tryRatio=total?attempted/total:0;
+    let level;
+    if(!total||tryRatio<RES_LEVEL.lackTry)level='부족';
+    else if(passRatio>=RES_LEVEL.highPass&&(exPass>0||(examBest!==null&&examBest>=RES_LEVEL.exam)||(bestAvg!==null&&bestAvg>=RES_LEVEL.highScore)))level='상';
+    else if(passRatio>=RES_LEVEL.midPass)level='중';
+    else level='하';
+    return{no:stu.no,name:stu.name||'',total,attempted,passed,tries,passRatio,tryRatio,
+      firstAvg,bestAvg,exPass,exTry,examBest,bestTitle:bestStage?bestStage.t:'',level,
+      growth:(firstAvg!==null&&bestAvg!==null)?bestAvg-firstAvg:0};
+  }).sort((a,b)=>a.no-b.no);
+}
+function resDraft(std,ev,level){
+  const lv=level||ev.level;if(lv==='부족')return'';
+  const units=(std.units||[]).map(id=>UID[id]?.t).filter(Boolean);
+  const unit=units.length?units.join('·')+' 단원':'해당 단원';
+  const element=(std.element||'').trim().split('\n')[0]
+    ||(std.standard||'').trim().replace(/[.。]$/,'');
+  const tpl=RES_TPL[lv][Math.abs(ev.no*7+(std.id||0))%RES_TPL[lv].length];
+  let s=tpl.replace('{unit}',unit).replace('{element}',element)
+    .replace('{best}',ev.bestTitle||unit);
+  const second=ev.exPass>0?RES_SECOND.explain
+    :ev.growth>=0.2?RES_SECOND.growth
+    :(ev.examBest!==null&&ev.examBest>=RES_LEVEL.exam)?RES_SECOND.exam
+    :ev.tries>ev.passed&&ev.passRatio>=0.5?RES_SECOND.steady:RES_SECOND.plain;
+  return s+' '+second;
+}
+async function resLoad(stdId){
+  const R=ASMT.res;R.stdId=stdId;R.loading=true;R.err='';R.msg='';view();
+  try{
+    const [roster,results]=await Promise.all([
+      call('cv_assessment_roster',{p_class:A.cls,p_pw:A.pw}),
+      call('cv_assessment_results_list',{p_class:A.cls,p_pw:A.pw,p_standard_id:stdId})]);
+    R.roster=roster||[];R.saved={};
+    (results||[]).forEach(r=>{R.saved[r.student_no]=r});
+    const std=resStd();R.edits={};
+    if(std)for(const ev of resEvidence(std)){
+      const sv=R.saved[ev.no];
+      R.edits[ev.no]=sv?{level:sv.level,text:sv.sentence||'',confirmed:!!sv.confirmed,status:'저장됨'}
+        :{level:ev.level,text:resDraft(std,ev),confirmed:false,status:''};
+    }
+  }catch(e){
+    R.roster=R.roster||[];R.saved={};R.edits={};
+    const std=resStd();
+    if(std)for(const ev of resEvidence(std))
+      R.edits[ev.no]={level:ev.level,text:resDraft(std,ev),confirmed:false,status:''};
+    R.err=/cv_assessment|function|schema cache|404/.test(e.message)
+      ?'문장 저장 기능이 아직 준비되지 않았어요. (마이그레이션 0016 적용 뒤 저장할 수 있어요) 근거와 초안은 볼 수 있어요.'
+      :asmtErr(e);
+  }
+  R.loading=false;view();
+}
+function resDirty(no){
+  const R=ASMT.res,e=R.edits[no],sv=R.saved[no];if(!e)return false;
+  if(!sv)return !!(e.text.trim()||e.confirmed);
+  return e.level!==sv.level||e.text!==(sv.sentence||'')||e.confirmed!==!!sv.confirmed;
+}
+async function resSaveRow(no){
+  const R=ASMT.res,e=R.edits[no];if(!e)return false;
+  if(e.confirmed&&(!e.text.trim()||e.level==='부족')){
+    e.status='확정하려면 수준과 문장이 필요해요';return false}
+  try{
+    const r=await call('cv_assessment_result_save',{p_class:A.cls,p_pw:A.pw,
+      p_standard_id:R.stdId,p_no:no,p_level:e.level,p_sentence:e.text.trim(),
+      p_confirmed:e.confirmed});
+    R.saved[no]=r;e.status='저장했어요';return true;
+  }catch(err){e.status='저장 실패: '+asmtErr(err);return false}
+}
+const resCopy=async text=>{
+  try{await navigator.clipboard.writeText(text);return true}
+  catch(e){const t=document.createElement('textarea');t.value=text;
+    document.body.appendChild(t);t.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    t.remove();return ok}
+};
+function resultSec(inp){
+  const R=ASMT.res,list=ASMT.list||[];
+  if(!list.length)return'';
+  const std=resStd();
+  const head=`<section class="card"><h2>학생별 근거와 문장 초안</h2>
+  <p class="muted">성취기준을 고르면 연결 단원의 기록으로 근거를 모으고 문장 초안을 만들어요. 초안입니다. 관찰 내용을 더해 수정하고 확정해 주세요. 확정 전 문장은 내보내기에 포함되지 않아요.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <select id="as-res-std" style="${inp};width:auto;max-width:100%">
+      <option value="">성취기준 고르기</option>
+      ${list.map(a=>`<option value="${a.id}" ${R.stdId===a.id?'selected':''}>${h(a.subject)}${a.standard_code?' '+h(a.standard_code):''} · ${h((a.standard||'').slice(0,40))}</option>`).join('')}
+    </select>
+    ${R.loading?'<span aria-live="polite">근거를 모으는 중이에요…</span>':''}</div>
+  <div class="err" role="alert">${h(R.err)}</div>
+  ${R.msg?`<div style="color:var(--ok);font-size:14px" aria-live="polite">${h(R.msg)}</div>`:''}`;
+  if(!std)return head+'</section>';
+  const evs=resEvidence(std);
+  const confirmed=evs.filter(ev=>R.edits[ev.no]?.confirmed&&!resDirty(ev.no));
+  const counts={상:0,중:0,하:0,부족:0};evs.forEach(ev=>counts[ev.level]++);
+  const pct=v=>v===null||v===undefined?'—':Math.round(v*100)+'%';
+  const rowHtml=ev=>{
+    const e=R.edits[ev.no]||{level:ev.level,text:'',confirmed:false,status:''};
+    const lack=ev.level==='부족';
+    return `<div style="border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--paper);display:grid;gap:8px;${lack?'opacity:.85':''}">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+      <b>${ev.no}번 ${h(ev.name)}</b>
+      <span class="tag" style="margin:0;padding:3px 10px;background:${lack?'var(--penbg)':'var(--lv)'};color:${lack?'var(--pen)':'var(--blue)'};border:0">${lack?'근거 부족':'수준 '+ev.level}</span></div>
+    <div class="muted">근거: 통과 ${ev.passed}/${ev.total}차시 · 시도한 차시 ${ev.attempted}개 · 제출 ${ev.tries}번 · 점수 비율 ${pct(ev.bestAvg)} · 설명 통과 ${ev.exPass}/${ev.exTry}차시${ev.examBest!==null?' · 시험 단원 '+pct(ev.examBest):''}${ev.bestTitle?' · 잘한 차시 '+h(ev.bestTitle):''}</div>
+    ${lack?`<div class="muted">기록이 적어 문장을 만들지 않았어요. 관찰 내용을 직접 쓰거나 수준을 골라 문장을 만들 수 있어요.</div>`:''}
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <label>수준 <select data-res-level="${ev.no}" style="${inp};width:auto;padding:6px 10px">
+        ${['상','중','하','부족'].map(l=>`<option value="${l}" ${e.level===l?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label style="display:flex;gap:6px;align-items:center;font-weight:700">
+        <input type="checkbox" data-res-conf="${ev.no}" ${e.confirmed?'checked':''} style="width:20px;height:20px"> 확정</label>
+      <span class="muted">${e.text.length}자${resDirty(ev.no)?' · 저장 안 됨':''}${e.status?' · '+h(e.status):''}</span></div>
+    <textarea data-res-text="${ev.no}" rows="3" maxlength="1000" placeholder="${lack?'관찰 내용을 직접 써 주세요':'문장 초안을 수정해 주세요'}" style="${inp}">${h(e.text)}</textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button type="button" data-res-save="${ev.no}" ${R.busy?'disabled':''}>저장</button>
+      <button type="button" class="ghost" data-res-regen="${ev.no}">초안 다시 만들기</button>
+      <button type="button" class="ghost" data-res-copy="${ev.no}" ${e.confirmed&&!resDirty(ev.no)?'':'disabled'}>문장 복사</button>
+      ${R.saved[ev.no]?`<button type="button" class="ghost" data-res-del="${ev.no}">${R.armDel===ev.no?'정말 지울까요? 한 번 더 누르기':'저장 지우기'}</button>`:''}
+    </div></div>`;
+  };
+  const main=evs.filter(ev=>ev.level!=='부족'),lack=evs.filter(ev=>ev.level==='부족');
+  return head+`
+  <p class="muted" style="margin:10px 0 0">${h(std.subject)}${std.standard_code?' '+h(std.standard_code):''} · ${h(std.standard)}<br>
+  연결 단원: ${(std.units||[]).map(id=>h(unitName(id))).join(', ')} · 상 ${counts.상}명 · 중 ${counts.중}명 · 하 ${counts.하}명 · 근거 부족 ${counts.부족}명 · 확정 ${confirmed.length}명</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+    <button type="button" id="as-res-saveall" ${R.busy?'disabled':''}>바뀐 항목 모두 저장</button>
+    <button type="button" class="ghost" id="as-res-copyall" ${confirmed.length?'':'disabled'}>확정 문장 전체 복사</button>
+    <button type="button" class="ghost" id="as-res-neis" ${confirmed.length?'':'disabled'}>NEIS용 줄 복사</button>
+    <button type="button" class="ghost" id="as-res-csv" ${confirmed.length?'':'disabled'}>CSV 내려받기</button>
+  </div>
+  <div style="display:grid;gap:12px;margin-top:12px">${main.map(rowHtml).join('')||'<div class="empty">근거가 있는 학생이 없어요.</div>'}</div>
+  ${lack.length?`<h3 style="margin:16px 0 8px">근거 부족 학생 ${lack.length}명</h3>
+  <div style="display:grid;gap:12px">${lack.map(rowHtml).join('')}</div>`:''}
+  </section>`;
+}
+function bindResults(){
+  const R=ASMT.res,sel=document.getElementById('as-res-std');
+  if(!sel)return;
+  sel.onchange=()=>{const id=+sel.value;if(id)resLoad(id);else{R.stdId=null;R.edits={};R.saved={};view()}};
+  document.querySelectorAll('[data-asmt-open]').forEach(b=>b.onclick=()=>resLoad(+b.dataset.asmtOpen));
+  const std=resStd();if(!std)return;
+  const evMap={};resEvidence(std).forEach(ev=>evMap[ev.no]=ev);
+  document.querySelectorAll('[data-res-text]').forEach(el=>{el.oninput=()=>{
+    const e=R.edits[+el.dataset.resText];if(e)e.text=el.value}});
+  document.querySelectorAll('[data-res-level]').forEach(el=>{el.onchange=()=>{
+    const no=+el.dataset.resLevel,e=R.edits[no];if(!e)return;
+    e.level=el.value;
+    if(e.level==='부족')e.confirmed=false;
+    else if(!e.text.trim())e.text=resDraft(std,evMap[no],e.level);
+    view()}});
+  document.querySelectorAll('[data-res-conf]').forEach(el=>{el.onchange=()=>{
+    const e=R.edits[+el.dataset.resConf];if(e)e.confirmed=el.checked;view()}});
+  document.querySelectorAll('[data-res-save]').forEach(b=>b.onclick=async()=>{
+    R.busy=true;view();await resSaveRow(+b.dataset.resSave);R.busy=false;view()});
+  document.querySelectorAll('[data-res-regen]').forEach(b=>b.onclick=()=>{
+    const no=+b.dataset.resRegen,e=R.edits[no];if(!e)return;
+    e.text=resDraft(std,evMap[no],e.level==='부족'?evMap[no].level:e.level);
+    if(evMap[no].level!=='부족'&&e.level==='부족')e.level=evMap[no].level;
+    e.confirmed=false;e.status='초안을 다시 만들었어요';view()});
+  document.querySelectorAll('[data-res-copy]').forEach(b=>b.onclick=async()=>{
+    const e=R.edits[+b.dataset.resCopy];
+    R.msg=await resCopy(e.text)?'문장을 복사했어요.':'복사하지 못했어요.';view()});
+  document.querySelectorAll('[data-res-del]').forEach(b=>b.onclick=async()=>{
+    const no=+b.dataset.resDel;
+    if(R.armDel!==no){R.armDel=no;view();return}
+    R.armDel=null;R.busy=true;view();
+    try{await call('cv_assessment_result_delete',{p_class:A.cls,p_pw:A.pw,p_standard_id:R.stdId,p_no:no});
+      delete R.saved[no];const ev=evMap[no];
+      R.edits[no]={level:ev.level,text:resDraft(std,ev),confirmed:false,status:'저장을 지웠어요'}}
+    catch(err){R.err=asmtErr(err)}
+    R.busy=false;view()});
+  const confirmedRows=()=>resEvidence(std)
+    .filter(ev=>R.edits[ev.no]?.confirmed&&!resDirty(ev.no))
+    .map(ev=>({no:ev.no,name:ev.name,level:R.edits[ev.no].level,text:R.edits[ev.no].text.trim()}));
+  const saveAll=document.getElementById('as-res-saveall');
+  if(saveAll)saveAll.onclick=async()=>{
+    const targets=Object.keys(R.edits).map(Number).filter(resDirty);
+    if(!targets.length){R.msg='바뀐 항목이 없어요.';view();return}
+    R.busy=true;R.msg='';view();let ok=0;
+    for(const no of targets)if(await resSaveRow(no))ok++;
+    R.busy=false;R.msg=`${ok}개를 저장했어요.`;view()};
+  const copyAll=document.getElementById('as-res-copyall');
+  if(copyAll)copyAll.onclick=async()=>{
+    const rows=confirmedRows();
+    R.msg=await resCopy(rows.map(r=>`${r.no}\t${r.name}\t${r.level}\t${r.text}`).join('\n'))
+      ?`확정 문장 ${rows.length}개를 복사했어요.`:'복사하지 못했어요.';view()};
+  const neis=document.getElementById('as-res-neis');
+  if(neis)neis.onclick=async()=>{
+    const rows=confirmedRows();
+    R.msg=await resCopy(rows.map(r=>r.text).join('\n'))
+      ?`NEIS용으로 확정 문장 ${rows.length}줄을 복사했어요. 번호 순서를 확인해 주세요.`:'복사하지 못했어요.';view()};
+  const csv=document.getElementById('as-res-csv');
+  if(csv)csv.onclick=()=>{
+    const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const out=[['번호','이름','과목','성취기준 코드','수준','확정 문장'].map(c).join(',')];
+    confirmedRows().forEach(r=>out.push([r.no,r.name,std.subject,std.standard_code||'',r.level,r.text].map(c).join(',')));
+    const b=new Blob(['﻿'+out.join('\r\n')],{type:'text/csv'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);
+    a.download=`수행평가_${A.cls}_${(std.standard_code||std.subject).replace(/[\\/:*?"<>|]/g,'')}.csv`;
+    document.body.appendChild(a);a.click();a.remove()};
+}
+
 function bindAssess(){
-  bindPdf();
+  bindPdf();bindResults();
   const $=id=>document.getElementById(id),f=ASMT.f;
   const keep=()=>{f.subject=$('as-subject').value;f.code=$('as-code').value;f.standard=$('as-standard').value;f.element=$('as-element').value};
   ['as-subject','as-code','as-standard','as-element'].forEach(id=>$(id).oninput=keep);
