@@ -7,18 +7,18 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261210p11">
-<link rel="stylesheet" href="css/theme.css?v=20261210p11">
+<link rel="stylesheet" href="css/dashboard.css?v=20261210p12">
+<link rel="stylesheet" href="css/theme.css?v=20261210p12">
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261210p11"></script>
-<script src="js/lib/dg.js?v=20261210p11"></script><script src="js/lib/dg2.js?v=20261210p11"></script><script src="js/content/c1.js?v=20261210p11"></script><script src="js/content/c2.js?v=20261210p11"></script><script src="js/content/c3.js?v=20261210p11"></script><script src="js/content/c4.js?v=20261210p11"></script><script src="js/content/c5.js?v=20261210p11"></script><script src="js/content/c6.js?v=20261210p11"></script><script src="js/content/c7.js?v=20261210p11"></script><script src="js/content/c8.js?v=20261210p11"></script><script src="js/content/c9.js?v=20261210p11"></script><script src="js/content/c10.js?v=20261210p11"></script><script src="js/content/c11.js?v=20261210p11"></script><script src="js/content/c12.js?v=20261210p11"></script><script src="js/content/c13.js?v=20261210p11"></script><script src="js/content/c14.js?v=20261210p11"></script><script src="js/content/c15.js?v=20261210p11"></script><script src="js/content/c16.js?v=20261210p11"></script><script src="js/content/c17.js?v=20261210p11"></script><script src="js/content/c18.js?v=20261210p11"></script><script src="js/content/c19.js?v=20261210p11"></script><script src="js/content/c20.js?v=20261210p11"></script><script src="js/content/c21.js?v=20261210p11"></script><script src="js/content/c22.js?v=20261210p11"></script>
-<script src="js/content/c23.js?v=20261210p11"></script>
-<script src="js/content/c24.js?v=20261210p11"></script>
-<script src="js/content/c25.js?v=20261210p11"></script>
-<script src="js/content/c26.js?v=20261210p11"></script>
-<script src="js/content/c27.js?v=20261210p11"></script>
+<script src="js/lib/config.js?v=20261210p12"></script>
+<script src="js/lib/dg.js?v=20261210p12"></script><script src="js/lib/dg2.js?v=20261210p12"></script><script src="js/content/c1.js?v=20261210p12"></script><script src="js/content/c2.js?v=20261210p12"></script><script src="js/content/c3.js?v=20261210p12"></script><script src="js/content/c4.js?v=20261210p12"></script><script src="js/content/c5.js?v=20261210p12"></script><script src="js/content/c6.js?v=20261210p12"></script><script src="js/content/c7.js?v=20261210p12"></script><script src="js/content/c8.js?v=20261210p12"></script><script src="js/content/c9.js?v=20261210p12"></script><script src="js/content/c10.js?v=20261210p12"></script><script src="js/content/c11.js?v=20261210p12"></script><script src="js/content/c12.js?v=20261210p12"></script><script src="js/content/c13.js?v=20261210p12"></script><script src="js/content/c14.js?v=20261210p12"></script><script src="js/content/c15.js?v=20261210p12"></script><script src="js/content/c16.js?v=20261210p12"></script><script src="js/content/c17.js?v=20261210p12"></script><script src="js/content/c18.js?v=20261210p12"></script><script src="js/content/c19.js?v=20261210p12"></script><script src="js/content/c20.js?v=20261210p12"></script><script src="js/content/c21.js?v=20261210p12"></script><script src="js/content/c22.js?v=20261210p12"></script>
+<script src="js/content/c23.js?v=20261210p12"></script>
+<script src="js/content/c24.js?v=20261210p12"></script>
+<script src="js/content/c25.js?v=20261210p12"></script>
+<script src="js/content/c26.js?v=20261210p12"></script>
+<script src="js/content/c27.js?v=20261210p12"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -168,13 +168,12 @@ function assessSec(){
   const inp='width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:inherit';
   const unitBtns=UNITS.filter(u=>(u.sem||'5-1')===ASMT.sem).map(u=>{const on=sel.has(u.id);
     return `<button type="button" data-asmt-unit="${u.id}" aria-pressed="${on}" style="border-radius:999px;padding:8px 14px;min-height:44px;border:2px solid ${on?'var(--blue)':'var(--line)'};background:${on?'var(--lv)':'var(--paper)'};color:var(--ink);font-weight:${on?'700':'500'};box-shadow:0 3px 0 ${on?'var(--lvsh)':'var(--line)'}">${on?'✓ ':''}${h(u.no)} ${h(u.t)} <span class="muted">${byUnit(u.id).length}차시</span></button>`}).join(' ');
-  const list=(ASMT.list||[]).map(a=>`<div style="border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--paper)">
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
-      <span><span class="tag" style="background:var(--penbg);color:var(--pen);border:0;padding:3px 10px">${h(a.subject)}</span>${a.standard_code?` <b>${h(a.standard_code)}</b>`:''}</span>
-      <span><button type="button" data-asmt-open="${a.id}">근거·문장 보기</button> <button type="button" class="ghost" data-asmt-edit="${a.id}">수정</button> <button type="button" class="ghost" data-asmt-del="${a.id}">${ASMT.armDel===a.id?'정말 지울까요? 한 번 더 누르기':'삭제'}</button></span></div>
-    <div style="margin-top:8px;font-weight:700">${h(a.standard)}</div>
-    ${a.element?`<div class="muted" style="margin-top:4px;white-space:pre-wrap">평가요소: ${h(a.element)}</div>`:''}
-    <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${(a.units||[]).map(id=>`<span class="tag blue" style="margin:0;padding:3px 10px">${h(unitName(id))}</span>`).join('')||'<span class="muted">연결된 단원이 없어요</span>'}</div></div>`).join('');
+  const list=(ASMT.list||[]).map(a=>`<div style="border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:6px;min-width:0">
+    <div><span class="tag" style="background:var(--penbg);color:var(--pen);border:0;padding:2px 9px">${h(a.subject)}</span>${a.standard_code?` <b>${h(a.standard_code)}</b>`:''}</div>
+    <div style="font-weight:700;line-height:1.45">${h(a.standard)}</div>
+    ${a.element?`<div class="muted" style="white-space:pre-wrap;line-height:1.45">평가요소: ${h(a.element)}</div>`:''}
+    <div style="display:flex;flex-wrap:wrap;gap:5px">${(a.units||[]).map(id=>`<span class="tag blue" style="margin:0;padding:2px 9px">${h(unitName(id))}</span>`).join('')||'<span class="muted">연결된 단원이 없어요</span>'}</div>
+    <div style="margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:6px"><button type="button" data-asmt-open="${a.id}">근거·문장 보기</button><button type="button" class="ghost" data-asmt-edit="${a.id}">수정</button><button type="button" class="ghost" data-asmt-del="${a.id}">${ASMT.armDel===a.id?'정말 지울까요? 한 번 더 누르기':'삭제'}</button></div></div>`).join('');
   return pdfSec(inp)+`<section class="card"><h2>수행평가 성취기준</h2>
   <p class="muted">성취기준과 평가요소를 입력하고 관련 단원을 연결해 두면, 아래에서 학생별 근거와 문장 초안을 만들 수 있어요.</p>
   <form id="asmtf" style="display:grid;gap:4px">
@@ -196,7 +195,7 @@ function assessSec(){
       ${f.id?'<button type="button" class="ghost" id="as-cancel">새로 입력하기</button>':''}</div>
   </form></section>
   <section class="card"><h2>저장된 성취기준 <span class="muted">(${(ASMT.list||[]).length}개)</span></h2>
-  ${ASMT.list===null?'<div class="empty">불러오는 중…</div>':list?`<div style="display:grid;gap:12px">${list}</div>`:'<div class="empty">아직 저장한 성취기준이 없어요. 위에서 첫 성취기준을 입력해 보세요.</div>'}</section>`+resultSec(inp);
+  ${ASMT.list===null?'<div class="empty">불러오는 중…</div>':list?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;align-items:stretch">${list}</div>`:'<div class="empty">아직 저장한 성취기준이 없어요. 위에서 첫 성취기준을 입력해 보세요.</div>'}</section>`+resultSec(inp);
 }
 
 /* 수행평가계획 PDF: 글자는 브라우저에서 pdf.js로 뽑고, 파일은 서버에 저장하지 않는다.
