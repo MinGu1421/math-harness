@@ -1,0 +1,14 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NEIS 자동 입력"
+  },
+  "description": "수행평가 확정 문장을 NEIS 평가결과 칸에 학생 순서대로 채워 넣습니다. 문장은 확장 안에만 두고 외부로 보내지 않습니다.",
+  "manifest_version": 3,
+  "name": "우리반 마을 NEIS 자동 입력",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "version": "1.0.0"
+}

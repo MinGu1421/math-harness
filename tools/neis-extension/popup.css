@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{width:360px;margin:0;padding:14px 16px 16px;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:#3d3042;background:#fff9f2;font-size:14px}
+h1{font-size:18px;margin:0 0 2px}
+h2{font-size:14px;margin:16px 0 8px}
+.hint{color:#94879b;font-size:12px;margin:0 0 8px;line-height:1.5}
+section{border-top:1px solid #f0e4ec;padding-top:4px}
+.file-label{display:block;border:1.5px dashed #e85d8a;border-radius:14px;padding:12px;text-align:center;font-weight:700;color:#d94f7e;cursor:pointer;background:#fce7f1}
+.file-label input{display:none}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:#6b5bd2}
+textarea{width:100%;margin-top:8px;border:1px solid #f0e4ec;border-radius:12px;padding:10px;font:inherit;resize:vertical}
+button{border:1px solid #f0e4ec;background:#fff;color:#3d3042;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(135deg,#ff7bac,#8b7cf6);color:#fff;border:0}
+.buttons{display:flex;gap:8px}
+.buttons .primary{flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;font-weight:700}
+.row select,.row input{font:inherit;border:1px solid #f0e4ec;border-radius:10px;padding:7px 9px;background:#fff}
+.row input{width:90px}
+.msg{font-size:13px;line-height:1.5;margin:8px 0 0;white-space:pre-line}
+#list{margin:6px 0 0;padding-left:22px;max-height:180px;overflow:auto}
+#list li{margin:4px 0;line-height:1.45}
+#list .who{font-weight:700;color:#6b5bd2}
+#list .text{color:#5a4a63}

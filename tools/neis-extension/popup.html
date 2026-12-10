@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NEIS 자동 입력</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<h1>NEIS 자동 입력</h1>
+<p class="hint">문장은 이 확장 안에만 두고 외부로 보내지 않아요.</p>
+
+<section>
+  <h2>1. 문장 불러오기</h2>
+  <label class="file-label">
+    매크로용 파일(.txt) 고르기
+    <input type="file" id="file" accept=".txt,text/plain">
+  </label>
+  <details>
+    <summary>문장을 직접 붙여넣기</summary>
+    <textarea id="paste" rows="5" placeholder="학생 순서대로 한 줄에 한 문장씩 붙여넣어 주세요. 대시보드 매크로 파일 내용을 그대로 붙여넣어도 돼요."></textarea>
+    <button type="button" id="paste-apply">붙여넣은 문장 사용</button>
+  </details>
+  <p id="load-msg" class="msg" role="status"></p>
+  <div id="list-wrap" hidden>
+    <p id="list-count" class="msg"></p>
+    <ol id="list"></ol>
+  </div>
+</section>
+
+<section>
+  <h2>2. 입력 설정</h2>
+  <label class="row">이미 내용이 있는 칸
+    <select id="overwrite">
+      <option value="ask" selected>물어보고 덮어쓰기</option>
+      <option value="skip">건너뛰기</option>
+      <option value="overwrite">모두 덮어쓰기</option>
+    </select>
+  </label>
+  <label class="row">칸 사이 간격(ms)
+    <input type="number" id="interval" value="350" min="0" max="3000" step="50">
+  </label>
+</section>
+
+<section>
+  <h2>3. 입력 시작</h2>
+  <p class="hint">NEIS에서 <b>첫 학생 평가결과 칸을 클릭</b>한 뒤 아래 버튼을 눌러 주세요. 그 칸부터 순서대로 채우고, 단계 선택 같은 칸은 건너뜁니다.</p>
+  <div class="buttons">
+    <button type="button" id="start" class="primary" disabled>입력 시작</button>
+    <button type="button" id="stop" disabled>중단</button>
+  </div>
+  <p id="progress" class="msg" role="status"></p>
+</section>
+
+<script src="popup.js"></script>
+</body>
+</html>
