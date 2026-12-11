@@ -151,7 +151,7 @@ function login(){
     if(!name){er.textContent='이름(또는 별명)을 써 주세요.';return}
     if(!/^\d{4}$/.test(pin)){er.textContent='비밀번호는 숫자 4자리로 써 주세요.';return}
     $('go').disabled=true;er.textContent='확인하는 중…';
-    try{const r=await api('mh_student_login',{p_class:cls,p_no:no,p_name:name,p_pin:pin});
+    try{const r=await api('cv_student_login',{p_class:cls,p_no:no,p_name:name,p_pin:pin});if(r&&r.ok===false){let m=r.error||'wrong pin';if(m==='wrong pin'){try{if(!(await api('mh_check_class',{p_class:cls})))m='unknown class'}catch(_){}}throw new Error(m)}
       if(S.cls&&(S.cls!==cls||S.no!==no)){const q=S.q;S=blank();S.q=q}
       S.cls=cls;if(want)S.sem=want;S.clsName=r.class_name||'';S.no=no;S.name=name;S.pin=pin;S.pinBad=false;
       S.q.forEach(x=>{if(x.who&&x.who.cls===cls&&x.who.no===no)x.who.pin=pin});
@@ -160,7 +160,7 @@ function login(){
       try{sessionStorage.setItem('mh-me',cls+'/'+no)}catch(_){}
       V={view:'home',first:r.first};render();flush();
     }catch(err){const m=err.message||'';$('go').disabled=false;
-      er.textContent=/wrong pin/.test(m)?'비밀번호가 달라요. 잊어버렸으면 선생님께 말해요.':/unknown class/.test(m)?'없는 학급 코드예요. 선생님께 다시 물어봐요.':'서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.'}};
+      er.textContent=/login locked/.test(m)?'여러 번 틀려서 10분 동안 잠겼어요. 잠시 뒤에 다시 해 봐요.':/wrong pin/.test(m)?'비밀번호가 달라요. 잊어버렸으면 선생님께 말해요.':/unknown class/.test(m)?'없는 학급 코드예요. 선생님께 다시 물어봐요.':'서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.'}};
 }
 /* 캐릭터 말풍선: who='minji'|'junho', cls='good'|'redpen' */
 const CH_IMG={minji:'media/char/minji.webp',junho:'media/char/junho.webp'};
