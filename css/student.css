@@ -64,6 +64,8 @@ textarea{width:100%;min-height:150px;line-height:1.6;resize:vertical}
 .q{font-size:clamp(21px,4.6vw,28px);margin:16px 0;line-height:1.55}
 .q.word{font-size:19px}
 .tb{border-collapse:collapse;margin:10px 0;font-size:18px}.tb th,.tb td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+/* 폰: 표가 카드 밖으로 나가거나 '천만'이 '천/만'으로 꺾이지 않게 글자와 칸 여백을 줄인다 */
+@media(max-width:480px){.tb{font-size:15px;word-break:keep-all}.tb th,.tb td{padding:6px clamp(4px,3.6vw - 7px,12px)}}
 .ans{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ans .frin{display:inline-flex;flex-direction:column;gap:4px;align-items:center}
 .ans .frin i{display:block;width:64px;border-top:2.5px solid var(--ink)}

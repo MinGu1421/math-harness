@@ -7,8 +7,8 @@
 <title>수학 하네스 교사 대시보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css?v=20261223a1">
-<link rel="stylesheet" href="css/theme.css?v=20261223a1">
+<link rel="stylesheet" href="css/dashboard.css?v=20261223b1">
+<link rel="stylesheet" href="css/theme.css?v=20261223b1">
 <style>
 /* 수행평가 PDF·스캔 인식 로딩: 스피너와 점 애니메이션, 색은 theme.css 변수 */
 .asmt-loading{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--penbg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
@@ -86,17 +86,20 @@ main:has(.plan-tblwrap){max-width:min(1720px,98vw);padding-left:14px;padding-rig
 </head>
 <body>
 <main id="app"><p>불러오는 중…</p></main>
-<script src="js/lib/config.js?v=20261223a1"></script>
-<script src="js/lib/dg.js?v=20261223a1"></script><script src="js/lib/dg2.js?v=20261223a1"></script><script src="js/content/c1.js?v=20261223a1"></script><script src="js/content/c2.js?v=20261223a1"></script><script src="js/content/c3.js?v=20261223a1"></script><script src="js/content/c4.js?v=20261223a1"></script><script src="js/content/c5.js?v=20261223a1"></script><script src="js/content/c6.js?v=20261223a1"></script><script src="js/content/c7.js?v=20261223a1"></script><script src="js/content/c8.js?v=20261223a1"></script><script src="js/content/c9.js?v=20261223a1"></script><script src="js/content/c10.js?v=20261223a1"></script><script src="js/content/c11.js?v=20261223a1"></script><script src="js/content/c12.js?v=20261223a1"></script><script src="js/content/c13.js?v=20261223a1"></script><script src="js/content/c14.js?v=20261223a1"></script><script src="js/content/c15.js?v=20261223a1"></script><script src="js/content/c16.js?v=20261223a1"></script><script src="js/content/c17.js?v=20261223a1"></script><script src="js/content/c18.js?v=20261223a1"></script><script src="js/content/c19.js?v=20261223a1"></script><script src="js/content/c20.js?v=20261223a1"></script><script src="js/content/c21.js?v=20261223a1"></script><script src="js/content/c22.js?v=20261223a1"></script>
-<script src="js/content/c23.js?v=20261223a1"></script>
-<script src="js/content/c24.js?v=20261223a1"></script>
-<script src="js/content/c25.js?v=20261223a1"></script>
-<script src="js/content/c26.js?v=20261223a1"></script>
-<script src="js/content/c27.js?v=20261223a1"></script>
+<script src="js/lib/config.js?v=20261223b1"></script>
+<script src="js/lib/dg.js?v=20261223b1"></script><script src="js/lib/dg2.js?v=20261223b1"></script><script src="js/content/c1.js?v=20261223b1"></script><script src="js/content/c2.js?v=20261223b1"></script><script src="js/content/c3.js?v=20261223b1"></script><script src="js/content/c4.js?v=20261223b1"></script><script src="js/content/c5.js?v=20261223b1"></script><script src="js/content/c6.js?v=20261223b1"></script><script src="js/content/c7.js?v=20261223b1"></script><script src="js/content/c8.js?v=20261223b1"></script><script src="js/content/c9.js?v=20261223b1"></script><script src="js/content/c10.js?v=20261223b1"></script><script src="js/content/c11.js?v=20261223b1"></script><script src="js/content/c12.js?v=20261223b1"></script><script src="js/content/c13.js?v=20261223b1"></script><script src="js/content/c14.js?v=20261223b1"></script><script src="js/content/c15.js?v=20261223b1"></script><script src="js/content/c16.js?v=20261223b1"></script><script src="js/content/c17.js?v=20261223b1"></script><script src="js/content/c18.js?v=20261223b1"></script><script src="js/content/c19.js?v=20261223b1"></script><script src="js/content/c20.js?v=20261223b1"></script><script src="js/content/c21.js?v=20261223b1"></script><script src="js/content/c22.js?v=20261223b1"></script>
+<script src="js/content/c23.js?v=20261223b1"></script>
+<script src="js/content/c24.js?v=20261223b1"></script>
+<script src="js/content/c25.js?v=20261223b1"></script>
+<script src="js/content/c26.js?v=20261223b1"></script>
+<script src="js/content/c27.js?v=20261223b1"></script>
 <script>
 {
 const app=document.getElementById('app');
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 학생이 고른 답. 2026-12-23 전 기록에는 '&lt;span class=…'나 '&gt;'처럼 글자로 남은 것이 있어 (2/6), >로 되돌린다 */
+const hy=v=>{let t=String(v??'');if(/&(lt|gt|quot|#39|amp);/.test(t))t=t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+  return h(t.replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'($1/$2)').replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<svg[\s\S]*$/,'[그림]').replace(/<span[\s\S]*$/,'[분수]').trim())};
 const call=async(fn,body)=>{const r=await fetch(`${MH_CFG.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:MH_CFG.key,Authorization:'Bearer '+MH_CFG.key},body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('HTTP '+r.status))}return r.json()};
 let A=null;try{A=JSON.parse(sessionStorage.getItem('mh-dash'))}catch(e){}
 let DATA=[],CLSNAME='',SEL=null,timer=null,LAST=null,SEMV='5-1';
@@ -170,6 +173,7 @@ function analyze(){
     if(e.kind==='review'&&e.passed&&e.detail?.from){delete s.rvOpen[e.detail.from];const x=s.st[e.detail.from];if(x)x.fails=0}}
   const list=Object.values(S).sort((a,b)=>a.no-b.no);
   for(const s of list){s.passed=ST.filter(t=>s.st[t.id]?.passed).length;
+    for(const k in s.rvOpen)if(s.st[k]?.passed)delete s.rvOpen[k];/* 전시학습을 끝내지 않고 차시를 바로 통과한 경우 */
     s.help=[];for(const t of ST){const x=s.st[t.id];if(!x||x.passed)continue;
       if(s.rvOpen[t.id])s.help.push({sid:t.id,type:'rv',fails:x.fails,rv:s.rvOpen[t.id].rv});
       else if(x.fails>=2)s.help.push({sid:t.id,type:'fail',fails:x.fails});
@@ -2348,11 +2352,11 @@ function view(first){
 }
 /* 활동 한 줄 */
 const evLine=e=>{const t=stTitle(e.stage);
-    if(e.kind==='quiz')return `<b>${h(t)}</b> 변형 문제 ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">통과</span>':'<span class="tag red">미통과</span>'}${(e.detail?.wrong||[]).map(w=>`<div class="muted">✗ ${h(w.q)} → 학생: ${h(w.yours)} / 정답: ${h(w.right)}</div>`).join('')}`;
+    if(e.kind==='quiz')return `<b>${h(t)}</b> 변형 문제 ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">통과</span>':'<span class="tag red">미통과</span>'}${(e.detail?.wrong||[]).map(w=>`<div class="muted">✗ ${h(w.q)} → 학생: ${hy(w.yours)} / 정답: ${h(w.right)}</div>`).join('')}`;
     if(e.kind==='explain')return `<b>${h(t)}</b> 설명 ${e.passed?(e.detail?.helped?'<span class="tag amber">모범 설명 참고</span>':'<span class="tag" style="color:var(--ok)">통과</span>'):`<span class="tag amber">되묻기</span>${fbBlock(e,'muted')}`}`;
     if(e.kind==='route')return `<b>${h(t)}</b> → <span class="tag blue">전시학습 연결: ${h(RID[e.detail?.rv]?.gr+' '+RID[e.detail?.rv]?.t)}</span>`;
     if(e.kind==='ask')return `<b>질문</b> <span class="muted">${h(stTitle(e.stage==='home'?'':e.stage))}</span>${e.detail?.flag?' <span class="tag red">마음 살피기</span>':''}<div class="quote">Q. ${h(e.detail?.q)}\nA. ${h(DG.fix(e.detail?.a,e.detail?.dg).a)}</div>${(fx=>fx.dg?`<div class="dgmini">${DG.spec(fx.dg)}</div>`:'')(DG.fix(e.detail?.a,e.detail?.dg))}`;
-    if(e.kind==='exam'){const x=XID[e.stage];return `<b>${h(t)}</b> ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">통과</span>':'<span class="tag red">미통과</span>'} <span class="muted">${e.detail?.try||''}번째</span>${x?`<div class="muted">${x.units.map(u=>`${h(UID[u].t)} ${(e.detail?.per?.[u]||[0,0]).join('/')}`).join(' · ')}</div>`:''}${(e.detail?.wrong||[]).map(w=>`<div class="muted">✗ ${h(w.q)} → 학생: ${h(w.yours)} / 정답: ${h(w.right)}</div>`).join('')}`}
+    if(e.kind==='exam'){const x=XID[e.stage];return `<b>${h(t)}</b> ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">통과</span>':'<span class="tag red">미통과</span>'} <span class="muted">${e.detail?.try||''}번째</span>${x?`<div class="muted">${x.units.map(u=>`${h(UID[u].t)} ${(e.detail?.per?.[u]||[0,0]).join('/')}`).join(' · ')}</div>`:''}${(e.detail?.wrong||[]).map(w=>`<div class="muted">✗ ${h(w.q)} → 학생: ${hy(w.yours)} / 정답: ${h(w.right)}</div>`).join('')}`}
     if(e.kind==='expr')return `<b>${h(t)}</b> 시험 대비 연습 ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">재응시 가능</span>':'<span class="tag amber">다시 연습</span>'}`;
     if(e.kind==='review'&&e.stage==='notes')return `<b>오답노트 다시 도전</b> ${e.score}/${e.total} <span class="tag" style="color:var(--ok)">${e.detail?.fixed||0}개 해결</span> <span class="muted">남은 오답 ${e.detail?.left??'-'}개</span>`;
     if(e.kind==='review')return `<b>${h(t)}</b> ${e.score}/${e.total} ${e.passed?'<span class="tag" style="color:var(--ok)">다리 건넘</span>':'<span class="tag red">다시 연습</span>'}`;return h(e.kind)}
@@ -2368,12 +2372,12 @@ function stuView(L,SS,pin){
     <div class="legend"><span><i class="c-p"></i>통과</span><span><i class="c-t"></i>시도 중</span><span><i class="c-s"></i>2번 이상 연속 미통과</span><span><i class="c-r"></i>전시학습 중</span><span>숫자 = 차시 순서</span></div>`;
   const help=s.help.length?`<div class="help">${s.help.map(x=>`<div class="hcard ${x.type==='rv'?'rv':''}" style="cursor:default"><div><span class="muted">${semOf(x.sid)}</span> <b>${h(SID[x.sid].t)}</b></div>
     ${x.type==='rv'?`<span class="tag blue">전시학습 중: ${h(RID[x.rv]?.gr+' '+RID[x.rv]?.t)}</span>`:x.type==='fail'?`<span class="tag red">문제 ${x.fails}번 연속 미통과</span>`:`<span class="tag amber">설명 ${x.tries}번째 막힘</span>`}
-    ${x.type==='ex'&&x.miss?`<div class="muted" style="margin-top:4px">빠진 생각: ${h(x.miss)}</div>`:''}${x.type==='fail'&&s.st[x.sid].lastWrong?.length?s.st[x.sid].lastWrong.map(w=>`<div class="muted">✗ ${h(w.q)} → ${h(w.yours)} / 정답 ${h(w.right)}</div>`).join(''):''}</div>`).join('')}</div>`:'<div class="empty">지금은 막힌 곳이 없어요.</div>';
+    ${x.type==='ex'&&x.miss?`<div class="muted" style="margin-top:4px">빠진 생각: ${h(x.miss)}</div>`:''}${x.type==='fail'&&s.st[x.sid].lastWrong?.length?s.st[x.sid].lastWrong.map(w=>`<div class="muted">✗ ${h(w.q)} → ${hy(w.yours)} / 정답 ${h(w.right)}</div>`).join(''):''}</div>`).join('')}</div>`:'<div class="empty">지금은 막힌 곳이 없어요.</div>';
   const touched=SS.filter(t=>s.st[t.id]);
   const lessons=touched.length?touched.map(t=>{const x=s.st[t.id];
     const qs=x.passed?'<span class="tag" style="color:var(--ok)">문제 통과</span>':x.tries?`<span class="tag ${x.fails>=2?'red':'amber'}">문제 최고 ${x.best}/5 · ${x.tries}번</span>`:'';
     const es=x.exOk?(x.helped?'<span class="tag amber">모범 설명 참고</span>':'<span class="tag" style="color:var(--ok)">설명 통과</span>'):x.exTries?`<span class="tag amber">설명 ${x.exTries}번째</span>`:'';
-    const more=(x.text?`<div class="quote">${hx(x.text)}</div>`:x.lastEx?fbBlock(x.lastEx,'muted'):x.lastMiss?`<div class="muted">되물은 질문: ${h(x.lastMiss)}</div>`:'')+(!x.passed&&x.lastWrong?.length?x.lastWrong.map(w=>`<div class="muted">✗ ${h(w.q)} → ${h(w.yours)} / 정답 ${h(w.right)}</div>`).join(''):'');
+    const more=(x.text?`<div class="quote">${hx(x.text)}</div>`:x.lastEx?fbBlock(x.lastEx,'muted'):x.lastMiss?`<div class="muted">되물은 질문: ${h(x.lastMiss)}</div>`:'')+(!x.passed&&x.lastWrong?.length?x.lastWrong.map(w=>`<div class="muted">✗ ${h(w.q)} → ${hy(w.yours)} / 정답 ${h(w.right)}</div>`).join(''):'');
     return `<details class="ev"><summary><b>${h(t.t)}</b> <span class="muted">${h(UID[t.u].t)}</span> ${es} ${qs}</summary>${more||'<p class="muted">더 볼 기록이 없어요.</p>'}</details>`}).join(''):'<div class="empty">이 학기에 시작한 차시가 없어요.</div>';
   const XS=examsOf(SEMV);const exams=XS.length?`<div class="xsums">${XS.map(x=>{const e=s.ex[x.id];return `<div class="xsum"><b>${h(x.t)}</b> <span class="muted">${x.n}문제 · ${x.pass}개 통과</span><div>${e?`${e.passed?'<span class="tag" style="color:var(--ok)">통과</span>':'<span class="tag red">미통과</span>'} 최고 ${e.best}/${x.n} · 첫 ${e.first}/${x.n} · ${e.tries}회${e.weak.length?`<div class="muted">약한 단원: ${h(e.weak.map(u=>UID[u]?.t).join(', '))}</div>`:''}`:'<span class="muted">아직 안 봤어요</span>'}</div></div>`}).join('')}</div>`:'';
   const ev=s.ev.filter(EVK[EVF][1]).slice().reverse().slice(0,60);

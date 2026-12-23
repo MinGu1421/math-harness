@@ -27,7 +27,8 @@
 --gradient:linear-gradient(45deg,#FFD166,#FF8FA3,#C77DFF,#7FB2F0);
 --gradient-soft:linear-gradient(145deg,#FFE29A 0%,#FFB3C7 34%,#CDB4F6 68%,#A8C8F8 100%);
 --post0:linear-gradient(135deg,#FFD9A0,#FFB3C7);--post1:linear-gradient(135deg,#FFB3C7,#CDB4F6);--post2:linear-gradient(135deg,#CDB4F6,#A8C8F8);--post3:linear-gradient(135deg,#BDE8CF,#A8C8F8);
---shadow-soft:0 14px 34px rgba(139,92,140,.12)}
+--shadow-soft:0 14px 34px rgba(139,92,140,.12);
+--figbg:#F6F1F8} /* 어두운 모드에서 그림 뒤에 까는 밝은 판 */
 
 /* 2. 바탕: 모눈 대신 부드러운 동그라미 */
 body{background-color:var(--bg);font-family:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;letter-spacing:-.01em;
@@ -161,7 +162,7 @@ body{background-image:radial-gradient(circle at 10% 0%,var(--pk) 0,transparent 3
 .ig-ring.muted{background:var(--lkln)}
 .ig-ring.done{background:linear-gradient(45deg,#7FDCB5,#5B8DEF)}
 .ig-ring-in{flex:1;display:grid;place-items:center;border-radius:50%;background:var(--paper);border:3px solid var(--paper);font-family:Jua,sans-serif;font-size:19px;color:var(--ink)}
-.ig-ring.on-dark .ig-ring-in{background:rgba(255,255,255,.92);border-color:transparent}
+.ig-ring.on-dark .ig-ring-in{background:rgba(255,255,255,.92);border-color:transparent;color-scheme:light}
 .ig-who{display:flex;flex-direction:column;flex:1;min-width:0}
 .ig-who b{font-size:19px}.ig-who span{color:var(--soft);font-size:14px}
 .ig-out{min-height:40px;padding:0 16px;font-size:14px}
@@ -195,13 +196,13 @@ body{background-image:radial-gradient(circle at 10% 0%,var(--pk) 0,transparent 3
 .ig-post-tt{flex:1;min-width:0}
 .ig-post-tt h3{margin:0;color:#fff;font-size:21px;overflow-wrap:anywhere}
 .ig-post-tt span{font-size:13.5px;opacity:.95}
-.ig-stamp{flex:none;background:rgba(255,255,255,.92);color:var(--pen);font-family:Jua,sans-serif;border-radius:999px;padding:5px 14px;transform:rotate(-4deg)}
+.ig-stamp{flex:none;background:rgba(255,255,255,.92);color-scheme:light;color:var(--pen);font-family:Jua,sans-serif;border-radius:999px;padding:5px 14px;transform:rotate(-4deg)}
 .ig-post-body{padding:14px 16px 16px}
 .ig-post .chips{gap:8px}
 .ig-post .chip{border-radius:999px;border:1.5px solid var(--line);background:var(--paper);min-height:48px;padding:6px 14px 6px 8px;box-shadow:none}
 .ig-post .chip i{width:28px;height:28px}
 .ig-post .chip.pass{background:var(--mt);border-color:var(--mt)}
-.ig-post .chip.pass i{background:var(--ok);border-color:var(--ok);color:#fff}
+.ig-post .chip.pass i{background:var(--ok);border-color:var(--ok);color:var(--paper)}
 .ig-post .chip.next{background:var(--pk);border-color:var(--pk);box-shadow:0 4px 14px rgba(232,93,138,.20);font-weight:700}
 .ig-post .chip.locked{background:transparent;border-style:solid;border-color:var(--line);color:var(--soft);opacity:.75}
 @media(max-width:480px){
@@ -211,3 +212,9 @@ body{background-image:radial-gradient(circle at 10% 0%,var(--pk) 0,transparent 3
   .ig-post-head{padding:14px}
 }
 @media(prefers-reduced-motion:reduce){.ig-story{transition:none}}
+
+/* 10. 어두운 모드의 그림: 수학 그림은 밝은 종이에 맞춰 검은 선·글자와 흰 칸으로 그려져 있어서
+   어두운 바탕에서는 숫자가 안 보인다. 그림만 밝은 판 위에 올려 밝은 모드와 똑같이 보이게 한다.
+   판 색은 --figbg. 여백은 그림 틀에 직접 적혀 있어(8px) !important로 넓힌다. 아래 두 규칙은 내용이 같아야 한다(기기 설정이 어두울 때 / 직접 어둡게 골랐을 때). */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) svg[role=img]{color-scheme:light;color:var(--ink);background:var(--figbg);box-shadow:0 0 0 6px var(--figbg);border-radius:10px;margin-block:16px!important}}
+:root[data-theme=dark] svg[role=img]{color-scheme:light;color:var(--ink);background:var(--figbg);box-shadow:0 0 0 6px var(--figbg);border-radius:10px;margin-block:16px!important}

@@ -363,20 +363,20 @@ function quiz(){
   app.querySelectorAll('.ans input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')$('ok').click()});
   $('ok').onclick=()=>{
     if(done){V.i++;if(V.i>=n)V.view='result';render();return}
-    let r,yours;
+    let r,yours;/* yours는 화면에 그대로 넣는 HTML: 직접 쓴 답은 esc로 바꾸고, 고른 보기는 보기 그대로 둔다 */
     if(p.k==='frac'){const w=$('aw').value,nn=$('an').value,d=$('ad').value;
       if(!w&&!nn&&!d){$('er').textContent='답을 먼저 써 주세요.';return}
       if((nn&&!d)||(!nn&&d)){$('er').textContent='분자와 분모를 둘 다 써 주세요.';return}
-      r=grade(p,{w,n:nn,d});yours=(w||'')+(nn?` ${nn}/${d}`:'');
-    }else if(p.k==='num'){const v=$('av').value;if(!v){$('er').textContent='답을 먼저 써 주세요.';return}r=grade(p,{v});if(r.invalid){$('er').textContent=r.msg;return}yours=v}
+      r=grade(p,{w,n:nn,d});yours=esc(((w||'')+(nn?` ${nn}/${d}`:'')).trim());
+    }else if(p.k==='num'){const v=$('av').value;if(!v){$('er').textContent='답을 먼저 써 주세요.';return}r=grade(p,{v});if(r.invalid){$('er').textContent=r.msg;return}yours=esc(v.trim())}
     else{if(choice===null){$('er').textContent='하나를 골라 주세요.';return}r=grade(p,{c:choice});yours=p.opts[choice]}
-    if(V.exam){if(r.ok)V.score++;else{const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];const rec={sid:p.sid,rid:null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};V.wrongs.push(rec);addWrong(rec)}
+    if(V.exam){if(r.ok)V.score++;else{const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];const rec={sid:p.sid,rid:null,gi:p.gi,q:p.q,yours,right,why:p.why,ts:Date.now()};V.wrongs.push(rec);addWrong(rec)}
       V.res.push({u:p.u,sid:p.sid,ok:!!r.ok});V.i++;if(V.i>=n)V.view='xresult';render();return}
     done=true;
     if(r.ok){V.score++;if(V.review&&p.wk&&fixWrong(p.wk))V.fixed=(V.fixed||0)+1;$('fb').innerHTML=say('minji',`<b>정답!</b> ${r.msg||''}<br>${p.why}`,'good')}
     else{const tag=p.rid?RID[p.rid].t:SID[p.sid].t;S.tags[tag]=(S.tags[tag]||0)+1;
       const right=p.k==='frac'?fAns(p):p.k==='num'?cm(p.a):p.opts[p.ans];
-      const rec={sid:p.sid,rid:p.rid||p.wrid||null,gi:p.gi,q:p.q,yours:esc(String(yours).trim()),right,why:p.why,ts:Date.now()};
+      const rec={sid:p.sid,rid:p.rid||p.wrid||null,gi:p.gi,q:p.q,yours,right,why:p.why,ts:Date.now()};
       V.wrongs.push(rec);addWrong(rec);
       $('fb').innerHTML=say('junho',r.msg||'아쉬워요.','redpen')+`<div class="good">${p.why}</div>`}
     $('ok').textContent=V.i+1>=n?'결과 보기':'다음 문제';
@@ -487,6 +487,8 @@ function myasks(){
   else{list=V.srv||list;draw(list)}
 }
 /* ---------- 오답노트: 같은 유형은 하나로, 다시 도전에서 맞히면 해결 ---------- */
+/* 2026-12-23 전에 틀린 문제는 고른 보기의 분수·그림이 글자(&lt;span …)로 저장돼 있어서 되돌려 보여 준다 */
+const yoursHtml=s=>/&lt;(span class=&quot;fr&quot;|svg )/.test(s||'')?s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&'):s;
 const wKey=w=>(w.rid||w.sid)+'|'+w.gi;
 function wFix(){if(S.wFixed)return;const m=new Map(),out=[];for(const w of S.wrong){const k=wKey(w),o=m.get(k);if(o)o.n=(o.n||1)+1;else{w.n=w.n||1;m.set(k,w);out.push(w)}}S.wrong=out;S.wFixed=1;save()}
 const wOpen=()=>{wFix();if(S.wrong.some(w=>w.done)){S.wrong=S.wrong.filter(w=>!w.done);save()}return S.wrong};
@@ -497,7 +499,7 @@ function fixWrong(k){const i=S.wrong.findIndex(w=>!w.done&&wKey(w)===k);if(i>=0)
 function notes(){
   const title=w=>w.rid?`전시학습 · ${RID[w.rid]?.t||''}`:SID[w.sid]?.t||'';
   const open=wOpen(),can=w=>!!(w.rid?RID[w.rid]?.g[w.gi]:SID[w.sid]?.g[w.gi]);
-  const card=w=>`<div class="note"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>${esc(title(w))}${w.n>1?` <span class="tag">${w.n}번 틀림</span>`:''}</b>${can(w)?`<button class="ghost" data-wk="${esc(wKey(w))}">다시 풀기</button>`:''}</div><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`;
+  const card=w=>`<div class="note"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>${esc(title(w))}${w.n>1?` <span class="tag">${w.n}번 틀림</span>`:''}</b>${can(w)?`<button class="ghost" data-wk="${esc(wKey(w))}">다시 풀기</button>`:''}</div><div>${w.q}</div><div class="muted">내 답: ${yoursHtml(w.yours)||'-'} · 정답: ${w.right}</div><div class="muted">${w.why}</div></div>`;
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>오답노트</h2>
   ${open.length?`<p class="muted">같은 유형으로 숫자만 바꾼 새 문제를 풀어요. 맞히면 오답노트에서 지워져요. 문제 옆 "다시 풀기"로 하나만 풀 수도 있어요.</p><div class="row" style="margin-bottom:10px"><button id="redo">오답 다시 도전 (${Math.min(5,open.filter(can).length)}문제)</button></div>
   <h3>아직 해결하지 못한 문제 ${open.length}개</h3>${open.slice(0,40).map(card).join('')}`
@@ -521,7 +523,7 @@ function wresult(){
   <div class="row">${left?'<button id="wa">남은 오답 다시 도전</button>':''}<button class="ghost" id="wn">오답노트 보기</button></div></div></div>`;
   bindBack();
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
-  on('wa',redoWrong);on('wn',()=>{V={view:'notes'};render()});
+  on('wa',()=>redoWrong());on('wn',()=>{V={view:'notes'};render()});
 }
 function teacher(){
   app.innerHTML=`<div class="narrow">${back()}<div class="sheet"><h2>선생님 잠금 설정</h2><p>반 전체 결과는 <b>교사 대시보드</b>에서 봐요: <a href="dashboard.html">dashboard.html</a></p>
