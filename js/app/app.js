@@ -219,13 +219,24 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const N=+w.dataset.n;let i=+w.dataset.i;i=b.hasAttribute('data-lsp')?Math.max(0,i-1):(i>=N-1?0:i+1);w.dataset.i=i;
   w.querySelectorAll('.lsimg img').forEach((im,k)=>im.hidden=k!==i);w.querySelectorAll('.dgdots i').forEach((d,k)=>d.className=k===i?'on':k<i?'done':'');
   w.querySelector('[data-lsp]').disabled=!i;w.querySelector('[data-lsn]').textContent=i<N-1?'다음 ▶':'↺ 처음부터';w.querySelector('.lsno').textContent=`${i+1} / ${N}`});
+/* 단계로 나누어 풀기 (내용은 js/content/c29.js의 STEPS) */
+const stepsOf=sid=>typeof STEPS==='undefined'?null:STEPS[sid];
+const stepRow=(x,i)=>`<li><b>${i+1}. ${x[0]}</b><div class="stp-ex">${x[1]}</div><div class="stp-no"><b>자주 하는 실수</b> ${x[2]}</div></li>`;
+/* 개념 화면: 단계를 하나씩 펼쳐요. 지난번에 막힌 단계가 있으면 먼저 알려 줘요 */
+function stepBox(sid){const g=stepsOf(sid);if(!g)return'';const k=ss(sid).stuck,on=Number.isInteger(k)&&g.s[k]&&!ss(sid).passed;
+  return `<section class="stp" id="stp"><h3>한 단계씩 풀어 보기</h3><div class="stp-q">${g.q}</div>${on?`<p class="stp-last">지난번에 <b>${k+1}단계(${g.s[k][0]})</b>에서 막혔어요. 그 단계를 잘 살펴보세요.</p>`:''}<ol id="stpl"></ol><button class="ghost" id="stpn">1단계 보기</button></section>`}
+function bindSteps(sid){const g=stepsOf(sid),b=document.getElementById('stpn');if(!g||!b)return;let n=0;b.onclick=()=>{document.getElementById('stpl').insertAdjacentHTML('beforeend',stepRow(g.s[n],n));n++;if(n>=g.s.length)b.remove();else b.textContent=`${n+1}단계 보기`}}
+/* 결과 화면: 막힌 단계를 스스로 골라요. 고른 단계는 이 기기에만 남겨요 */
+const stuckBox=sid=>{const g=stepsOf(sid);return g?`<section class="stp"><h3>어느 단계에서 막혔나요?</h3><p class="muted" style="margin:0 0 8px">틀린 문제를 떠올리며 하나를 골라 보세요.</p><div class="stp-pick">${g.s.map((x,i)=>`<button class="ghost" data-stp="${i}" aria-pressed="false">${i+1}. ${x[0]}</button>`).join('')}</div><div id="stpv" aria-live="polite"></div></section>`:''};
+function bindStuck(sid){const g=stepsOf(sid);if(!g)return;app.querySelectorAll('[data-stp]').forEach(b=>b.onclick=()=>{const i=+b.dataset.stp;ss(sid).stuck=i;save();app.querySelectorAll('[data-stp]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.getElementById('stpv').innerHTML=`<div class="stp-q">${g.q}</div><ol start="${i+1}">${stepRow(g.s[i],i)}</ol>`})}
 function learn(){
   const s=SID[V.sid];
-  app.innerHTML=`<div class="narrow">${back()}${stepPills(0)}<div class="sheet">${crumb(V.sid)}<h2>${s.t}</h2>${s.slides?slideBox(s.slides):''}${s.card}
+  app.innerHTML=`<div class="narrow">${back()}${stepPills(0)}<div class="sheet">${crumb(V.sid)}<h2>${s.t}</h2>${s.slides?slideBox(s.slides):''}${s.card}${stepBox(V.sid)}
   <div class="star"><b>★ 선생님 강조</b><br>${s.star}</div>
   <p class="muted">이제 이 내용을 보지 않고, 친구에게 가르쳐 주듯 내 말로 설명해 볼 거예요.</p>
   <div class="row"><button id="go">내 말로 설명하러 가기</button></div></div></div>`;
-  bindBack();document.getElementById('go').onclick=()=>{V.view='explain';V.miss=null;V.fb=null;render()};
+  bindBack();bindSteps(V.sid);document.getElementById('go').onclick=()=>{V.view='explain';V.miss=null;V.fb=null;render()};
 }
 // 통과하면 선생님 질문 상자가 스르륵 접히며 사라지고, 그 자리에 통과 상자가 나타나요
 function passSwap(box,html,done){const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){return false}})();
@@ -403,9 +414,10 @@ function result(){
   :goBack?`<h2 style="margin-top:12px">또 어려웠어요</h2><div class="bridge"><b>계열을 따라 돌아가요</b><br>변형 문제를 ${st.fails}번 연속 통과하지 못했어요. 이 차시의 바탕인 <b>${esc((backOf(V.sid)||[]).map(backLbl).join(', '))}</b>을(를) 처음부터 다시 배우고 돌아와요.</div>`
   :route?`<h2 style="margin-top:12px">두 번 연속 어려웠어요</h2><div class="bridge"><b>전시학습으로 다리를 놓아요</b><br>이 단계의 바탕인 <b>${esc(rv.gr)} ${esc(rv.un)} · ${esc(rv.t)}</b>을(를) 먼저 다시 보고 돌아와요.</div>`
   :`<h2 style="margin-top:12px">아직 통과 기준(5문제 중 4문제)이 안 됐어요</h2><div class="redpen">설명 단계로 돌아가서, 틀린 문제를 떠올리며 설명을 고쳐 봐요. ${!V.review&&backOf(V.sid)?`${BACK_AT-st.fails}번 더 통과하지 못하면 바탕이 되는 앞 학년 차시로 돌아가 다시 배워요.`:'한 번 더 어려우면 전시학습으로 연결돼요.'}</div>`}
+  ${pass?'':stuckBox(V.sid)}
   ${V.wrongs.length?`<h3 style="margin-top:16px">틀린 문제</h3>${V.wrongs.map(w=>`<div class="note"><div>${w.q}</div><div class="muted">내 답: ${w.yours||'-'} · 정답: ${w.right}</div></div>`).join('')}`:''}
   <div class="row">${V.review?'':bkBtn?bkBtn:pass?(nx?`<button id="nx">다음 단계: ${esc(nx.t)}</button>`:'<button id="map">학습 지도에서 다음 단원 고르기</button>'):goBack?'<button id="bk5">돌아가서 다시 배우기</button>':route?'<button id="rv">전시학습 하러 가기</button>':'<button id="re">설명 고치러 가기</button>'}${V.review||route?'':`<button class="ghost" id="again">새 변형 문제 5개</button>`}</div></div></div>`;
-  bindBack();
+  bindBack();if(!pass)bindStuck(V.sid);
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
   on('re',()=>{V={view:'explain',sid:V.sid,retry:true};render()});
   on('again',()=>{V={view:'quiz',sid:V.sid,set:makeRound(V.sid),i:0,score:0,wrongs:[]};render()});

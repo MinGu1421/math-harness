@@ -218,3 +218,16 @@ body{background-image:radial-gradient(circle at 10% 0%,var(--pk) 0,transparent 3
    판 색은 --figbg. 여백은 그림 틀에 직접 적혀 있어(8px) !important로 넓힌다. 아래 두 규칙은 내용이 같아야 한다(기기 설정이 어두울 때 / 직접 어둡게 골랐을 때). */
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) svg[role=img]{color-scheme:light;color:var(--ink);background:var(--figbg);box-shadow:0 0 0 6px var(--figbg);border-radius:10px;margin-block:16px!important}}
 :root[data-theme=dark] svg[role=img]{color-scheme:light;color:var(--ink);background:var(--figbg);box-shadow:0 0 0 6px var(--figbg);border-radius:10px;margin-block:16px!important}
+
+/* 11. 단계로 나누어 풀기 (개념 화면, 결과 화면) */
+.stp{margin:16px 0;padding:16px;border-radius:24px;background:var(--bluebg)}
+.stp h3{margin:0 0 8px}
+.stp-q{padding:10px 14px;margin:0 0 10px;border-radius:16px;background:var(--paper);font-weight:700}
+.stp-last{margin:0 0 10px;padding:8px 12px;border-radius:14px;background:var(--trybg)}
+.stp ol{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px}
+.stp li{padding:12px 14px;border-radius:18px;background:var(--paper)}
+.stp-ex{margin:8px 0;font-size:1.1em;overflow-x:auto}
+.stp-no{font-size:.92em;color:var(--ink)}.stp-no b{color:var(--pen)}
+.stp-pick{display:grid;gap:8px;margin-bottom:10px}
+.stp-pick button{text-align:left;min-height:48px}
+.stp-pick [aria-pressed=true]{outline:3px solid var(--blue)}
